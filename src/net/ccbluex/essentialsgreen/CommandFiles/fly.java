@@ -1,9 +1,7 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
+import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
 import java.util.ArrayList;
-
-import net.ccbluex.essentialsgreen.MainPackage.main;
-
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.command.Command;
@@ -25,16 +23,16 @@ public class fly implements CommandExecutor {
 						if(FlyingPlayers.contains(PN)){
 							p.setAllowFlight(false);
 							p.setFlying(false);
-							p.sendMessage(main.prefix + "Fly Mode changed!");
+							p.sendMessage(EssentialsGreen.prefix + "Fly Mode changed!");
 							FlyingPlayers.remove(PN);
 						}else{
 							p.setAllowFlight(true);
 							p.setFlying(true);
-							p.sendMessage(main.prefix + "Fly Mode changed!");
+							p.sendMessage(EssentialsGreen.prefix + "Fly Mode changed!");
 							FlyingPlayers.add(PN);
 						}
 					}else p.sendMessage("This event is only for people without Creative Mode!");
-				}else sender.sendMessage(main.prefix + "You must be a Player");
+				}else sender.sendMessage(EssentialsGreen.prefix + "You must be a Player");
 			}else{
 				if(args.length > 0){
 					Player target = Bukkit.getPlayer(args[0]);
@@ -43,21 +41,21 @@ public class fly implements CommandExecutor {
 							if(FlyingPlayers.contains(args[0])){
 								target.setAllowFlight(false);
 								target.setFlying(false);
-								target.sendMessage(main.prefix + "Fly Mode changed!");
-								sender.sendMessage(main.prefix + "Fly Mode changed from " + args[0] + "!");
+								target.sendMessage(EssentialsGreen.prefix + "Fly Mode changed!");
+								sender.sendMessage(EssentialsGreen.prefix + "Fly Mode changed from " + args[0] + "!");
 								FlyingPlayers.remove(args[0]);
 							}else{
 								target.setAllowFlight(true);
 								target.setFlying(true);
-								target.sendMessage(main.prefix + "Fly Mode changed!");
-								sender.sendMessage(main.prefix + "Fly Mode changed from " + args[0] + "!");
+								target.sendMessage(EssentialsGreen.prefix + "Fly Mode changed!");
+								sender.sendMessage(EssentialsGreen.prefix + "Fly Mode changed from " + args[0] + "!");
 								FlyingPlayers.add(args[0]);
 							}
-						}else sender.sendMessage(main.prefix + "This player is not online");
+						}else sender.sendMessage(EssentialsGreen.prefix + "This player is not online");
 					}else sender.sendMessage("This event is only for people without Creative Mode!");
 				}
 			}
-		}else sender.sendMessage(main.prefix + "You do not have the required permissions");
+		}else sender.sendMessage(EssentialsGreen.prefix + "You do not have the required permissions");
 		return true;
 	}
 }

@@ -1,7 +1,6 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
-import net.ccbluex.essentialsgreen.MainPackage.main;
-
+import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -12,9 +11,9 @@ import org.bukkit.entity.Player;
 
 public class Spawn implements CommandExecutor {
 	
-	main plugin;
+	EssentialsGreen plugin;
 	
-	public Spawn(main main) {
+	public Spawn(EssentialsGreen main) {
 		plugin = main;
 	}
 
@@ -27,12 +26,12 @@ public class Spawn implements CommandExecutor {
 				if(SY.getString("Spawn.Location.World") != null){
 					Location SpawnLoc = new Location(Bukkit.getWorld(SY.getString("Spawn.Location.World")), SY.getDouble("Spawn.Location.X"), SY.getDouble("Spawn.Location.Y"), SY.getDouble("Spawn.Location.Z"));
 					p.teleport(SpawnLoc);
-					p.sendMessage(main.prefix + "Teleport...");
-				}else p.sendMessage(main.prefix + "No Spawn Found");
-			}else p.sendMessage(main.prefix + "You do not have the required permissions");
+					p.sendMessage(EssentialsGreen.prefix + "Teleport...");
+				}else p.sendMessage(EssentialsGreen.prefix + "No Spawn Found");
+			}else p.sendMessage(EssentialsGreen.prefix + "You do not have the required permissions");
 		}else{
 			if(args.length == 0){
-				sender.sendMessage(main.prefix + "/Spawn <Player>");
+				sender.sendMessage(EssentialsGreen.prefix + "/Spawn <Player>");
 			}else if(args.length > 0){
 				YamlConfiguration SY = plugin.SpawnYaml;
 				if(SY.getString("Spawn.Location.World") != null){
@@ -40,12 +39,11 @@ public class Spawn implements CommandExecutor {
 					if(!(target == null)){
 						Location SpawnLoc = new Location(Bukkit.getWorld(SY.getString("Spawn.Location.World")), SY.getDouble("Spawn.Location.X"), SY.getDouble("Spawn.Location.Y"), SY.getDouble("Spawn.Location.Z"));
 						target.teleport(SpawnLoc);
-						target.sendMessage(main.prefix + "Spawn Teleport By Console");
+						target.sendMessage(EssentialsGreen.prefix + "Spawn Teleport By Console");
 					}
-				}else sender.sendMessage(main.prefix + "No Spawn Found");
+				}else sender.sendMessage(EssentialsGreen.prefix + "No Spawn Found");
 			}
 		}
 		return true;
 	}
-
 }

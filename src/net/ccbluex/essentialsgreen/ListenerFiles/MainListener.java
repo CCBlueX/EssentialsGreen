@@ -3,7 +3,7 @@ package net.ccbluex.essentialsgreen.ListenerFiles;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import net.ccbluex.essentialsgreen.MainPackage.main;
+import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,9 +17,9 @@ import ru.tehkode.permissions.bukkit.PermissionsEx;
 @SuppressWarnings("unchecked")
 public class MainListener implements Listener {
 	
-	main plugin;
+	EssentialsGreen plugin;
 	
-	public MainListener(main main) {
+	public MainListener(EssentialsGreen main) {
 		plugin = main;
 	}
 	

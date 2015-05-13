@@ -1,9 +1,7 @@
 package net.ccbluex.essentialsgreen.ListenerFiles;
 
 import java.util.ArrayList;
-
-import net.ccbluex.essentialsgreen.MainPackage.main;
-
+import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -17,10 +15,10 @@ import org.bukkit.util.Vector;
 @SuppressWarnings("deprecation")
 public class ExplosionListener implements Listener{
 	
-	main plugin;
+	EssentialsGreen plugin;
 	ArrayList<Material> db = new ArrayList<Material>();
 	
-	public ExplosionListener(main main) {
+	public ExplosionListener(EssentialsGreen main) {
 		plugin = main;
 		db.add(Material.BEDROCK);
 		db.add(Material.AIR);
