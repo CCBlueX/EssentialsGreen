@@ -1,0 +1,42 @@
+package net.ccbluex.essentialsgreen.CommandFiles;
+
+import net.ccbluex.essentialsgreen.MainPackage.main;
+
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+public class Kick implements CommandExecutor {
+	
+	main plugin;
+	
+	public Kick(main main) {
+		plugin = main;
+	}
+
+	@Override
+	public boolean onCommand(CommandSender p, Command cmd, String Label, String[] args) {
+			if(p.hasPermission("EssentialsGreen.kick")){
+				if(args.length == 0){
+					p.sendMessage(main.prefix + "/kick <Player> <Reason>");
+				}else if(args.length == 1){
+					p.sendMessage(main.prefix + "/kick " + args[0] + " <Reason>");
+				}else if(args.length > 1){
+					String Reason = "";
+					for(int i = 1; args.length > i; i++){
+						Reason = Reason + " " + args[i];
+					}
+					
+					Player kickPlayer = Bukkit.getPlayer(args[0]);
+					if(!(kickPlayer == null)){
+						kickPlayer.kickPlayer(plugin.getConfig().getString("Kick-Prefix").replace('&', '§') + Reason);
+						Bukkit.broadcastMessage(main.prefix + args[0] + " was kicked, Reason : " + Reason);
+					}else p.sendMessage(main.prefix + "This player is not online");
+				}
+			}else p.sendMessage(main.prefix + "You do not have the required permissions");
+		return true;
+	}
+
+}
