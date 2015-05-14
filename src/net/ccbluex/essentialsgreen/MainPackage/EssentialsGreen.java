@@ -22,6 +22,8 @@ import net.ccbluex.essentialsgreen.CommandFiles.kill;
 import net.ccbluex.essentialsgreen.CommandFiles.msg;
 import net.ccbluex.essentialsgreen.CommandFiles.nick;
 import net.ccbluex.essentialsgreen.CommandFiles.say;
+import net.ccbluex.essentialsgreen.CommandFiles.seed;
+import net.ccbluex.essentialsgreen.CommandFiles.setworldspawn;
 import net.ccbluex.essentialsgreen.CommandFiles.speed;
 import net.ccbluex.essentialsgreen.ListenerFiles.ExplosionListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.LogListener;
@@ -65,6 +67,8 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("invsee").setExecutor(new invsee());
 		getCommand("heal").setExecutor(new Heal());
 		getCommand("nick").setExecutor(new nick(this));
+		getCommand("setworldspawn").setExecutor(new setworldspawn());
+		getCommand("seed").setExecutor(new seed());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
