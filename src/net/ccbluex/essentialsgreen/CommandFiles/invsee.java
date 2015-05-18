@@ -1,7 +1,6 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
 import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
-
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
