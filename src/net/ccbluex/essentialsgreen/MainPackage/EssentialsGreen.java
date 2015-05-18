@@ -1,11 +1,10 @@
 package net.ccbluex.essentialsgreen.MainPackage;
 
-/* Please Copy this Code not!
- * 
- */
+/* Please Copy this Code not!*/
 
 import java.io.File;
 import java.io.IOException;
+
 import net.ccbluex.essentialsgreen.CommandFiles.ActionBar;
 import net.ccbluex.essentialsgreen.CommandFiles.Ban;
 import net.ccbluex.essentialsgreen.CommandFiles.Gamemode;
@@ -19,6 +18,7 @@ import net.ccbluex.essentialsgreen.CommandFiles.Unban;
 import net.ccbluex.essentialsgreen.CommandFiles.XP;
 import net.ccbluex.essentialsgreen.CommandFiles.banlist;
 import net.ccbluex.essentialsgreen.CommandFiles.broadcast;
+import net.ccbluex.essentialsgreen.CommandFiles.clear;
 import net.ccbluex.essentialsgreen.CommandFiles.fly;
 import net.ccbluex.essentialsgreen.CommandFiles.give;
 import net.ccbluex.essentialsgreen.CommandFiles.invsee;
@@ -33,6 +33,7 @@ import net.ccbluex.essentialsgreen.ListenerFiles.ExplosionListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.LogListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.MainListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.Signs;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -48,7 +49,6 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 	
 	@Override
 	public void onEnable(){
-		
 		//Register Commands
 		getCommand("tp").setExecutor(new Teleport());
 		getCommand("gm").setExecutor(new Gamemode());
@@ -74,6 +74,7 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("nick").setExecutor(new nick(this));
 		getCommand("setworldspawn").setExecutor(new setworldspawn());
 		getCommand("seed").setExecutor(new seed());
+		getCommand("clear").setExecutor(new clear());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
