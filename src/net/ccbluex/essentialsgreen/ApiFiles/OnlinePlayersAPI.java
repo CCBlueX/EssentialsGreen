@@ -1,9 +1,7 @@
 package net.ccbluex.essentialsgreen.ApiFiles;
 
 import java.util.ArrayList;
-
 import org.bukkit.Bukkit;
-
 import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
 
 public class OnlinePlayersAPI {
