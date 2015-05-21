@@ -7,6 +7,7 @@ import net.ccbluex.essentialsgreen.CommandFiles.ActionBar;
 import net.ccbluex.essentialsgreen.CommandFiles.Ban;
 import net.ccbluex.essentialsgreen.CommandFiles.Gamemode;
 import net.ccbluex.essentialsgreen.CommandFiles.Heal;
+import net.ccbluex.essentialsgreen.CommandFiles.Info;
 import net.ccbluex.essentialsgreen.CommandFiles.Kick;
 import net.ccbluex.essentialsgreen.CommandFiles.SetSpawn;
 import net.ccbluex.essentialsgreen.CommandFiles.Spawn;
@@ -73,6 +74,7 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("setworldspawn").setExecutor(new setworldspawn());
 		getCommand("seed").setExecutor(new seed());
 		getCommand("clear").setExecutor(new clear());
+		getCommand("Info").setExecutor(new Info());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
