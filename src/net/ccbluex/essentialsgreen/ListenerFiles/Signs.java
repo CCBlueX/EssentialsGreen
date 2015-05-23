@@ -2,7 +2,6 @@ package net.ccbluex.essentialsgreen.ListenerFiles;
 
 import net.ccbluex.essentialsgreen.ApiFiles.ItemManager;
 import net.ccbluex.essentialsgreen.ApiFiles.NumberManager;
-
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
