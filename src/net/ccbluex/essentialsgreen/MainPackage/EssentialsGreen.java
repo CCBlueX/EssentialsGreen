@@ -2,7 +2,7 @@ package net.ccbluex.essentialsgreen.MainPackage;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
+
 import net.ccbluex.essentialsgreen.CommandFiles.ActionBar;
 import net.ccbluex.essentialsgreen.CommandFiles.Ban;
 import net.ccbluex.essentialsgreen.CommandFiles.Gamemode;
@@ -13,10 +13,12 @@ import net.ccbluex.essentialsgreen.CommandFiles.Spawn;
 import net.ccbluex.essentialsgreen.CommandFiles.Teleport;
 import net.ccbluex.essentialsgreen.CommandFiles.Time;
 import net.ccbluex.essentialsgreen.CommandFiles.Unban;
+import net.ccbluex.essentialsgreen.CommandFiles.Whitelist;
 import net.ccbluex.essentialsgreen.CommandFiles.XP;
 import net.ccbluex.essentialsgreen.CommandFiles.banlist;
 import net.ccbluex.essentialsgreen.CommandFiles.broadcast;
 import net.ccbluex.essentialsgreen.CommandFiles.clear;
+import net.ccbluex.essentialsgreen.CommandFiles.defaultgamemode;
 import net.ccbluex.essentialsgreen.CommandFiles.fly;
 import net.ccbluex.essentialsgreen.CommandFiles.give;
 import net.ccbluex.essentialsgreen.CommandFiles.invsee;
@@ -32,16 +34,19 @@ import net.ccbluex.essentialsgreen.ListenerFiles.ExplosionListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.LogListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.MainListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.Signs;
+import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Reload;
+import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Stop;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 
-	public static ArrayList<String> OnlinePlayers = new ArrayList<String>();
 	public static String prefix = "§2[EG]§e ";
 	public File SpawnF;
 	public YamlConfiguration SpawnYaml;
@@ -75,6 +80,11 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("seed").setExecutor(new seed());
 		getCommand("clear").setExecutor(new clear());
 		getCommand("list").setExecutor(new list());
+		getCommand("defaultgamemode").setExecutor(new defaultgamemode());
+		getCommand("stop").setExecutor(new Stop());
+		getCommand("reload").setExecutor(new Reload());
+		getCommand("rl").setExecutor(new Reload());
+		getCommand("whitelist").setExecutor(new Whitelist());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
@@ -86,11 +96,12 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		SpawnF = new File("plugins/EssentialsGreen/Spawn.yml");
 		SpawnYaml = YamlConfiguration.loadConfiguration(SpawnF);
 		try{SpawnYaml.save(SpawnF);}catch (IOException e){e.printStackTrace();}
+		ReloadPlayerGroupPrefix();
 		System.out.println("[EssentialsGreen] Load Completed");
 	}
 
 	@Override
-	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
+	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args){
 		if(cmd.getName().equalsIgnoreCase("eg") | cmd.getName().equalsIgnoreCase("EssentialsGreen")){
 			if(args.length == 0){
 				sender.sendMessage(prefix + "By Izuna Seikatsu | [Izuna]\n§3"
@@ -105,11 +116,37 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 				}else if(args[0].equalsIgnoreCase("reload")){
 					if(sender.hasPermission("EssentialsGreen.reload")){
 						reloadConfig();
+						SpawnF = new File("plugins/EssentialsGreen/Spawn.yml");
+						SpawnYaml = YamlConfiguration.loadConfiguration(SpawnF);
 						sender.sendMessage(prefix + "Config Reload completed");
-					}
+					}else sender.sendMessage(EssentialsGreen.prefix + "You do not have the required permissions");
 				}
 			}
 		}
 		return true;
+	}
+	
+	public void ReloadPlayerGroupPrefix(){
+		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable() {
+			@Override
+			public void run() {
+				SetforAllPlayerGroupPrefix();
+			}
+		}, 0, 30);
+	}
+	
+	public void SetforAllPlayerGroupPrefix(){
+		for(Player p : Bukkit.getOnlinePlayers()){
+			File File = new File("plugins/EssentialsGreen/UserData/" + p.getUniqueId().toString() + ".data");
+			YamlConfiguration YF = YamlConfiguration.loadConfiguration(File);
+			if(!(Bukkit.getPluginCommand("pex") == null)){
+				YF.set("GroupPrefix", ru.tehkode.permissions.bukkit.PermissionsEx.getUser(p).getPrefix());
+			}else YF.set("GroupPrefix", "");
+			try{
+				YF.save(File);
+			}catch(IOException e) {
+				e.printStackTrace();
+			}
+		}
 	}
 }

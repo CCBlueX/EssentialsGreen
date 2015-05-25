@@ -1,6 +1,5 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
-import java.util.ArrayList;
 import net.ccbluex.essentialsgreen.ApiFiles.NumberManager;
 import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
 import org.bukkit.Bukkit;
@@ -26,9 +25,8 @@ public class spawnpoint implements CommandExecutor {
 				if(sender instanceof Player){
 					Player p = (Player)sender;
 					if(args[0].equalsIgnoreCase("@a")){
-						ArrayList<String> Players = EssentialsGreen.OnlinePlayers;
-						for(int i = 0; Players.size() > i; i++){
-							Bukkit.getPlayer(Players.get(i)).setBedSpawnLocation(p.getLocation());
+						for(Player target : Bukkit.getOnlinePlayers()){
+							target.setBedSpawnLocation(p.getLocation());
 						}
 						p.sendMessage(EssentialsGreen.prefix + "Spawn Location set from All Players!");
 					}else{
@@ -47,10 +45,8 @@ public class spawnpoint implements CommandExecutor {
 					World World = Bukkit.getWorld(args[4]);
 					Location loc = new Location(World, X, Y, Z);
 					if(args[0].equalsIgnoreCase("@a")){
-						ArrayList<String> Players = EssentialsGreen.OnlinePlayers;
-						for(int i = 0; Players.size() > i; i++){
-							Player p = Bukkit.getPlayer(Players.get(i));
-							p.setBedSpawnLocation(p.getLocation());
+						for(Player target : Bukkit.getOnlinePlayers()){
+							target.setBedSpawnLocation(loc);
 						}
 						sender.sendMessage(EssentialsGreen.prefix + "Spawn Location set from All Players to " + X + " " + Y + " " + Z + "!");
 					}else{
