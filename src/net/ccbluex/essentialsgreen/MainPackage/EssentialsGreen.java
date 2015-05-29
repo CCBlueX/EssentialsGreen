@@ -2,7 +2,6 @@ package net.ccbluex.essentialsgreen.MainPackage;
 
 import java.io.File;
 import java.io.IOException;
-
 import net.ccbluex.essentialsgreen.CommandFiles.ActionBar;
 import net.ccbluex.essentialsgreen.CommandFiles.Ban;
 import net.ccbluex.essentialsgreen.CommandFiles.Gamemode;
@@ -36,7 +35,6 @@ import net.ccbluex.essentialsgreen.ListenerFiles.MainListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.Signs;
 import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Reload;
 import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Stop;
-
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -85,6 +83,7 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("reload").setExecutor(new Reload());
 		getCommand("rl").setExecutor(new Reload());
 		getCommand("whitelist").setExecutor(new Whitelist());
+		// Not Finish! getCommand("toggledownfall").setExecutor(new toggledownfall());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
