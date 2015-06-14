@@ -2,6 +2,7 @@ package net.ccbluex.essentialsgreen.MainPackage;
 
 import java.io.File;
 import java.io.IOException;
+
 import net.ccbluex.essentialsgreen.CommandFiles.ActionBar;
 import net.ccbluex.essentialsgreen.CommandFiles.Ban;
 import net.ccbluex.essentialsgreen.CommandFiles.Gamemode;
@@ -38,6 +39,7 @@ import net.ccbluex.essentialsgreen.ListenerFiles.MainListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.Signs;
 import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Reload;
 import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Stop;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -45,6 +47,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.spigotmc.Metrics;
 
 public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 
@@ -94,6 +97,14 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new Signs(), this);
 		Bukkit.getPluginManager().registerEvents(new LogListener(), this);
+		//StartMetrics
+		try{
+	        Metrics metrics = new Metrics();
+	        metrics.start();
+	        System.out.println("[EssentialsGreen] Metrics start!");
+	    }catch (IOException e) {
+	        System.err.println("[EssentialsGreen] Metrics start failed!");
+	    }
 		//ConfigFile
 		saveDefaultConfig();
 		//SpawnFile
