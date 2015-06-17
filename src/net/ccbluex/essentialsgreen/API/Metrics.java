@@ -1,4 +1,4 @@
-package net.ccbluex.essentialsgreen.Metrics;
+package net.ccbluex.essentialsgreen.API;
 
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;

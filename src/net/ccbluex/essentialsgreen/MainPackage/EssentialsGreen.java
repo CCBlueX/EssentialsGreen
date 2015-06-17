@@ -1,7 +1,13 @@
 package net.ccbluex.essentialsgreen.MainPackage;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.net.MalformedURLException;
+import java.net.URL;
+import net.ccbluex.essentialsgreen.API.Metrics;
 import net.ccbluex.essentialsgreen.CommandFiles.ActionBar;
 import net.ccbluex.essentialsgreen.CommandFiles.Ban;
 import net.ccbluex.essentialsgreen.CommandFiles.Gamemode;
@@ -19,6 +25,7 @@ import net.ccbluex.essentialsgreen.CommandFiles.banlist;
 import net.ccbluex.essentialsgreen.CommandFiles.broadcast;
 import net.ccbluex.essentialsgreen.CommandFiles.clear;
 import net.ccbluex.essentialsgreen.CommandFiles.defaultgamemode;
+import net.ccbluex.essentialsgreen.CommandFiles.effect;
 import net.ccbluex.essentialsgreen.CommandFiles.fly;
 import net.ccbluex.essentialsgreen.CommandFiles.give;
 import net.ccbluex.essentialsgreen.CommandFiles.invsee;
@@ -36,7 +43,6 @@ import net.ccbluex.essentialsgreen.ListenerFiles.ExplosionListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.LogListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.MainListener;
 import net.ccbluex.essentialsgreen.ListenerFiles.Signs;
-import net.ccbluex.essentialsgreen.Metrics.Metrics;
 import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Reload;
 import net.ccbluex.essentialsgreen.ServerManageCommandFiles.Stop;
 import org.bukkit.Bukkit;
@@ -90,6 +96,7 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("warp").setExecutor(new Warp());
 		getCommand("skull").setExecutor(new skull());
 		getCommand("spawnmob").setExecutor(new spawnmob());
+		getCommand("effect").setExecutor(new effect());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
@@ -123,7 +130,14 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 			}
 		}, 0, 20);
 		System.out.println("[EssentialsGreen] Load Completed");
-		System.out.println("[EssentialsGreen]");
+		//AutoUpdater
+		boolean b = Checkversion();
+
+		if(b == false){
+			System.out.println("[EssentialsGreen] No New Version Avaible");
+		}else{
+			System.out.println("[EssentialsGreen] New Version Avaible");
+		}
 	}
 
 	@Override
@@ -166,4 +180,31 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 			try{YF.save(File);}catch(IOException e){e.printStackTrace();}
 		}
 	}
+
+    public boolean Checkversion(){
+		String check = ReadURL("https://www.dropbox.com/s/9h6yniux4w96ozl/Version.txt?dl=1");
+		if(check.contains("CurrentVersion: " + getDescription().getVersion())){
+			return false;
+		}else{
+			return true;
+		}
+	}
+
+    private static String ReadURL(String URL){
+		  String re = "";
+		  try{
+			  URL url = new URL(URL);
+			  Reader is = new InputStreamReader(url.openStream());
+			  BufferedReader in = new BufferedReader(is);
+			  for(String s; ( s = in.readLine() )!= null;){
+				  re = re + " " +s;
+			  }
+			  in.close();
+		  }catch(MalformedURLException e){
+			  System.out.println( "MalformedURLException: " + e );
+		  }catch(IOException e){
+			  System.out.println( "IOException: " + e );
+		  }
+		  return re;
+    }
 }
