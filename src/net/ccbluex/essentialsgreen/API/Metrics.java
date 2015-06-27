@@ -3,10 +3,8 @@ package net.ccbluex.essentialsgreen.API;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.configuration.InvalidConfigurationException;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginDescriptionFile;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -296,7 +294,6 @@ public class Metrics {
     /**
      * Generic method that posts a plugin to the metrics website
      */
-    @SuppressWarnings("unused")
 	private void postPlugin(final boolean isPing) throws IOException {
         // The plugin's description file containg all of the plugin data such as name, version, author, etc
         final PluginDescriptionFile description = plugin.getDescription();
@@ -306,11 +303,7 @@ public class Metrics {
         data.append(encode("guid")).append('=').append(encode(guid));
         encodeDataPair(data, "version", description.getVersion());
         encodeDataPair(data, "server", Bukkit.getVersion());
-        int OnlinePlayers = 0;
-        for(Player p : Bukkit.getOnlinePlayers()){
-        	OnlinePlayers++;
-        }
-        encodeDataPair(data, "players", Integer.toString(OnlinePlayers));
+        encodeDataPair(data, "players", Integer.toString(Bukkit.getOnlinePlayers().size()));
         encodeDataPair(data, "revision", String.valueOf(REVISION));
 
         // If we're pinging, append it
