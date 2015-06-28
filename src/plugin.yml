@@ -3,7 +3,7 @@ version: 3.3
 author: Izuna
 IsDevBuild: 'true'
 
-main: net.ccbluex.essentialsgreenEssentialsGreen
+main: net.ccbluex.essentialsgreen.EssentialsGreen
 commands:
      EssentialsGreen:
           usage: /<command>
