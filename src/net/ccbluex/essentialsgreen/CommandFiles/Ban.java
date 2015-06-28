@@ -1,6 +1,6 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
-import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 import java.io.File;
 import java.io.IOException;
 import org.bukkit.Bukkit;

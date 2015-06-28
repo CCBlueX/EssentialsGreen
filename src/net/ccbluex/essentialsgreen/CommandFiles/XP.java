@@ -1,14 +1,13 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
-import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
-
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-public class XP implements CommandExecutor {
+public class xp implements CommandExecutor {
 
 	@SuppressWarnings("unused")
 	@Override

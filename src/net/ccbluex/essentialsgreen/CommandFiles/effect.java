@@ -1,7 +1,6 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
-import net.ccbluex.essentialsgreen.MainPackage.EssentialsGreen;
-
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -41,7 +40,7 @@ public class effect implements CommandExecutor {
 		}
 		return true;
 	}
-	
+
 	public void setPotionEffect(Player target, CommandSender sender, String[] args, int length, int Level){
 		PotionEffectType E = PotionEffectType.getByName(args[1]);
 		if(E != null){
