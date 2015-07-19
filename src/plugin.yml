@@ -1,7 +1,7 @@
 name: EssentialsGreen
 version: 3.3
 author: Izuna
-IsDevBuild: 'true'
+IsDevBuild: 'false'
 
 main: net.ccbluex.essentialsgreen.EssentialsGreen
 commands:
