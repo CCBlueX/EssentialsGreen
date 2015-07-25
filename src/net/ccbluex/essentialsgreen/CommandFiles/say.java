@@ -1,6 +1,7 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
+import net.ccbluex.essentialsgreen.API.StringAPI;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -15,15 +16,8 @@ public class say implements CommandExecutor {
 			if(args.length == 0){
 				sender.sendMessage(EssentialsGreen.prefix + "/say <Message>");
 			}else if(args.length > 0){
-				String Text = "";
-				for(int i = 0; args.length > i; i++){
-					if(Text == args[i]){
-						Text = Text + " " + args[i];
-					}else{
-						Text = args[i];
-					}
-				}
-				Bukkit.broadcastMessage("§3[§lSay§r§3] §e--->§f " + Text.replace('&', '§'));
+				String Text = StringAPI.toCompleteString(args, 0).replace('&', '§');
+				Bukkit.broadcastMessage("§3[§lSay§r§3] §e--->§f " + Text);
 				sender.sendMessage(EssentialsGreen.prefix + "Message sent!");
 			}
 		}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] You do not have the required permissions");

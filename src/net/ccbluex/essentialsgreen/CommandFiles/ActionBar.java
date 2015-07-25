@@ -2,6 +2,7 @@ package net.ccbluex.essentialsgreen.CommandFiles;
 
 import net.ccbluex.essentialsgreen.API.ActionBarAPI;
 import net.ccbluex.essentialsgreen.API.JavaAPI;
+import net.ccbluex.essentialsgreen.API.StringAPI;
 import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 import org.bukkit.Bukkit;
@@ -16,24 +17,17 @@ public class actionbar extends JavaAPI implements CommandExecutor {
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
 		if(sender.hasPermission("EssentialsGreen.actionbar")){
 			if(args.length == 0){
-				sender.sendMessage(EssentialsGreen.prefix + "/actionbar <Player|@a> <Message>");
+				sender.sendMessage(EssentialsGreen.prefix + "/actionbar <Player|@a> <Message...>");
 			}else if(args.length > 1){
-				String Text = "";
-				for(int i = 1; args.length > i; i++){
-					if(Text == args[i]){
-						Text = Text + " " + args[i];
-					}else{
-						Text = args[i];
-					}
-				}
+				String Text = StringAPI.toCompleteString(args, 1).replace('&', '§');
 				if(args[0].equalsIgnoreCase("@a")){
 					for(Player p : Bukkit.getOnlinePlayers()){
-						ActionBarAPI.sendActionBar(p, args[1]);
+						ActionBarAPI.sendActionBar(p, Text);
 					}
 				}else{
 					Player target = Bukkit.getPlayer(args[0]);
 					if(!(target == null)){
-						ActionBarAPI.sendActionBar(target, args[1]);
+						ActionBarAPI.sendActionBar(target, Text);
 						sender.sendMessage(EssentialsGreen.prefix + "Message sent to " + args[0]);
 					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This target player is not online");
 				}

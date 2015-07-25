@@ -1,13 +1,14 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
+
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
-public class defaultgamemode implements CommandExecutor {
+public class defaultgamemode implements CommandExecutor{
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
