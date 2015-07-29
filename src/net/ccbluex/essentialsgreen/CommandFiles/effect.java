@@ -1,6 +1,8 @@
 package net.ccbluex.essentialsgreen.CommandFiles;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
+import net.ccbluex.essentialsgreen.API.StringAPI;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -22,15 +24,15 @@ public class effect implements CommandExecutor {
 			}else if(args.length == 3){
 				Player target = Bukkit.getPlayer(args[0]);
 				if(target != null){
-					if(Integer.getInteger(args[2]) != null){
+					if(StringAPI.isNumber(args[2])){
 						setPotionEffect(target, sender, args, 20*Integer.getInteger(args[2]), 0);
 					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] Write a Time number!");
 				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The Player is not online!");
 			}else if(args.length > 3){
 				Player target = Bukkit.getPlayer(args[0]);
 				if(target != null){
-					if(Integer.getInteger(args[2]) != null){
-						if(Integer.getInteger(args[3]) != null){
+					if(StringAPI.isNumber(args[2])){
+						if(StringAPI.isNumber(args[3])){
 							if(Integer.getInteger(args[3]) != 0){
 								setPotionEffect(target, sender, args, 20*Integer.getInteger(args[2]), Integer.getInteger(args[3])-1);
 							}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The level number must be higher his 0!");
