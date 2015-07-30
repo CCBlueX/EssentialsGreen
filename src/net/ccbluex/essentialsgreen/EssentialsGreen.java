@@ -13,46 +13,45 @@ import net.ccbluex.essentialsgreen.API.MySQLAPI;
 import net.ccbluex.essentialsgreen.API.StringAPI;
 import net.ccbluex.essentialsgreen.API.TablistTitleAPI;
 import net.ccbluex.essentialsgreen.API.TitleAPI;
-import net.ccbluex.essentialsgreen.CommandFiles.Reload;
-import net.ccbluex.essentialsgreen.CommandFiles.Stop;
-import net.ccbluex.essentialsgreen.CommandFiles.actionbar;
-import net.ccbluex.essentialsgreen.CommandFiles.Ban;
-import net.ccbluex.essentialsgreen.CommandFiles.asConsole;
-import net.ccbluex.essentialsgreen.CommandFiles.banlist;
-import net.ccbluex.essentialsgreen.CommandFiles.broadcast;
-import net.ccbluex.essentialsgreen.CommandFiles.clear;
-import net.ccbluex.essentialsgreen.CommandFiles.defaultgamemode;
-import net.ccbluex.essentialsgreen.CommandFiles.effect;
-import net.ccbluex.essentialsgreen.CommandFiles.fly;
-import net.ccbluex.essentialsgreen.CommandFiles.gamemode;
-import net.ccbluex.essentialsgreen.CommandFiles.give;
-import net.ccbluex.essentialsgreen.CommandFiles.heal;
-import net.ccbluex.essentialsgreen.CommandFiles.invsee;
-import net.ccbluex.essentialsgreen.CommandFiles.kick;
-import net.ccbluex.essentialsgreen.CommandFiles.kill;
-import net.ccbluex.essentialsgreen.CommandFiles.list;
-import net.ccbluex.essentialsgreen.CommandFiles.msg;
-import net.ccbluex.essentialsgreen.CommandFiles.nick;
-import net.ccbluex.essentialsgreen.CommandFiles.say;
-import net.ccbluex.essentialsgreen.CommandFiles.seed;
-import net.ccbluex.essentialsgreen.CommandFiles.setspawn;
-import net.ccbluex.essentialsgreen.CommandFiles.setworldspawn;
-import net.ccbluex.essentialsgreen.CommandFiles.skull;
-import net.ccbluex.essentialsgreen.CommandFiles.spawn;
-import net.ccbluex.essentialsgreen.CommandFiles.spawnmob;
-import net.ccbluex.essentialsgreen.CommandFiles.spawnpoint;
-import net.ccbluex.essentialsgreen.CommandFiles.speed;
-import net.ccbluex.essentialsgreen.CommandFiles.time;
-import net.ccbluex.essentialsgreen.CommandFiles.tp;
-import net.ccbluex.essentialsgreen.CommandFiles.unban;
-import net.ccbluex.essentialsgreen.CommandFiles.warp;
-import net.ccbluex.essentialsgreen.CommandFiles.whitelist;
-import net.ccbluex.essentialsgreen.CommandFiles.xp;
+import net.ccbluex.essentialsgreen.Commands.Reload;
+import net.ccbluex.essentialsgreen.Commands.Stop;
+import net.ccbluex.essentialsgreen.Commands.Ban;
+import net.ccbluex.essentialsgreen.Commands.asConsole;
+import net.ccbluex.essentialsgreen.Commands.banlist;
+import net.ccbluex.essentialsgreen.Commands.broadcast;
+import net.ccbluex.essentialsgreen.Commands.clear;
+import net.ccbluex.essentialsgreen.Commands.defaultgamemode;
+import net.ccbluex.essentialsgreen.Commands.effect;
+import net.ccbluex.essentialsgreen.Commands.fly;
+import net.ccbluex.essentialsgreen.Commands.gamemode;
+import net.ccbluex.essentialsgreen.Commands.give;
+import net.ccbluex.essentialsgreen.Commands.heal;
+import net.ccbluex.essentialsgreen.Commands.invsee;
+import net.ccbluex.essentialsgreen.Commands.kick;
+import net.ccbluex.essentialsgreen.Commands.kill;
+import net.ccbluex.essentialsgreen.Commands.list;
+import net.ccbluex.essentialsgreen.Commands.msg;
+import net.ccbluex.essentialsgreen.Commands.nick;
+import net.ccbluex.essentialsgreen.Commands.say;
+import net.ccbluex.essentialsgreen.Commands.seed;
+import net.ccbluex.essentialsgreen.Commands.setspawn;
+import net.ccbluex.essentialsgreen.Commands.setworldspawn;
+import net.ccbluex.essentialsgreen.Commands.skull;
+import net.ccbluex.essentialsgreen.Commands.spawn;
+import net.ccbluex.essentialsgreen.Commands.spawnmob;
+import net.ccbluex.essentialsgreen.Commands.spawnpoint;
+import net.ccbluex.essentialsgreen.Commands.speed;
+import net.ccbluex.essentialsgreen.Commands.time;
+import net.ccbluex.essentialsgreen.Commands.tp;
+import net.ccbluex.essentialsgreen.Commands.unban;
+import net.ccbluex.essentialsgreen.Commands.warp;
+import net.ccbluex.essentialsgreen.Commands.whitelist;
+import net.ccbluex.essentialsgreen.Commands.xp;
 import net.ccbluex.essentialsgreen.CommandManager.onTabCompleteManager;
-import net.ccbluex.essentialsgreen.ListenerFiles.ExplosionListener;
-import net.ccbluex.essentialsgreen.ListenerFiles.LogListener;
-import net.ccbluex.essentialsgreen.ListenerFiles.MainListener;
-import net.ccbluex.essentialsgreen.ListenerFiles.Signs;
+import net.ccbluex.essentialsgreen.Listeners.ExplosionListener;
+import net.ccbluex.essentialsgreen.Listeners.LogListener;
+import net.ccbluex.essentialsgreen.Listeners.MainListener;
+import net.ccbluex.essentialsgreen.Listeners.Signs;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -62,7 +61,6 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-@SuppressWarnings("deprecation")
 public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 
 	public static String prefix = "§2[EG]§e ";
@@ -71,9 +69,6 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 
 	@Override
 	public void onEnable(){
-		/* Here Register all Commands!
-		 * And The TabCompleter!
-		 */
 		getCommand("tp").setExecutor(new tp());
 		getCommand("tp").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("gm").setExecutor(new gamemode());
@@ -146,15 +141,6 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("effect").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("asConsole").setExecutor(new asConsole());
 		getCommand("asConsole").setTabCompleter(new onTabCompleteManager(this));
-		//1.8.7 CraftBukkit/Spigot commands
-		try{
-			Class.forName("org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer");
-			getCommand("actionbar").setExecutor(new actionbar());
-			getCommand("actionbar").setTabCompleter(new onTabCompleteManager(this));
-			System.out.println("[EssentialsGreen] The actionbar command is avaible");
-		}catch(ClassNotFoundException e1){
-			System.out.println("[EssentialsGreen] Please update your version to the Spigot 1.8.7 : The Actionbar command is disable!");
-		}
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
@@ -199,24 +185,21 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		JavaAPI.RegisterAPIs(APIs);
 		//AutoUpdater
 		String AutoUpdateString = null;
-		YamlConfiguration Dec = YamlConfiguration.loadConfiguration(getResource("plugin.yml"));
-		if(Dec.getString("IsDevBuild").equalsIgnoreCase("false")){
-			String[] File = InternetAPI.ReadURL("https://www.dropbox.com/s/p2h0a0umvwmcmy5/Info.txt?dl=1").split(",");
-			if(!File[0].contains(getDescription().getVersion())){
-				AutoUpdateString = "[EssentialsGreen] New Version Avaible";
-				if(getConfig().getString("AutoUpdate").equalsIgnoreCase("true")){
+		String[] File = InternetAPI.ReadURL("https://www.dropbox.com/s/p2h0a0umvwmcmy5/Info.txt?dl=1").split(",");
+		if(new Float(File[0]) > new Float(getDescription().getVersion())){
+			AutoUpdateString = "[EssentialsGreen] New Version Avaible";
+			if(getConfig().getString("AutoUpdate").equalsIgnoreCase("true")){
 					AutoUpdateString = "[EssentialsGreen] The new version is in Downloading...!";
-					try{
-						InternetAPI.downloadFile(File[1], "plugins/EssentialsGreen.jar");
+				try{
+					InternetAPI.downloadFile(File[1], "plugins/EssentialsGreen.jar");
 						Bukkit.reload();
-					}catch(IllegalStateException | IOException e){
-						e.printStackTrace();
-					}
+				}catch(IllegalStateException | IOException e){
+					e.printStackTrace();
 				}
-			}else{
-				AutoUpdateString = "[EssentialsGreen] No New Version Avaible";
 			}
-		}else AutoUpdateString = "[EssentialsGreen] Disable AutoUpdater rampart this version a Developer Version is!";
+		}else{
+			AutoUpdateString = "[EssentialsGreen] No New Version Avaible";
+		}
 		System.out.println(AutoUpdateString);
 		System.out.println("[EssentialsGreen] Load Completed");
 	}
