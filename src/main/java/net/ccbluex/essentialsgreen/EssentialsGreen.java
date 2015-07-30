@@ -8,7 +8,6 @@ import java.util.Collection;
 import net.ccbluex.essentialsgreen.API.InternetAPI;
 import net.ccbluex.essentialsgreen.API.ItemManagerAPI;
 import net.ccbluex.essentialsgreen.API.JavaAPI;
-import net.ccbluex.essentialsgreen.API.Metrics;
 import net.ccbluex.essentialsgreen.API.MySQLAPI;
 import net.ccbluex.essentialsgreen.API.StringAPI;
 import net.ccbluex.essentialsgreen.API.TablistTitleAPI;
@@ -60,6 +59,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.mcstats.Metrics;
 
 public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 
