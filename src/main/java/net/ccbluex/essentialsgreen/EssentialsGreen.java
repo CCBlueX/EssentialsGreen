@@ -14,7 +14,7 @@ import net.ccbluex.essentialsgreen.API.TablistTitleAPI;
 import net.ccbluex.essentialsgreen.API.TitleAPI;
 import net.ccbluex.essentialsgreen.Commands.Reload;
 import net.ccbluex.essentialsgreen.Commands.Stop;
-import net.ccbluex.essentialsgreen.Commands.Ban;
+import net.ccbluex.essentialsgreen.Commands.ban;
 import net.ccbluex.essentialsgreen.Commands.asConsole;
 import net.ccbluex.essentialsgreen.Commands.banlist;
 import net.ccbluex.essentialsgreen.Commands.broadcast;
@@ -81,7 +81,7 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("spawn").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("kick").setExecutor(new kick(this));
 		getCommand("kick").setTabCompleter(new onTabCompleteManager(this));
-		getCommand("ban").setExecutor(new Ban(this));
+		getCommand("ban").setExecutor(new ban(this));
 		getCommand("ban").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("unban").setExecutor(new unban(this));
 		getCommand("unban").setTabCompleter(new onTabCompleteManager(this));
