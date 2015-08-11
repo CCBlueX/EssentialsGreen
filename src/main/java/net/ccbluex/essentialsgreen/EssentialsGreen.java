@@ -2,16 +2,7 @@ package net.ccbluex.essentialsgreen;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collection;
 
-import net.ccbluex.essentialsgreen.API.InternetAPI;
-import net.ccbluex.essentialsgreen.API.ItemManagerAPI;
-import net.ccbluex.essentialsgreen.API.JavaAPI;
-import net.ccbluex.essentialsgreen.API.MySQLAPI;
-import net.ccbluex.essentialsgreen.API.StringAPI;
-import net.ccbluex.essentialsgreen.API.TablistTitleAPI;
-import net.ccbluex.essentialsgreen.API.TitleAPI;
 import net.ccbluex.essentialsgreen.Commands.Reload;
 import net.ccbluex.essentialsgreen.Commands.Stop;
 import net.ccbluex.essentialsgreen.Commands.ban;
@@ -40,10 +31,12 @@ import net.ccbluex.essentialsgreen.Commands.spawn;
 import net.ccbluex.essentialsgreen.Commands.spawnmob;
 import net.ccbluex.essentialsgreen.Commands.spawnpoint;
 import net.ccbluex.essentialsgreen.Commands.speed;
+import net.ccbluex.essentialsgreen.Commands.tempban;
 import net.ccbluex.essentialsgreen.Commands.time;
 import net.ccbluex.essentialsgreen.Commands.tp;
 import net.ccbluex.essentialsgreen.Commands.tpall;
 import net.ccbluex.essentialsgreen.Commands.unban;
+import net.ccbluex.essentialsgreen.Commands.vanish;
 import net.ccbluex.essentialsgreen.Commands.warp;
 import net.ccbluex.essentialsgreen.Commands.whitelist;
 import net.ccbluex.essentialsgreen.Commands.xp;
@@ -52,6 +45,7 @@ import net.ccbluex.essentialsgreen.Listeners.ExplosionListener;
 import net.ccbluex.essentialsgreen.Listeners.LogListener;
 import net.ccbluex.essentialsgreen.Listeners.MainListener;
 import net.ccbluex.essentialsgreen.Listeners.Signs;
+import net.ccbluex.essentialsgreen.util.InternetAPI;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -72,8 +66,6 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 	public void onEnable(){
 		getCommand("tp").setExecutor(new tp());
 		getCommand("tp").setTabCompleter(new onTabCompleteManager(this));
-		getCommand("gm").setExecutor(new gamemode());
-		getCommand("gm").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("gamemode").setExecutor(new gamemode());
 		getCommand("gamemode").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("setspawn").setExecutor(new setspawn(this));
@@ -126,8 +118,6 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("stop").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("reload").setExecutor(new Reload());
 		getCommand("reload").setTabCompleter(new onTabCompleteManager(this));
-		getCommand("rl").setExecutor(new Reload());
-		getCommand("rl").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("whitelist").setExecutor(new whitelist());
 		getCommand("whitelist").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("warp").setExecutor(new warp());
@@ -144,6 +134,9 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("asConsole").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("tpall").setExecutor(new tpall());
 		getCommand("tpall").setTabCompleter(new onTabCompleteManager(this));
+		getCommand("tempban").setExecutor(new tempban(this));
+		getCommand("tempban").setTabCompleter(new onTabCompleteManager(this));
+		getCommand("vanish").setExecutor(new vanish());
 		//Register Listeners
 		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new ExplosionListener(this), this);
@@ -176,16 +169,6 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 				SFAGroup();
 			}
 		}, 0, 5);
-		//APIManaging
-		Collection<Object> APIs = new ArrayList<Object>();
-		APIs.add(new JavaAPI());
-		APIs.add(new InternetAPI());
-		APIs.add(new ItemManagerAPI());
-		APIs.add(new StringAPI());
-		APIs.add(new TitleAPI());
-		APIs.add(new TablistTitleAPI());
-		APIs.add(new MySQLAPI());
-		JavaAPI.RegisterAPIs(APIs);
 		//AutoUpdater
 		String AutoUpdateString = null;
 		String[] File = InternetAPI.ReadURL("https://www.dropbox.com/s/p2h0a0umvwmcmy5/Info.txt?dl=1").split(",");

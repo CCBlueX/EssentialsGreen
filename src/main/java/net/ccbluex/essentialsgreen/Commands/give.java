@@ -1,7 +1,8 @@
 package net.ccbluex.essentialsgreen.Commands;
 
-import net.ccbluex.essentialsgreen.API.ItemManagerAPI;
 import net.ccbluex.essentialsgreen.EssentialsGreen;
+import net.ccbluex.essentialsgreen.util.ItemManagerAPI;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.Command;

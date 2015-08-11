@@ -1,7 +1,7 @@
 package net.ccbluex.essentialsgreen.Commands;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.API.StringAPI;
+import net.ccbluex.essentialsgreen.util.StringAPI;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;

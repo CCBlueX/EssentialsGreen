@@ -1,8 +1,9 @@
 package net.ccbluex.essentialsgreen.Listeners;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.API.ItemManagerAPI;
-import net.ccbluex.essentialsgreen.API.StringAPI;
+import net.ccbluex.essentialsgreen.util.ItemManagerAPI;
+import net.ccbluex.essentialsgreen.util.StringAPI;
+
 import org.bukkit.Bukkit;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
