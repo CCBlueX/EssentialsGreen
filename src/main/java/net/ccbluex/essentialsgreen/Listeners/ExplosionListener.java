@@ -1,7 +1,6 @@
 package net.ccbluex.essentialsgreen.Listeners;
 
 import java.util.ArrayList;
-import net.ccbluex.essentialsgreen.EssentialsGreen;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -11,6 +10,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.util.Vector;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 @SuppressWarnings("deprecation")
 public class ExplosionListener implements Listener {

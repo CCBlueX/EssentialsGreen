@@ -1,9 +1,5 @@
 package net.ccbluex.essentialsgreen.Listeners;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.ItemManagerAPI;
-import net.ccbluex.essentialsgreen.util.StringAPI;
-
 import org.bukkit.Bukkit;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
@@ -13,6 +9,10 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
+import net.ccbluex.essentialsgreen.util.ItemManagerAPI;
+import net.ccbluex.essentialsgreen.util.StringAPI;
 
 public class Signs implements Listener {
 

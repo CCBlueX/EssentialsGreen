@@ -1,7 +1,5 @@
 package net.ccbluex.essentialsgreen.CommandManager;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -17,6 +15,8 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.CreatureType;
 import org.bukkit.entity.Player;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 @SuppressWarnings("deprecation")
 public class onTabCompleteManager implements TabCompleter {

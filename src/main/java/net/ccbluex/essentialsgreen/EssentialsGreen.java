@@ -5,10 +5,19 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.UUID;
 
-import net.ccbluex.essentialsgreen.Commands.Reload;
-import net.ccbluex.essentialsgreen.Commands.Stop;
-import net.ccbluex.essentialsgreen.Commands.ban;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.mcstats.Metrics;
+
+import net.ccbluex.essentialsgreen.CommandManager.onTabCompleteManager;
 import net.ccbluex.essentialsgreen.Commands.asConsole;
+import net.ccbluex.essentialsgreen.Commands.ban;
 import net.ccbluex.essentialsgreen.Commands.banlist;
 import net.ccbluex.essentialsgreen.Commands.broadcast;
 import net.ccbluex.essentialsgreen.Commands.clear;
@@ -24,6 +33,7 @@ import net.ccbluex.essentialsgreen.Commands.kill;
 import net.ccbluex.essentialsgreen.Commands.list;
 import net.ccbluex.essentialsgreen.Commands.msg;
 import net.ccbluex.essentialsgreen.Commands.nick;
+import net.ccbluex.essentialsgreen.Commands.reload;
 import net.ccbluex.essentialsgreen.Commands.say;
 import net.ccbluex.essentialsgreen.Commands.seed;
 import net.ccbluex.essentialsgreen.Commands.setspawn;
@@ -33,6 +43,7 @@ import net.ccbluex.essentialsgreen.Commands.spawn;
 import net.ccbluex.essentialsgreen.Commands.spawnmob;
 import net.ccbluex.essentialsgreen.Commands.spawnpoint;
 import net.ccbluex.essentialsgreen.Commands.speed;
+import net.ccbluex.essentialsgreen.Commands.stop;
 import net.ccbluex.essentialsgreen.Commands.tempban;
 import net.ccbluex.essentialsgreen.Commands.time;
 import net.ccbluex.essentialsgreen.Commands.tp;
@@ -42,7 +53,6 @@ import net.ccbluex.essentialsgreen.Commands.vanish;
 import net.ccbluex.essentialsgreen.Commands.warp;
 import net.ccbluex.essentialsgreen.Commands.whitelist;
 import net.ccbluex.essentialsgreen.Commands.xp;
-import net.ccbluex.essentialsgreen.CommandManager.onTabCompleteManager;
 import net.ccbluex.essentialsgreen.Listeners.ExplosionListener;
 import net.ccbluex.essentialsgreen.Listeners.LogListener;
 import net.ccbluex.essentialsgreen.Listeners.MainListener;
@@ -52,16 +62,6 @@ import net.ccbluex.essentialsgreen.util.InternetAPI;
 import net.ccbluex.essentialsgreen.util.Results;
 import net.ccbluex.essentialsgreen.util.Warp;
 import net.ccbluex.essentialsgreen.util.WarpManager;
-
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
-import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.mcstats.Metrics;
 
 public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 
@@ -121,9 +121,9 @@ public class EssentialsGreen extends JavaPlugin implements CommandExecutor {
 		getCommand("list").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("defaultgamemode").setExecutor(new defaultgamemode());
 		getCommand("defaultgamemode").setTabCompleter(new onTabCompleteManager(this));
-		getCommand("stop").setExecutor(new Stop());
+		getCommand("stop").setExecutor(new stop());
 		getCommand("stop").setTabCompleter(new onTabCompleteManager(this));
-		getCommand("reload").setExecutor(new Reload());
+		getCommand("reload").setExecutor(new reload());
 		getCommand("reload").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("whitelist").setExecutor(new whitelist());
 		getCommand("whitelist").setTabCompleter(new onTabCompleteManager(this));

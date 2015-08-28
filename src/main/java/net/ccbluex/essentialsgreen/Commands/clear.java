@@ -1,6 +1,5 @@
 package net.ccbluex.essentialsgreen.Commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
@@ -8,6 +7,8 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class clear implements CommandExecutor {
 

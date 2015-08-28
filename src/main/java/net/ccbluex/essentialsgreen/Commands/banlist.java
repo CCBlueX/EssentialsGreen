@@ -1,11 +1,12 @@
 package net.ccbluex.essentialsgreen.Commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
 import java.io.File;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class banlist implements CommandExecutor {
 

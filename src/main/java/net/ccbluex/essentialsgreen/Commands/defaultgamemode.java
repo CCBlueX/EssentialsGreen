@@ -1,12 +1,12 @@
 package net.ccbluex.essentialsgreen.Commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
-
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class defaultgamemode implements CommandExecutor{
 
