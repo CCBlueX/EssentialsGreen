@@ -8,5 +8,7 @@ package net.ccbluex.essentialsgreen.util;
  *
  */
 public interface EssentialsGreenManager {
+	public String getName();
+	public String getVersion();
 	public WarpManager getWarpManager();
 }

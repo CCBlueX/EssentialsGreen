@@ -1,6 +1,6 @@
 name: EssentialsGreen
 version: 3.5
-author: CCBlueX Team: Izuna
+authors: [Izuna]
 
 main: net.ccbluex.essentialsgreen.EssentialsGreen
 commands:
