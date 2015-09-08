@@ -1,9 +1,12 @@
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.managers;
 
 import java.util.Collection;
 import java.util.UUID;
 
 import org.bukkit.Location;
+
+import net.ccbluex.essentialsgreen.util.Results;
+import net.ccbluex.essentialsgreen.util.Warp;
 
 public interface WarpManager {
 	public Collection<Warp> getWarps();
