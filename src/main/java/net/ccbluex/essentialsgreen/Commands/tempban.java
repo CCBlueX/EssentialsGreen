@@ -1,7 +1,7 @@
 package net.ccbluex.essentialsgreen.Commands;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.StringAPI;
+import net.ccbluex.essentialsgreen.APIs.StringAPI;
 
 import java.io.File;
 import java.io.IOException;

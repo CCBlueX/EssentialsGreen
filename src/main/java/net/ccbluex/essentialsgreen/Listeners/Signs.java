@@ -11,8 +11,8 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.ItemManagerAPI;
-import net.ccbluex.essentialsgreen.util.StringAPI;
+import net.ccbluex.essentialsgreen.APIs.ItemManagerAPI;
+import net.ccbluex.essentialsgreen.APIs.StringAPI;
 
 public class Signs implements Listener {
 

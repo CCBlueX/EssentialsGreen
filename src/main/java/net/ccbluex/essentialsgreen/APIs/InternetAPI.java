@@ -1,4 +1,4 @@
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.APIs;
 
 import java.io.BufferedReader;
 import java.io.FileOutputStream;

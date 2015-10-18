@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.StringAPI;
+import net.ccbluex.essentialsgreen.APIs.StringAPI;
 
 public class spawnpoint implements CommandExecutor {
 

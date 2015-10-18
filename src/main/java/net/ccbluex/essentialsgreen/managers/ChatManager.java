@@ -3,6 +3,9 @@
  */
 package net.ccbluex.essentialsgreen.managers;
 
+import java.io.IOException;
+import java.util.Collection;
+
 import org.bukkit.entity.Player;
 
 /**
@@ -11,9 +14,10 @@ import org.bukkit.entity.Player;
  */
 public interface ChatManager {
 
-	public void lock(boolean lock);
-	public void send(String message);
-	public void clear(Player p);
-	public void clear(Player[] p);
-	public void islock();
+	public boolean send(Player p, String message);
+	public boolean send(Collection<Player> p, String message);
+	public boolean clear(Player p);
+	public boolean clear(Collection<Player> p);
+	public void mute(Player p, boolean mute) throws IOException;
+	public void mute(Collection<Player> p, boolean mute) throws IOException;
 }

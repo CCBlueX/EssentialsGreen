@@ -1,4 +1,4 @@
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.APIs;
 
 public class StringAPI {
 

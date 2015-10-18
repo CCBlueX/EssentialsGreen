@@ -6,7 +6,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.StringAPI;
+import net.ccbluex.essentialsgreen.APIs.StringAPI;
 
 public class broadcast implements CommandExecutor {
 

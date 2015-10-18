@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.ItemManagerAPI;
+import net.ccbluex.essentialsgreen.APIs.ItemManagerAPI;
 
 public class give implements CommandExecutor {
 

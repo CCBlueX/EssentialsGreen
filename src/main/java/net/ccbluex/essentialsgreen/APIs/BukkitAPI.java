@@ -1,4 +1,4 @@
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.APIs;
 
 import java.util.ArrayList;
 import org.bukkit.Bukkit;

@@ -8,6 +8,5 @@ package net.ccbluex.essentialsgreen.util;
  *
  */
 public interface Message {
-
 	public String toString();
 }

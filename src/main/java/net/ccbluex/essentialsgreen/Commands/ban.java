@@ -14,7 +14,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.StringAPI;
+import net.ccbluex.essentialsgreen.APIs.StringAPI;
 
 public class ban implements CommandExecutor {
 	

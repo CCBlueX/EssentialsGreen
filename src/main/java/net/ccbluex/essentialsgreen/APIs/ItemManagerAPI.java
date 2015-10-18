@@ -1,4 +1,4 @@
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.APIs;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;

@@ -18,7 +18,7 @@ import net.ccbluex.essentialsgreen.Commands.asConsole;
 import net.ccbluex.essentialsgreen.Commands.ban;
 import net.ccbluex.essentialsgreen.Commands.banlist;
 import net.ccbluex.essentialsgreen.Commands.broadcast;
-import net.ccbluex.essentialsgreen.Commands.chunkloader;
+//import net.ccbluex.essentialsgreen.Commands.chunkloader;
 import net.ccbluex.essentialsgreen.Commands.clear;
 import net.ccbluex.essentialsgreen.Commands.defaultgamemode;
 import net.ccbluex.essentialsgreen.Commands.effect;
@@ -53,8 +53,8 @@ import net.ccbluex.essentialsgreen.Commands.warp;
 import net.ccbluex.essentialsgreen.Commands.whitelist;
 import net.ccbluex.essentialsgreen.Commands.xp;
 import net.ccbluex.essentialsgreen.Listeners.ChunkLoaderListener;
-import net.ccbluex.essentialsgreen.Listeners.LogListener;
-import net.ccbluex.essentialsgreen.Listeners.MainListener;
+import net.ccbluex.essentialsgreen.Listeners.logger;
+import net.ccbluex.essentialsgreen.Listeners.EGListener;
 import net.ccbluex.essentialsgreen.Listeners.PhysicExplosionListener;
 import net.ccbluex.essentialsgreen.Listeners.Signs;
 import net.ccbluex.essentialsgreen.managers.EssentialsGreenManager;
@@ -79,7 +79,7 @@ public class EssentialsGreen extends JavaPlugin {
 		WarpFile.mkdir();
 		//Message File
 		try{
-			File messagefile = new File("plugins/EssentialsGreen", "message.yml");
+			File messagefile = new File("plugins/EssentialsGreen/message.yml");
 			if(messagefile.exists() == false){
 				messagefile.createNewFile();
 				getEssentialsGreenManager().getMessageManager().load();
@@ -198,13 +198,13 @@ public class EssentialsGreen extends JavaPlugin {
 		getCommand("tempban").setTabCompleter(new onTabCompleteManager(this));
 		getCommand("vanish").setExecutor(new vanish());
 		getCommand("vanish").setTabCompleter(new onTabCompleteManager(this));
-		getCommand("chunkloader").setExecutor(new chunkloader());
-		getCommand("chunkloader").setTabCompleter(new onTabCompleteManager(this));
+//		getCommand("chunkloader").setExecutor(new chunkloader());
+//		getCommand("chunkloader").setTabCompleter(new onTabCompleteManager(this));
 		//Register Listeners
-		Bukkit.getPluginManager().registerEvents(new MainListener(this), this);
+		Bukkit.getPluginManager().registerEvents(new EGListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new PhysicExplosionListener(this), this);
 		Bukkit.getPluginManager().registerEvents(new Signs(), this);
-		Bukkit.getPluginManager().registerEvents(new LogListener(this), this);
+		Bukkit.getPluginManager().registerEvents(new logger(this), this);
 		Bukkit.getPluginManager().registerEvents(new ChunkLoaderListener(), this);
 		//ReloadGroupPrefix
 		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable(){
