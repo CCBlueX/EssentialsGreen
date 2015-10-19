@@ -1,10 +1,16 @@
 package net.ccbluex.essentialsgreen.managers;
 
-import net.ccbluex.essentialsgreen.util.Results;
+import java.io.IOException;
+import javax.xml.parsers.ParserConfigurationException;
+import org.xml.sax.SAXException;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public interface UpdateManager {
 
-	public boolean checkUpdate();
-	public Results downloadUpdate(String OUTPATH, boolean reload);
-	public String getFile();
+	public boolean updateNeeded() throws IOException, SAXException, ParserConfigurationException;
+	public void REGISTERXML() throws IOException, SAXException, ParserConfigurationException;
+	public Double getVersion();
+	public String getLink();
+	public void downloadUpdate(String output, String url, EssentialsGreen eg);
 }
