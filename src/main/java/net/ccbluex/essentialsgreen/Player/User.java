@@ -10,6 +10,9 @@ import java.util.UUID;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
+import net.ccbluex.essentialsgreen.Annotation.Working;
+import net.ccbluex.essentialsgreen.util.Ban;
+
 /**
  * @author Izuna Seikatsu
  *
@@ -17,15 +20,13 @@ import org.bukkit.entity.Player;
 public interface User {
 
 	public Player getPlayer();
-	@Deprecated
 	public OfflinePlayer getOfflinePlayer();
 	public UUID getUUID();
-	@Deprecated
 	public InetSocketAddress getAddress();
 	public void setMute(boolean mute) throws IOException;
 	public boolean isMute();
-	public void setBan(boolean ban, String reason, String author);
-	public boolean isBan();
-	public void setTempBanWorking(boolean ban, String reason, String author);
+	public Ban getBan();
+	@Working
+	public void setTempBan(boolean ban, String reason, String author);
 	public void UpdateUserFile() throws IOException;
 }
