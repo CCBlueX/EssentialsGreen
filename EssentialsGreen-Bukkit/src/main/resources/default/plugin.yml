@@ -1,0 +1,97 @@
+name: EssentialsGreen
+version: 3.9
+description: EssentialsGreen is a basicly Bukkit plugin for your server. I have a large contains of features!
+authors: [CCBlueX]
+website: https://ccbluex.net/
+softdepend: [PermissionsEx,NickNamer]
+
+main: net.ccbluex.essentialsgreen.EssentialsGreen
+commands:
+     EssentialsGreen:
+          usage: /<command>
+          aliases: [eg]
+     gamemode:
+          usage: /gamemode <Mode> [Player]
+          aliases: [gm]
+     tp:
+          usage: /tp <target> [other target]
+     spawn:
+          usage: /spawn [Target]
+     setspawn:
+          usage: /setspawn
+     kick:
+          usage: /kick <Player> [Reason]
+     ban:
+          usage: /ban <Player> [Reason]
+     unban:
+          usage: /unban <Player>
+     banlist:
+          usage: /banlist
+     give:
+          usage: /give <Player> <ID> [Ammount]
+     msg:
+          usage: /msg <Player> <Message>
+          aliases: [tell]
+     time:
+          usage: /time <set|add> <Time>
+     xp:
+          usage: /xp <set|add> <XP>
+     broadcast:
+          usage: /broadcast <Message>
+          aliases: [b,bc]
+     say:
+          usage: /say <Message>
+     kill:
+          usage: /kill <Player|@a|@e <World>>
+     fly:
+          usage: /fly [Player]
+     speed:
+          usage: /speed [Number] [Player]
+     invsee:
+          usage: /invsee <Player>
+     heal:
+          usage: /heal [Player]
+     nick:
+          usage: /nick <Name|off>
+     setworldspawn:
+          usage: /setworldspawn
+     seed:
+          usage: /seed [World]
+     clear:
+          usage: /clear [Player]
+     list:
+          usage: /list
+     defaultgamemode:
+          usage: /defaultgamemode <Mode>
+     whitelist:
+          usage: /whitelist <command>
+     warp:
+          usage: /warp <Command>
+     skull:
+          usage: /skull [Owner]
+     spawnmob:
+          usage: /spawnmob <mob> [Ammount]
+     spawnpoint:
+          usage: /spawnpoint
+     effect:
+          usage: /effect <Player> <Effect> [Time] [Level]
+     asConsole:
+          usage: /asConsole <Command...>
+          aliases: [ac]
+     tpall:
+          usage: /tpall [Target]
+#    tempban:
+#         usage: /tempban
+#         aliases: [tempb, temb, tban, tb]
+     vanish:
+          usage: /vanish [Player]
+          aliases: [v]
+     chat:
+          usage: /chat
+#    backup:
+#         usage: /backup
+     ping:
+           usage: /ping [Player]
+#    backteleport:
+#         usage: /backteleport
+#         aliases: [back]
