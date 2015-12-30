@@ -5,6 +5,8 @@ A Minecraft Bukkit plugin. It is licensed under the [MIT License].
 * [Homepage]
 * [Download_Bukkit]
 * [Download_Spigot]
+* [Download_Bungeecord]
+* [Download_Sponge]
 * or use EssentialsGreen on your aternos server!
 * [Aternos]
 * [Source]
