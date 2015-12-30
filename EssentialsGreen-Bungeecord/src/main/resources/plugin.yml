@@ -1,0 +1,11 @@
+name: EssentialsGreen
+version: 1.1
+author: CCBlueX
+
+main: net.ccbluex.essentialsgreen.EssentialsGreen
+commands:
+  bcbroadcast:
+    aliases: [bcb]
+    deschription: You can send a Message to all player on the Network.
+  bcmsg:
+    deschription: You can send a Message to a other player...
