@@ -7,5 +7,11 @@ package net.ccbluex.essentialsgreen.Annotation;
  * @author Izuna
  *
  */
-@SuppressWarnings(value = {})
-public @interface Working {}
+public @interface Working {
+	
+	/* This is a Working anitation */
+	
+	
+	
+	
+}
