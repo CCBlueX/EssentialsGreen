@@ -28,7 +28,6 @@ import org.bukkit.entity.Player;
 
 import com.google.common.io.Files;
 
-import net.ccbluex.essentialsgreen.Annotation.Working;
 import net.ccbluex.essentialsgreen.Player.User;
 import net.ccbluex.essentialsgreen.managers.ChatManager;
 import net.ccbluex.essentialsgreen.managers.EssentialsGreenManager;
@@ -734,7 +733,6 @@ public class EGAPI {
 										return op.isBanned();
 									}
 
-									@Working
 									@Override
 									public void setTempBan(boolean ban, String reason, String author, Date date, int years, int months, int days, int minutes, int seconds) {
 										

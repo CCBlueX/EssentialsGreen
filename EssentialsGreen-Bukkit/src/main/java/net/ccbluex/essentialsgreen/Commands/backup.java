@@ -18,7 +18,6 @@ import org.bukkit.entity.Player;
 import com.google.common.io.Files;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.Annotation.Working;
 
 /**
  * @author Izuna
@@ -26,7 +25,6 @@ import net.ccbluex.essentialsgreen.Annotation.Working;
  */
 public class backup implements CommandExecutor {
 
-	@Working
 	@Override
 	public boolean onCommand(final CommandSender sender, Command cmd, String label, String[] args){
 		if(sender.hasPermission("EssentialsGreen.backup")){
