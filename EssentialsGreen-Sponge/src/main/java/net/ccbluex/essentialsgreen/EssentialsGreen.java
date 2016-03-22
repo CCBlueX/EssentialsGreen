@@ -5,14 +5,18 @@ package net.ccbluex.essentialsgreen;
 
 import java.util.logging.Logger;
 
+import org.spongepowered.api.Sponge;
+import org.spongepowered.api.command.args.GenericArguments;
+import org.spongepowered.api.command.spec.CommandSpec;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.game.state.GameStartedServerEvent;
 import org.spongepowered.api.event.game.state.GameStartingServerEvent;
 import org.spongepowered.api.event.game.state.GameStoppedServerEvent;
-import org.spongepowered.api.event.game.state.GameStoppingServerEvent;
 import org.spongepowered.api.plugin.Plugin;
+import org.spongepowered.api.text.Texts;
 
 import com.google.inject.Inject;
+
+import net.ccbluex.essentialsgreen.commands.heal;
 
 /**
  * @author Izuna
@@ -21,22 +25,21 @@ import com.google.inject.Inject;
 @Plugin(id = "EG", name = "EssentialsGreen", version = "1.0")
 public class EssentialsGreen {
 	
-	@Inject
 	private Logger logger;
 
 	@Listener
-	public void onLoad(GameStartingServerEvent e){
+	public void onEnable(GameStartingServerEvent e){
+		logger.info("[EssentialsGreen] The plugin is in loading...");
 		
-	}
-	
-	@Listener
-	public void onEnable(GameStartedServerEvent e){
+		CommandSpec heal = CommandSpec.builder()
+				.description(Texts.of("This Command heal you."))
+				.permission("EssentialsGreen.heal")
+				.arguments(GenericArguments.optional(GenericArguments.playerOrSource(Texts.of("player"))))
+				.executor(new heal())
+				.build();
 		
-	}
-	
-	@Listener
-	public void onDisLoad(GameStoppingServerEvent e){
-		
+		Sponge.getCommandDispatcher().register(this, heal, "heal");
+		logger.info("[EssentialsGreen] The plugin is load.");
 	}
 	
 	@Listener
@@ -44,6 +47,7 @@ public class EssentialsGreen {
 		
 	}
 	
+	@Inject
 	public void setLogger(Logger logger) {
 		this.logger = logger;
 	}
