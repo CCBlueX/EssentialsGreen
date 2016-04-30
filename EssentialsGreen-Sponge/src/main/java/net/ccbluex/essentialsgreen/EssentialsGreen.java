@@ -12,7 +12,7 @@ import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.game.state.GameStartingServerEvent;
 import org.spongepowered.api.event.game.state.GameStoppedServerEvent;
 import org.spongepowered.api.plugin.Plugin;
-import org.spongepowered.api.text.Texts;
+import org.spongepowered.api.text.Text;
 
 import com.google.inject.Inject;
 
@@ -32,13 +32,13 @@ public class EssentialsGreen {
 		logger.info("[EssentialsGreen] The plugin is in loading...");
 		
 		CommandSpec heal = CommandSpec.builder()
-				.description(Texts.of("This Command heal you."))
+				.description(Text.of("This Command heal you."))
 				.permission("EssentialsGreen.heal")
-				.arguments(GenericArguments.optional(GenericArguments.playerOrSource(Texts.of("player"))))
+				.arguments(GenericArguments.optional(GenericArguments.playerOrSource(Text.of("player"))))
 				.executor(new heal())
 				.build();
 		
-		Sponge.getCommandDispatcher().register(this, heal, "heal");
+		Sponge.getCommandManager().register(this, heal, "heal");
 		logger.info("[EssentialsGreen] The plugin is load.");
 	}
 	

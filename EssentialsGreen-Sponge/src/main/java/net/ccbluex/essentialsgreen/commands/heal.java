@@ -9,7 +9,7 @@ import org.spongepowered.api.command.CommandSource;
 import org.spongepowered.api.command.args.CommandContext;
 import org.spongepowered.api.command.spec.CommandExecutor;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.text.Texts;
+import org.spongepowered.api.text.Text;
 
 /**
  * @author Izuna
@@ -22,10 +22,9 @@ public class heal implements CommandExecutor {
 		Player p = (Player)args.getOne("player").get();
 		if(p.isOnline()){
 			p.health().set(p.health().getMaxValue());
-			p.sendMessage(Texts.of("You'd healed."));
-			if(!p.equals(src)){
-				src.sendMessage(Texts.of("You " + p.getName() + "healed."));
-			}
+			p.sendMessage(Text.of("You'd healed."));
+			if(!p.equals(src))
+				src.sendMessage(Text.of("You " + p.getName() + "healed."));
 		}
 		return CommandResult.success();
 	}
