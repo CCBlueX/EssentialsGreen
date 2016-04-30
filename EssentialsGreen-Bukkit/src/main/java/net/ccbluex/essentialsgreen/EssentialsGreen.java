@@ -15,51 +15,51 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.mcstats.Metrics;
 
-import net.ccbluex.essentialsgreen.APIs.NetworkAPI;
-import net.ccbluex.essentialsgreen.CommandManager.onTabCompleteManager;
-import net.ccbluex.essentialsgreen.Commands.asConsole;
-import net.ccbluex.essentialsgreen.Commands.backteleport;
-import net.ccbluex.essentialsgreen.Commands.ban;
-import net.ccbluex.essentialsgreen.Commands.banlist;
-import net.ccbluex.essentialsgreen.Commands.broadcast;
-import net.ccbluex.essentialsgreen.Commands.chat;
-import net.ccbluex.essentialsgreen.Commands.clear;
-import net.ccbluex.essentialsgreen.Commands.defaultgamemode;
-import net.ccbluex.essentialsgreen.Commands.effect;
-import net.ccbluex.essentialsgreen.Commands.fly;
-import net.ccbluex.essentialsgreen.Commands.gamemode;
-import net.ccbluex.essentialsgreen.Commands.give;
-import net.ccbluex.essentialsgreen.Commands.heal;
-import net.ccbluex.essentialsgreen.Commands.invsee;
-import net.ccbluex.essentialsgreen.Commands.kick;
-import net.ccbluex.essentialsgreen.Commands.kill;
-import net.ccbluex.essentialsgreen.Commands.list;
-import net.ccbluex.essentialsgreen.Commands.msg;
-import net.ccbluex.essentialsgreen.Commands.nick;
-import net.ccbluex.essentialsgreen.Commands.ping;
-import net.ccbluex.essentialsgreen.Commands.say;
-import net.ccbluex.essentialsgreen.Commands.seed;
-import net.ccbluex.essentialsgreen.Commands.setspawn;
-import net.ccbluex.essentialsgreen.Commands.setworldspawn;
-import net.ccbluex.essentialsgreen.Commands.skull;
-import net.ccbluex.essentialsgreen.Commands.spawn;
-import net.ccbluex.essentialsgreen.Commands.spawnmob;
-import net.ccbluex.essentialsgreen.Commands.spawnpoint;
-import net.ccbluex.essentialsgreen.Commands.speed;
-import net.ccbluex.essentialsgreen.Commands.time;
-import net.ccbluex.essentialsgreen.Commands.tp;
-import net.ccbluex.essentialsgreen.Commands.tpall;
-import net.ccbluex.essentialsgreen.Commands.unban;
-import net.ccbluex.essentialsgreen.Commands.vanish;
-import net.ccbluex.essentialsgreen.Commands.warp;
-import net.ccbluex.essentialsgreen.Commands.whitelist;
-import net.ccbluex.essentialsgreen.Commands.xp;
-import net.ccbluex.essentialsgreen.Listeners.logger;
+import net.ccbluex.APIs.NetworkAPI;
 import net.ccbluex.essentialsgreen.Player.User;
 import net.ccbluex.essentialsgreen.Plugin.PluginLoader;
-import net.ccbluex.essentialsgreen.Listeners.EGListener;
-import net.ccbluex.essentialsgreen.Listeners.PhysicExplosionListener;
-import net.ccbluex.essentialsgreen.Listeners.Signs;
+import net.ccbluex.essentialsgreen.commands.asConsole;
+import net.ccbluex.essentialsgreen.commands.backteleport;
+import net.ccbluex.essentialsgreen.commands.ban;
+import net.ccbluex.essentialsgreen.commands.banlist;
+import net.ccbluex.essentialsgreen.commands.broadcast;
+import net.ccbluex.essentialsgreen.commands.chat;
+import net.ccbluex.essentialsgreen.commands.clear;
+import net.ccbluex.essentialsgreen.commands.defaultgamemode;
+import net.ccbluex.essentialsgreen.commands.effect;
+import net.ccbluex.essentialsgreen.commands.fly;
+import net.ccbluex.essentialsgreen.commands.gamemode;
+import net.ccbluex.essentialsgreen.commands.give;
+import net.ccbluex.essentialsgreen.commands.heal;
+import net.ccbluex.essentialsgreen.commands.invsee;
+import net.ccbluex.essentialsgreen.commands.kick;
+import net.ccbluex.essentialsgreen.commands.kill;
+import net.ccbluex.essentialsgreen.commands.list;
+import net.ccbluex.essentialsgreen.commands.msg;
+import net.ccbluex.essentialsgreen.commands.nick;
+import net.ccbluex.essentialsgreen.commands.ping;
+import net.ccbluex.essentialsgreen.commands.say;
+import net.ccbluex.essentialsgreen.commands.seed;
+import net.ccbluex.essentialsgreen.commands.setspawn;
+import net.ccbluex.essentialsgreen.commands.setworldspawn;
+import net.ccbluex.essentialsgreen.commands.skull;
+import net.ccbluex.essentialsgreen.commands.spawn;
+import net.ccbluex.essentialsgreen.commands.spawnmob;
+import net.ccbluex.essentialsgreen.commands.spawnpoint;
+import net.ccbluex.essentialsgreen.commands.speed;
+import net.ccbluex.essentialsgreen.commands.time;
+import net.ccbluex.essentialsgreen.commands.tp;
+import net.ccbluex.essentialsgreen.commands.tpall;
+import net.ccbluex.essentialsgreen.commands.unban;
+import net.ccbluex.essentialsgreen.commands.vanish;
+import net.ccbluex.essentialsgreen.commands.warp;
+import net.ccbluex.essentialsgreen.commands.whitelist;
+import net.ccbluex.essentialsgreen.commands.xp;
+import net.ccbluex.essentialsgreen.listeners.EGListener;
+import net.ccbluex.essentialsgreen.listeners.PhysicExplosionListener;
+import net.ccbluex.essentialsgreen.listeners.Signs;
+import net.ccbluex.essentialsgreen.listeners.TabCompleteListener;
+import net.ccbluex.essentialsgreen.listeners.logger;
 import net.ccbluex.essentialsgreen.managers.EssentialsGreenManager;
 import net.gravitydevelopment.updater.Updater;
 import net.gravitydevelopment.updater.Updater.UpdateResult;
@@ -67,7 +67,7 @@ import net.gravitydevelopment.updater.Updater.UpdateResult;
 public class EssentialsGreen extends JavaPlugin {
 
 	/* The maintance as static to load easy the maintance */
-	public static EssentialsGreen maintance;
+	public static EssentialsGreen instance;
 	/* Logger */
 	Logger log;
 	/* The prefix of the plugin */
@@ -81,7 +81,7 @@ public class EssentialsGreen extends JavaPlugin {
 	@Override
 	public void onLoad(){
 		/* Load the maintance! */{
-			maintance = this;
+			instance = this;
 		}
 		
 		/* Load the Logger */{
@@ -141,7 +141,7 @@ public class EssentialsGreen extends JavaPlugin {
 			
 			@Override
 			public void run() {
-				Updater update = new Updater(EssentialsGreen.maintance, 91293, getFile(), Updater.UpdateType.NO_DOWNLOAD, false);
+				Updater update = new Updater(EssentialsGreen.instance, 91293, getFile(), Updater.UpdateType.NO_DOWNLOAD, false);
 				if(update.getResult() == UpdateResult.UPDATE_AVAILABLE){
 					log.info(getEssentialsGreenManager().getMessageManager().getMessage("NewVersion"));
 					try{
@@ -216,8 +216,8 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	private void registerListeners(){
-		registerListener(new EGListener(maintance));
-		registerListener(new PhysicExplosionListener(maintance));
+		registerListener(new EGListener(instance));
+		registerListener(new PhysicExplosionListener(instance));
 		registerListener(new Signs());
 		registerListener(new logger());
 		registerListener(new backteleport());
@@ -288,7 +288,7 @@ public class EssentialsGreen extends JavaPlugin {
 	
 	private void registerCommand(String command, CommandExecutor ce){
 		getCommand(command).setExecutor(ce);
-		getCommand(command).setTabCompleter(new onTabCompleteManager());
+		getCommand(command).setTabCompleter(new TabCompleteListener());
 	}
 	
 	private void registerListener(Listener listener){

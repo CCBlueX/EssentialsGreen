@@ -52,12 +52,12 @@ public class EGAPI {
 			
 			@Override
 			public String getName() {
-				return EssentialsGreen.maintance.getDescription().getName();
+				return EssentialsGreen.instance.getDescription().getName();
 			}
 			
 			@Override
 			public String getVersion() {
-				return EssentialsGreen.maintance.getDescription().getVersion();
+				return EssentialsGreen.instance.getDescription().getVersion();
 			}
 
 			@Override
@@ -450,12 +450,12 @@ public class EGAPI {
 					
 					@Override
 					public void create(){
-						EssentialsGreen.maintance.saveResource("message.yml", true);
+						EssentialsGreen.instance.saveResource("message.yml", true);
 					}
 					
 					@Override
 					public void createifnotexist() {
-						EssentialsGreen.maintance.saveResource("message.yml", false);
+						EssentialsGreen.instance.saveResource("message.yml", false);
 					}
 				};
 				return mm;
@@ -743,8 +743,8 @@ public class EGAPI {
 										String screen = ChatColor.translateAlternateColorCodes('&', 
 												EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("BanFormat").toString()
 												.replace("{Reason}", getReason())
-												.replace("{Date}", getDate()
-												.replace("{Author}", getAuthor())));
+												.replace("{Date}", getDate())
+												.replace("{Author}", getAuthor()));
 										return screen;
 									}
 									
