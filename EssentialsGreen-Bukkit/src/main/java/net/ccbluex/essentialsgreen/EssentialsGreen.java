@@ -1,7 +1,6 @@
 package net.ccbluex.essentialsgreen;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.logging.Logger;
 
@@ -17,49 +16,8 @@ import org.mcstats.Metrics;
 
 import net.ccbluex.APIs.NetworkAPI;
 import net.ccbluex.essentialsgreen.Player.User;
-import net.ccbluex.essentialsgreen.Plugin.PluginLoader;
-import net.ccbluex.essentialsgreen.commands.asConsole;
-import net.ccbluex.essentialsgreen.commands.backteleport;
-import net.ccbluex.essentialsgreen.commands.ban;
-import net.ccbluex.essentialsgreen.commands.banlist;
-import net.ccbluex.essentialsgreen.commands.broadcast;
-import net.ccbluex.essentialsgreen.commands.chat;
-import net.ccbluex.essentialsgreen.commands.clear;
-import net.ccbluex.essentialsgreen.commands.defaultgamemode;
-import net.ccbluex.essentialsgreen.commands.effect;
-import net.ccbluex.essentialsgreen.commands.fly;
-import net.ccbluex.essentialsgreen.commands.gamemode;
-import net.ccbluex.essentialsgreen.commands.give;
-import net.ccbluex.essentialsgreen.commands.heal;
-import net.ccbluex.essentialsgreen.commands.invsee;
-import net.ccbluex.essentialsgreen.commands.kick;
-import net.ccbluex.essentialsgreen.commands.kill;
-import net.ccbluex.essentialsgreen.commands.list;
-import net.ccbluex.essentialsgreen.commands.msg;
-import net.ccbluex.essentialsgreen.commands.nick;
-import net.ccbluex.essentialsgreen.commands.ping;
-import net.ccbluex.essentialsgreen.commands.say;
-import net.ccbluex.essentialsgreen.commands.seed;
-import net.ccbluex.essentialsgreen.commands.setspawn;
-import net.ccbluex.essentialsgreen.commands.setworldspawn;
-import net.ccbluex.essentialsgreen.commands.skull;
-import net.ccbluex.essentialsgreen.commands.spawn;
-import net.ccbluex.essentialsgreen.commands.spawnmob;
-import net.ccbluex.essentialsgreen.commands.spawnpoint;
-import net.ccbluex.essentialsgreen.commands.speed;
-import net.ccbluex.essentialsgreen.commands.time;
-import net.ccbluex.essentialsgreen.commands.tp;
-import net.ccbluex.essentialsgreen.commands.tpall;
-import net.ccbluex.essentialsgreen.commands.unban;
-import net.ccbluex.essentialsgreen.commands.vanish;
-import net.ccbluex.essentialsgreen.commands.warp;
-import net.ccbluex.essentialsgreen.commands.whitelist;
-import net.ccbluex.essentialsgreen.commands.xp;
-import net.ccbluex.essentialsgreen.listeners.EGListener;
-import net.ccbluex.essentialsgreen.listeners.PhysicExplosionListener;
-import net.ccbluex.essentialsgreen.listeners.Signs;
-import net.ccbluex.essentialsgreen.listeners.TabCompleteListener;
-import net.ccbluex.essentialsgreen.listeners.logger;
+import net.ccbluex.essentialsgreen.commands.*;
+import net.ccbluex.essentialsgreen.listeners.*;
 import net.ccbluex.essentialsgreen.managers.EssentialsGreenManager;
 import net.gravitydevelopment.updater.Updater;
 import net.gravitydevelopment.updater.Updater.UpdateResult;
@@ -130,12 +88,6 @@ public class EssentialsGreen extends JavaPlugin {
 		groupprefixscheud();
 		//Start Metrics
 		startMetrics();
-		//Load: EssentialsGreen Plugins
-		try{
-			loadessentialsgreenplugins();
-		}catch (ClassNotFoundException | InstantiationException | IllegalAccessException | IOException e1){
-			e1.printStackTrace();
-		}
 		//Auto-Updater
 		Thread AutoUp = new Thread(new Runnable() {
 			
@@ -212,7 +164,6 @@ public class EssentialsGreen extends JavaPlugin {
 		registerCommand("chat", new chat());
 //		registerCommand("backup", new backup());
 		registerCommand("ping", new ping());
-//		registerCommand("backteleport", new backteleport());
 	}
 	
 	private void registerListeners(){
@@ -220,7 +171,6 @@ public class EssentialsGreen extends JavaPlugin {
 		registerListener(new PhysicExplosionListener(instance));
 		registerListener(new Signs());
 		registerListener(new logger());
-		registerListener(new backteleport());
 	}
 	
 	private void isfilestoold(){
@@ -293,12 +243,6 @@ public class EssentialsGreen extends JavaPlugin {
 	
 	private void registerListener(Listener listener){
 		Bukkit.getPluginManager().registerEvents(listener, this);
-	}
-	
-	private void loadessentialsgreenplugins() throws FileNotFoundException, ClassNotFoundException, InstantiationException, IllegalAccessException, IOException{
-		PluginLoader pl = new PluginLoader();
-		pl.loadPlugins();
-		pl.enableplugins();
 	}
 	
 	//Default: Command
