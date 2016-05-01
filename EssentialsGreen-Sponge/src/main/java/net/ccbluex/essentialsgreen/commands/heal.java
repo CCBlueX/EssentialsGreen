@@ -25,7 +25,7 @@ public class heal implements CommandExecutor {
 			p.sendMessage(Text.of("You'd healed."));
 			if(!p.equals(src))
 				src.sendMessage(Text.of("You " + p.getName() + "healed."));
-		}
+		}else src.sendMessage(Text.of("The player is not online."));
 		return CommandResult.success();
 	}
 }
