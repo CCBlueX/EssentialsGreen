@@ -68,7 +68,7 @@ public class kill implements CommandExecutor{
 					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
 				}
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

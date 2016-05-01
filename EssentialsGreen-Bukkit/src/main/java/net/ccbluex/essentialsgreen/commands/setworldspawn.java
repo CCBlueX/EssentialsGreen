@@ -19,8 +19,8 @@ public class setworldspawn implements CommandExecutor {
 				Location loc = p.getLocation();
 				W.setSpawnLocation((int)loc.getX(), (int)loc.getY(), (int)loc.getZ());
 				p.sendMessage(EssentialsGreen.prefix + "Set World Spawn completed!");
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

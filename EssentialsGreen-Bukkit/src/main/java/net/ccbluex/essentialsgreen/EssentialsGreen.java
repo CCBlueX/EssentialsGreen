@@ -14,11 +14,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.mcstats.Metrics;
 
+import net.ccbluex.APIs.FileAPI;
 import net.ccbluex.APIs.NetworkAPI;
-import net.ccbluex.essentialsgreen.Player.User;
 import net.ccbluex.essentialsgreen.commands.*;
 import net.ccbluex.essentialsgreen.listeners.*;
-import net.ccbluex.essentialsgreen.managers.EssentialsGreenManager;
+import net.ccbluex.essentialsgreen.util.User;
 import net.gravitydevelopment.updater.Updater;
 import net.gravitydevelopment.updater.Updater.UpdateResult;
 
@@ -32,9 +32,6 @@ public class EssentialsGreen extends JavaPlugin {
 	public static String prefix;
 	/* Save here the loaded metrics of the EssentialsGreen plugin*/
 	Metrics metrics;
-	/* Here save the Spawn file */
-	public File SpawnFile;
-	public YamlConfiguration SpawnYaml;
 	
 	@Override
 	public void onLoad(){
@@ -52,13 +49,11 @@ public class EssentialsGreen extends JavaPlugin {
 			//File: plugins/EssentialsGreen/config.yml
 			saveDefaultConfig();
 			//File: plugins/EssentialsGreen/message.yml / extra load!
-			getEssentialsGreenManager().getMessageManager().createifnotexist();
+			getAPI().getMessageManager().createifnotexist();
 			//Load prefix
-			prefix = getEssentialsGreenManager().getMessageManager().getMessage("prefix").toString() + " ";
+			prefix = getAPI().getMessageManager().getMessage("prefix").toString() + " ";
 			//File: plugins/EssentialsGreen/spawn.yml
-			saveResource("spawn.yml", false);
-			SpawnFile = new File("plugins/EssentialsGreen/spawn.yml");
-			SpawnYaml = YamlConfiguration.loadConfiguration(SpawnFile);
+			saveResource("spawn.yml", false);;
 			//File: plugins/EssentialsGreen/users
 			File UserdataFile = new File("plugins/EssentialsGreen/users");
 			UserdataFile.mkdir();
@@ -68,16 +63,13 @@ public class EssentialsGreen extends JavaPlugin {
 			//File: plugins/EssentialsGreen/backups
 			File backupFile = new File("plugins/EssentialsGreen/backups");
 			backupFile.mkdir();
-			//File: plugins/EssentialsGreen/plugins
-			File pluginsFile = new File("plugins/EssentialsGreen/plugins");
-			pluginsFile.mkdir();
 		}
 	}
 	
 	@Override
 	public void onEnable(){
 		//Start: onEnable
-		log.info(prefix + getEssentialsGreenManager().getMessageManager().getMessage("isenable"));
+		log.info(prefix + getAPI().getMessageManager().getMessage("isenable"));
 		//Is files toooo old?
 		isfilestoold();
 		//Register: Commands
@@ -95,33 +87,33 @@ public class EssentialsGreen extends JavaPlugin {
 			public void run() {
 				Updater update = new Updater(EssentialsGreen.instance, 91293, getFile(), Updater.UpdateType.NO_DOWNLOAD, false);
 				if(update.getResult() == UpdateResult.UPDATE_AVAILABLE){
-					log.info(getEssentialsGreenManager().getMessageManager().getMessage("NewVersion"));
+					log.info(getAPI().getMessageManager().getMessage("NewVersion"));
 					try{
-						log.info(getEssentialsGreenManager().getMessageManager().getMessage("Updateisdown"));
+						log.info(getAPI().getMessageManager().getMessage("Updateisdown"));
 						NetworkAPI.downloadFile(update.getLatestFileLink(), "plugins/" + update.getLatestName() + ".jar");
-						log.info(getEssentialsGreenManager().getMessageManager().getMessage("Updateisfinish"));
+						log.info(getAPI().getMessageManager().getMessage("Updateisfinish"));
 					}catch(IllegalStateException | IOException e){
 						e.printStackTrace();
 					}
 				}else if(update.getResult() == UpdateResult.NO_UPDATE){
-					log.info(getEssentialsGreenManager().getMessageManager().getMessage("NoNewVersion"));
+					log.info(getAPI().getMessageManager().getMessage("NoNewVersion"));
 				}else{
-					log.info(getEssentialsGreenManager().getMessageManager().getMessage("NoInternetConnection"));
+					log.info(getAPI().getMessageManager().getMessage("NoInternetConnection"));
 				}
 			}
 		});
 		AutoUp.start();
-		log.info(prefix + getEssentialsGreenManager().getMessageManager().getMessage("enable"));
+		log.info(prefix + getAPI().getMessageManager().getMessage("enable"));
 	}
 	
 	@Override
 	public void onDisable(){
-		log.info(prefix + getEssentialsGreenManager().getMessageManager().getMessage("isdisable"));
+		log.info(prefix + getAPI().getMessageManager().getMessage("isdisable"));
 		/* Say to the logger the server is stopping! */
 		logger.stopserver();
 		/* Stop Metrics */
 		stopMetrics();
-		log.info(prefix + getEssentialsGreenManager().getMessageManager().getMessage("disable"));
+		log.info(prefix + getAPI().getMessageManager().getMessage("disable"));
 	}
 
 	private void registerCommands(){
@@ -167,18 +159,18 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	private void registerListeners(){
-		registerListener(new EGListener(instance));
-		registerListener(new PhysicExplosionListener(instance));
+		registerListener(new EGListener());
+		registerListener(new PhysicListener());
 		registerListener(new Signs());
 		registerListener(new logger());
 	}
 	
 	private void isfilestoold(){
 		//Is config toooo old?
-		if(Double.parseDouble(getEssentialsGreenManager().getVersion()) > getConfig().getDouble("ConfigVersion")){
-			File oldc = getEssentialsGreenManager().getFileManager().getFile("plugins/EssentialsGreen/config.yml");
+		if(Double.parseDouble(getAPI().getVersion()) > getConfig().getDouble("ConfigVersion")){
+			File oldc = FileAPI.getFile("plugins/EssentialsGreen/config.yml");
 			try{
-				getEssentialsGreenManager().getFileManager().copyfile(oldc, new File("plugins/EssentialsGreen/oldconfig.yml"));
+				FileAPI.copyfile(oldc, new File("plugins/EssentialsGreen/oldconfig.yml"));
 			}catch(IOException e){
 				e.printStackTrace();
 			}
@@ -186,16 +178,16 @@ public class EssentialsGreen extends JavaPlugin {
 			saveDefaultConfig();
 		}
 		//Is Message toooo old?
-		File messagef = EssentialsGreen.getEssentialsGreenManager().getFileManager().getFile("plugins/EssentialsGreen/message.yml");
-		YamlConfiguration messageyaml = EssentialsGreen.getEssentialsGreenManager().getFileManager().getYaml("plugins/EssentialsGreen/message.yml");
-		if(Double.parseDouble(getEssentialsGreenManager().getVersion()) > messageyaml.getDouble("MessageVersion")){
+		File messagef = FileAPI.getFile("plugins/EssentialsGreen/message.yml");
+		YamlConfiguration messageyaml = FileAPI.getYaml("plugins/EssentialsGreen/message.yml");
+		if(Double.parseDouble(getAPI().getVersion()) > messageyaml.getDouble("MessageVersion")){
 			try {
-				getEssentialsGreenManager().getFileManager().copyfile(messagef, new File("plugins/EssentialsGreen/oldmessage.yml"));
+				FileAPI.copyfile(messagef, new File("plugins/EssentialsGreen/oldmessage.yml"));
 			}catch (IOException e){
 				e.printStackTrace();
 			}
-			getEssentialsGreenManager().getMessageManager().create();
-			messageyaml = getEssentialsGreenManager().getFileManager().getYaml("plugins/EssentialsGreen/message.yml");
+			getAPI().getMessageManager().create();
+			messageyaml = FileAPI.getYaml("plugins/EssentialsGreen/message.yml");
 		}
 	}
 	
@@ -204,7 +196,7 @@ public class EssentialsGreen extends JavaPlugin {
 			@Override
 			public void run(){
 				try{
-					getEssentialsGreenManager().ReloadGroupPrefix();
+					getAPI().reloadPrefix();
 				}catch(IOException e){
 					e.printStackTrace();
 				}
@@ -217,21 +209,21 @@ public class EssentialsGreen extends JavaPlugin {
 	        metrics = new Metrics(this);
 	        if(metrics.isOptOut()){
 	        	metrics.start();
-		        System.out.println(prefix + getEssentialsGreenManager().getMessageManager().getMessage("MetricsStart"));
+		        System.out.println(prefix + getAPI().getMessageManager().getMessage("MetricsStart"));
 	        }else{
 		        throw new Exception();
 	        }
 	    }catch(Exception e){
-	        System.err.println(prefix + getEssentialsGreenManager().getMessageManager().getMessage("MetricsStartFailed"));
+	        System.err.println(prefix + getAPI().getMessageManager().getMessage("MetricsStartFailed"));
 	    }
 	}
 	
 	public void stopMetrics(){
 		try{
 			metrics.disable();
-			System.out.println(prefix + getEssentialsGreenManager().getMessageManager().getMessage("MetricsStop"));
+			System.out.println(prefix + getAPI().getMessageManager().getMessage("MetricsStop"));
 		}catch(Exception e){
-			System.err.println(prefix + getEssentialsGreenManager().getMessageManager().getMessage("MetricsStopFailed"));
+			System.err.println(prefix + getAPI().getMessageManager().getMessage("MetricsStopFailed"));
 			e.printStackTrace();
 		}
 	}
@@ -264,21 +256,16 @@ public class EssentialsGreen extends JavaPlugin {
 					if(sender.hasPermission("EssentialsGreen.reload")){
 						reloadConfig();
 						sender.sendMessage("§7Config reload!");
-						SpawnFile = new File("plugins/EssentialsGreen/Spawn.yml");
-						SpawnYaml = YamlConfiguration.loadConfiguration(SpawnFile);
-						sender.sendMessage("§7Spawn Config reload!");
-						//Message yml do not need a reload!
-						sender.sendMessage("§7Message Config reload!");
 						for(Player p : Bukkit.getOnlinePlayers()){
-							User user = getEssentialsGreenManager().getUserManager().getUser(p.getUniqueId());
+							User user = getAPI().getUserManager().getUser(p.getUniqueId());
 							try{
-								user.UpdateUserFile();
+								user.updateUser();
 							}catch(IOException e){
 								e.printStackTrace();
 							}
 						}
 						sender.sendMessage(prefix + "Reload completed");
-					}else sender.sendMessage(prefix + getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+					}else sender.sendMessage(prefix + getAPI().getMessageManager().getMessage("nopermissions"));
 				}else sender.sendMessage(prefix + "§4[§lError§r§4] Unknown SubCommand : '§e" + args[0] + "§4'");
 			}
 		}
@@ -286,7 +273,7 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	/* This Methode is a API for Developer. */
-	public static EssentialsGreenManager getEssentialsGreenManager(){
-		return EGAPI.getAPI();
+	public static API getAPI(){
+		return API.getAPI();
 	}
 }

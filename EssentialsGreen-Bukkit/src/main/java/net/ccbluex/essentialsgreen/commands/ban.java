@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
 
 import net.ccbluex.APIs.StringAPI;
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.Player.User;
+import net.ccbluex.essentialsgreen.util.User;
 
 public class ban implements CommandExecutor {
 
@@ -25,19 +25,19 @@ public class ban implements CommandExecutor {
 				}else{
 					Reason = StringAPI.toCompleteString(args, 1);
 				}
-				if(EssentialsGreen.getEssentialsGreenManager().getUserManager().existUser(args[0])){
-					User user = EssentialsGreen.getEssentialsGreenManager().getUserManager().getUser(args[0]);
+				if(EssentialsGreen.getAPI().getUserManager().existUser(args[0])){
+					User user = EssentialsGreen.getAPI().getUserManager().getUser(args[0]);
 					if(user.getBan().isBanned() == false){
 						try{
 							user.getBan().setBan(true, Reason, p.getName(), new Date());
 						}catch(Exception e){
 							e.printStackTrace();
 						}
-						p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("Playerisnowbanned").toString().replace("{banplayer}", args[0]));
-					}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("Thisplayerhasbeenbanned").toString().replace("{banplayer}", args[0]));
-				}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("Playerisneverontheserver").toString().replace("{banplayer}", args[0]));
+						p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnowbanned").toString().replace("{banplayer}", args[0]));
+					}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Thisplayerhasbeenbanned").toString().replace("{banplayer}", args[0]));
+				}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisneverontheserver").toString().replace("{banplayer}", args[0]));
 			}
-		}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

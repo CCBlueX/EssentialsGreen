@@ -24,7 +24,7 @@ public class tp implements CommandExecutor {
 						p.teleport(target);
 						p.sendMessage(EssentialsGreen.prefix + "Teleport...");
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else if(args.length == 2){
 				Player target = Bukkit.getPlayer(args[0]);
 				Player dp = Bukkit.getPlayer(args[1]);
@@ -47,11 +47,12 @@ public class tp implements CommandExecutor {
 									Double z = new Double(args[2]);
 									Location loc = new Location(w, x, y, z);
 									p.teleport(loc);
+									p.sendMessage(EssentialsGreen.prefix + "Teleport...");
 								}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World '" + args[3] + "' exist not!");
 							}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] '" + args[2] + "' is not a number!");
 						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] '" + args[1] + "' is not a number!");
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] '" + args[0] + "' is not a number!");
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else if(args.length > 4){
 				Player target = Bukkit.getPlayer(args[0]);
 				if(target != null){
@@ -65,13 +66,14 @@ public class tp implements CommandExecutor {
 									Double z = new Double(args[3]);
 									Location loc = new Location(w, x, y, z);
 									target.teleport(loc);
+									target.sendMessage(EssentialsGreen.prefix + "Teleport...");
 								}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World '" + args[4] + "' exist not!");
 							}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] '" + args[2] + "' is not a number!");
 						}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] '" + args[1] + "' is not a number!");
 					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] '" + args[0] + "' is not a number!");
 				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
 			}else 				sender.sendMessage(EssentialsGreen.prefix + "/tp [target player] <destination player> or /tp [target player] <x> <y> <z> <World>");
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

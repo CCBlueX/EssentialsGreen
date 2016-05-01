@@ -70,7 +70,7 @@ public class whitelist implements CommandExecutor {
 					sender.sendMessage(EssentialsGreen.prefix + "Whitelist reloaded!");
 				}
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

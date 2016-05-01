@@ -16,7 +16,7 @@ public class list implements CommandExecutor {
 			for(Player p : Bukkit.getOnlinePlayers()){
 				sender.sendMessage("§e" + p.getName());
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

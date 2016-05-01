@@ -25,10 +25,10 @@ public class ping implements CommandExecutor {
 			if(args.length == 0){
 				if(sender instanceof Player){
 					try{
-						int Ping = EssentialsGreen.getEssentialsGreenManager().getUserManager().getUser(sender.getName()).getPing();
-						sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("Yourping").toString().replace("{Player}", sender.getName()).replace("{Ping}", String.valueOf(Ping)));
+						int Ping = EssentialsGreen.getAPI().getUserManager().getUser(sender.getName()).getPing();
+						sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Yourping").toString().replace("{Player}", sender.getName()).replace("{Ping}", String.valueOf(Ping)));
 					}catch(NoSuchFieldException | SecurityException | IllegalArgumentException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e){
-						sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("UnError"));
+						sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("UnError"));
 						e.printStackTrace();
 					}
 				}else sender.sendMessage(EssentialsGreen.prefix + "/ping <Player>");
@@ -37,16 +37,16 @@ public class ping implements CommandExecutor {
 					Player p = Bukkit.getPlayer(args[0]);
 					if(p != null){
 						try{
-							int Ping = EssentialsGreen.getEssentialsGreenManager().getUserManager().getUser(args[0]).getPing();
-							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("Thepingfromplayer").toString().replace("{Player}", sender.getName()).replace("{Ping}", String.valueOf(Ping)));
+							int Ping = EssentialsGreen.getAPI().getUserManager().getUser(args[0]).getPing();
+							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Thepingfromplayer").toString().replace("{Player}", sender.getName()).replace("{Ping}", String.valueOf(Ping)));
 						}catch(NoSuchFieldException | SecurityException | IllegalArgumentException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e){
-							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("UnError"));
+							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("UnError"));
 							e.printStackTrace();
 						}
-					}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("theplayercannotfound"));
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions").toString());
+					}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("theplayercannotfound"));
+				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions").toString());
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions").toString());
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions").toString());
 		return true;
 	}
 }

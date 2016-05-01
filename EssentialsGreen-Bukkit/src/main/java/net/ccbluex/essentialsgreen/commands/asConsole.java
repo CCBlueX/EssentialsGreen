@@ -18,9 +18,9 @@ public class asConsole implements CommandExecutor {
 			}else{
 				String command = StringAPI.toCompleteString(args, 0);
 				Bukkit.getServer().dispatchCommand(Bukkit.getServer().getConsoleSender(), command);
-				sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("asconsolesend").toString());
+				sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("asconsolesend").toString());
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -11,13 +11,7 @@ import org.bukkit.util.Vector;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
 
-public class PhysicExplosionListener implements Listener {
-
-	EssentialsGreen plugin;
-	
-	public PhysicExplosionListener(EssentialsGreen p) {
-		plugin = p;
-	}
+public class PhysicListener implements Listener {
 
 	@SuppressWarnings("deprecation")
 	@EventHandler
@@ -25,7 +19,7 @@ public class PhysicExplosionListener implements Listener {
 		//Physic Explosion
 		if(!e.isCancelled()){
 			if(!e.blockList().isEmpty()){
-				String pea = plugin.getConfig().getString("PhysicExplosion");
+				String pea = EssentialsGreen.instance.getConfig().getString("PhysicExplosion");
 				if(pea.equalsIgnoreCase("true")){
 					e.setYield(0F);
 					double x = (double)(Math.random() * 0.2D);

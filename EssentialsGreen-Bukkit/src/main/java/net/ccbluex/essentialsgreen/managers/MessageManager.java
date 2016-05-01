@@ -1,11 +1,42 @@
+/**
+ * 
+ */
 package net.ccbluex.essentialsgreen.managers;
 
+import java.io.File;
 import java.io.IOException;
 
-public interface MessageManager {
+import org.bukkit.ChatColor;
+import org.bukkit.configuration.file.YamlConfiguration;
 
-	public String getMessage(String message);
-	public void setMessage(String message, String Path) throws IOException;
-	public void create();
-	public void createifnotexist();
+import net.ccbluex.APIs.FileAPI;
+import net.ccbluex.essentialsgreen.EssentialsGreen;
+
+/**
+ * @author Izuna
+ *
+ */
+public class MessageManager {
+	
+	public String getMessage(String path) {
+		YamlConfiguration yaml = FileAPI.getYaml("plugins/EssentialsGreen/message.yml");
+		
+		String rawmessage = ChatColor.translateAlternateColorCodes('&', yaml.getString(path));
+		return rawmessage;
+	}
+	
+	public void setMessage(String message, String path) throws IOException {
+		YamlConfiguration yaml = FileAPI.getYaml("plugins/EssentialsGreen/message.yml");
+		File messagefile = FileAPI.getFile("plugins/EssentialsGreen/message.yml");
+		yaml.set(path, message);
+		yaml.save(messagefile);
+	}
+	
+	public void create(){
+		EssentialsGreen.instance.saveResource("message.yml", true);
+	}
+	
+	public void createifnotexist() {
+		EssentialsGreen.instance.saveResource("message.yml", false);
+	}
 }

@@ -29,7 +29,7 @@ public class speed implements CommandExecutor {
 							}
 						}else p.sendMessage(EssentialsGreen.prefix + "Please Write a number under 11");
 					}else p.sendMessage(EssentialsGreen.prefix + "This is not a number");
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else{
 				if(args.length > 1){
 					Player target = Bukkit.getPlayer(args[1]);
@@ -51,7 +51,7 @@ public class speed implements CommandExecutor {
 					}else sender.sendMessage(EssentialsGreen.prefix + "This player is not online");
 				}else sender.sendMessage(EssentialsGreen.prefix + "/speed <number> [Player]");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -28,11 +28,11 @@ public class kick implements CommandExecutor {
 					//Kick
 					Player kickPlayer = Bukkit.getPlayer(args[0]);
 					if(!(kickPlayer == null)){
-						kickPlayer.kickPlayer(ChatColor.translateAlternateColorCodes('&', EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("Kick-Prefix").toString() + " " + Reason));
+						kickPlayer.kickPlayer(ChatColor.translateAlternateColorCodes('&', EssentialsGreen.getAPI().getMessageManager().getMessage("Kick-Prefix").toString() + " " + Reason));
 						Bukkit.broadcastMessage(EssentialsGreen.prefix + args[0] + " was kicked, Reason : " + Reason);
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -34,7 +34,7 @@ public class nick implements CommandExecutor {
 								de.inventivegames.nickname.Nicks.removeNick(p.getUniqueId());
 								de.inventivegames.nickname.Nicks.removeSkin(p.getUniqueId());
 							}
-							p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("yournameisnowagain").replace("{Player}", p.getName()).replace("{Nick}", beforename));
+							p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("yournameisnowagain").replace("{Player}", p.getName()).replace("{Nick}", beforename));
 						}else{
 							String prefix = EssentialsGreen.instance.getConfig().getString("NickNamePrefix").replace('&', '§');
 							String nickname = prefix + args[0];
@@ -44,12 +44,12 @@ public class nick implements CommandExecutor {
 								de.inventivegames.nickname.Nicks.setNick(p.getUniqueId(), nickname);
 								de.inventivegames.nickname.Nicks.setSkin(p.getUniqueId(), args[0]);
 							}
-							p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("yournameisnow").replace("{Player}", p.getName()).replace("{Nick}", nickname));
+							p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("yournameisnow").replace("{Player}", p.getName()).replace("{Nick}", nickname));
 						}
-					}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("thenamemustunder"));
+					}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("thenamemustunder"));
 				}
-			}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+			}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

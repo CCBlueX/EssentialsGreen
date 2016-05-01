@@ -46,8 +46,8 @@ public class time implements CommandExecutor {
 						p.sendMessage(EssentialsGreen.prefix + "The Time is: " + p.getWorld().getTime());
 					}else p.sendMessage(EssentialsGreen.prefix + "/time <set|add> <Time Ticks>");
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
-		}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

@@ -22,8 +22,8 @@ public class invsee implements CommandExecutor {
 						p.openInventory(target.getInventory());
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

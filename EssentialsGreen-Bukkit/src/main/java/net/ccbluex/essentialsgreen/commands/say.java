@@ -20,7 +20,7 @@ public class say implements CommandExecutor {
 				Bukkit.broadcastMessage("§3[§lSay§r§3] §e--->§f " + Text);
 				sender.sendMessage(EssentialsGreen.prefix + "Message sent!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

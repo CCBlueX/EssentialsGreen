@@ -16,19 +16,14 @@ import org.bukkit.event.player.PlayerLoginEvent.Result;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.Player.User;
+import net.ccbluex.essentialsgreen.util.User;
 
 public class EGListener implements Listener {
-	
-	EssentialsGreen plugin;
-	public EGListener(EssentialsGreen main) {
-		plugin = main;
-	}
 
 	@EventHandler(priority = EventPriority.HIGHEST)
 	public void PlayerLogin(PlayerLoginEvent e){
 		Player p = e.getPlayer();
-		User user = EssentialsGreen.getEssentialsGreenManager().getUserManager().getUser(p.getUniqueId());
+		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getUniqueId());
 		//Banned: Load ban screen and set ban Screen!
 		if(e.getResult() == Result.KICK_BANNED){
 			e.setKickMessage(user.getBan().getBanScreen());
@@ -41,57 +36,58 @@ public class EGListener implements Listener {
 		User user = null;
 		//Create or Update the user file from the player!
 		try{
-			if(EssentialsGreen.getEssentialsGreenManager().getUserManager().existUser(p.getUniqueId()) == false){
-				user = EssentialsGreen.getEssentialsGreenManager().getUserManager().createUser(p, true);
-				EssentialsGreen.getEssentialsGreenManager().ReloadGroupPrefix();
+			if(EssentialsGreen.getAPI().getUserManager().existUser(p.getUniqueId()) == false){
+				user = EssentialsGreen.getAPI().getUserManager().createUser(p, true);
+				EssentialsGreen.getAPI().reloadPrefix();
 			}else{
-				user = EssentialsGreen.getEssentialsGreenManager().getUserManager().getUser(p.getName());
-				user.UpdateUserFile();
-				EssentialsGreen.getEssentialsGreenManager().ReloadGroupPrefix();
+				user = EssentialsGreen.getAPI().getUserManager().getUser(p.getName());
+				user.updateUser();
+				EssentialsGreen.getAPI().reloadPrefix();
 			}
 		}catch(Exception ex){
 			ex.printStackTrace();
 		}
+		
 		//JoinMessage
 		if(user.isNewPlayer() == false){
-			e.setJoinMessage((plugin.getConfig().getString("JoinMessage").replace("{Group}", user.getGroupPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
+			e.setJoinMessage((EssentialsGreen.instance.getConfig().getString("JoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
 		}else{
-			e.setJoinMessage((plugin.getConfig().getString("FirstJoinMessage").replace("{Group}", user.getGroupPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
+			e.setJoinMessage((EssentialsGreen.instance.getConfig().getString("FirstJoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
 			try{
-				user.setisNewPlayer(false);
+				user.setNewPlayer(false);
 			}catch(IOException e1){}
 		}
+		
 		//SpawnTeleport with a if methode
-		if(plugin.getConfig().getString("JoinSpawnTeleport").equalsIgnoreCase("true")){
+		if(EssentialsGreen.instance.getConfig().getString("JoinSpawnTeleport").equalsIgnoreCase("true"))
 			p.performCommand("Spawn");
-		}
 	}
 
 	@EventHandler
 	public void PlayerLeave(PlayerQuitEvent e){
 		Player p = e.getPlayer();
 		YamlConfiguration UserFileYaml = YamlConfiguration.loadConfiguration(new File("plugins/EssentialsGreen/users/" + p.getUniqueId().toString() + ".user"));
-		e.setQuitMessage(plugin.getConfig().getString("LeaveMessage").replace("{Group}", UserFileYaml.getString("GroupPrefix")).replace("{Player}", p.getDisplayName()).replace('&', '§'));
+		e.setQuitMessage(EssentialsGreen.instance.getConfig().getString("LeaveMessage").replace("{Group}", UserFileYaml.getString("GroupPrefix")).replace("{Player}", p.getDisplayName()).replace('&', '§'));
 	}
 
 	@EventHandler(priority= EventPriority.HIGHEST)
 	public void PlayerChatEvent(AsyncPlayerChatEvent e){
 		Player p = e.getPlayer();
-		User user = EssentialsGreen.getEssentialsGreenManager().getUserManager().getUser(p.getName());
+		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getName());
 		File UserFile = new File("plugins/EssentialsGreen/users/" + p.getUniqueId().toString() + ".user");
 		YamlConfiguration UserFileYaml = YamlConfiguration.loadConfiguration(UserFile);
 		//Check: is player op?
-		if(p.isOp()){
-			e.setFormat(plugin.getConfig().getString("ChatFormat").replace("{Group}", UserFileYaml.getString("GroupPrefix")).replace("{Player}", "§" + plugin.getConfig().getInt("ops-name-color") + p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
-		}else{
-			e.setFormat(plugin.getConfig().getString("ChatFormat").replace("{Group}", UserFileYaml.getString("GroupPrefix")).replace("{Player}", p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
-		}
+		if(p.isOp())
+			e.setFormat(EssentialsGreen.instance.getConfig().getString("ChatFormat").replace("{Group}", UserFileYaml.getString("GroupPrefix")).replace("{Player}", "§" + EssentialsGreen.instance.getConfig().getInt("ops-name-color") + p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
+		else
+			e.setFormat(EssentialsGreen.instance.getConfig().getString("ChatFormat").replace("{Group}", UserFileYaml.getString("GroupPrefix")).replace("{Player}", p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
+		
 		//Check: is player mute?
-		if(user.isMute() != false){
+		if(user.isMute()){
 			//Cancel the event!
 			e.setCancelled(true);
-			//Mute message
-			p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmute").toString());
+			//send mute message
+			p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmute").toString());
 		}
 	}
 

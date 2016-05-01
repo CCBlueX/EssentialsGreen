@@ -1,6 +1,8 @@
 package net.ccbluex.essentialsgreen.commands;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
+
+import java.io.File;
 import java.io.IOException;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -17,22 +19,23 @@ public class setspawn implements CommandExecutor {
 			Player p = (Player)sender;
 			if(p.hasPermission("EssntialsGreen.setspawn")){
 				Location loc = p.getLocation();
-				YamlConfiguration SY = EssentialsGreen.instance.SpawnYaml;
-				SY.set("Spawn.Enable", true);
-				SY.set("Spawn.Location.X", loc.getX());
-				SY.set("Spawn.Location.Y", loc.getY());
-				SY.set("Spawn.Location.Z", loc.getZ());
-				SY.set("Spawn.Location.Yaw", loc.getYaw());
-				SY.set("Spawn.Location.Pitch", loc.getPitch());
-				SY.set("Spawn.Location.World", loc.getWorld().getName());
+				File spawnfile = new File("plugins/EssentialsGreen/spawn.yml");
+				YamlConfiguration spawnyml = YamlConfiguration.loadConfiguration(spawnfile);
+				spawnyml.set("Spawn.Enable", true);
+				spawnyml.set("Spawn.Location.X", loc.getX());
+				spawnyml.set("Spawn.Location.Y", loc.getY());
+				spawnyml.set("Spawn.Location.Z", loc.getZ());
+				spawnyml.set("Spawn.Location.Yaw", loc.getYaw());
+				spawnyml.set("Spawn.Location.Pitch", loc.getPitch());
+				spawnyml.set("Spawn.Location.World", loc.getWorld().getName());
 				p.sendMessage(EssentialsGreen.prefix + "Spawn Location set!");
 				try{
-					SY.save(EssentialsGreen.instance.SpawnFile);
+					spawnyml.save(spawnfile);
 				}catch (IOException e) {
 					e.printStackTrace();
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
-		}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

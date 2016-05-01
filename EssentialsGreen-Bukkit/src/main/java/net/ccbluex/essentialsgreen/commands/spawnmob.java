@@ -47,8 +47,8 @@ public class spawnmob implements CommandExecutor {
 						}else p.getWorld().spawnEntity(p.getLocation(), EntityType.fromName(args[0]));
 					}
 				}
-			}else sender.sendMessage(EssentialsGreen.prefix +EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+			}else sender.sendMessage(EssentialsGreen.prefix +EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

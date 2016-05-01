@@ -32,7 +32,7 @@ public class gamemode implements CommandExecutor {
 						p.setGameMode(GameMode.SPECTATOR);
 						p.sendMessage(EssentialsGreen.prefix + "Your gamemode has been changed");
 					}else p.sendMessage(EssentialsGreen.prefix + "/gamemode <0|1|2|3> [Target]");
-				}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("youmustplayer"));
+				}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else if(args.length > 1){
 				Player Target = Bukkit.getPlayer(args[1]);
 				if(!(Target == null)){
@@ -55,7 +55,7 @@ public class gamemode implements CommandExecutor {
 					}else sender.sendMessage(EssentialsGreen.prefix + "/gamemode <0|1|2|3> [Target]");
 				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getEssentialsGreenManager().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }
