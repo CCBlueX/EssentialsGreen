@@ -92,6 +92,3 @@ commands:
 #         usage: /backup
      ping:
            usage: /ping [Player]
-#    backteleport:
-#         usage: /backteleport
-#         aliases: [back]
