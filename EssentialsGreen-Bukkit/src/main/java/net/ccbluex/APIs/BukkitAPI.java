@@ -10,9 +10,8 @@ public class BukkitAPI {
 
 	public static Collection<String> getPlugins(){
 		Collection<String> Plugins = new ArrayList<String>();
-		for(Plugin p : Bukkit.getPluginManager().getPlugins()){
+		for(Plugin p : Bukkit.getPluginManager().getPlugins())
 			Plugins.add(p.getName());
-		}
 		return Plugins;
 	}
 }

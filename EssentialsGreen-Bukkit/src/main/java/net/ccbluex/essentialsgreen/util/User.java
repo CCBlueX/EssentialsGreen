@@ -86,13 +86,13 @@ public class User {
 	public String getPrefix() {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
-		return useryaml.getString("Prefix");
+		return useryaml.getString("prefix");
 	}
 	
 	public void setPrefix(String prefix) throws IOException {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
-		useryaml.set("Prefix", prefix);
+		useryaml.set("prefix", prefix);
 		useryaml.save(userfile);
 	}
 	

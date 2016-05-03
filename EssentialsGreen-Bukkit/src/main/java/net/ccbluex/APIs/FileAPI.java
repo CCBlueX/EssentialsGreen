@@ -21,8 +21,7 @@ import com.google.common.io.Files;
 public class FileAPI {
 
 	public static InputStream getResource(String filename, Class<?> Class) throws FileNotFoundException {
-		InputStream is = Class.getResourceAsStream("/" + filename);
-		return is;
+		return Class.getResourceAsStream("/" + filename);
 	}
 	
 	public static File getFile(String path) {

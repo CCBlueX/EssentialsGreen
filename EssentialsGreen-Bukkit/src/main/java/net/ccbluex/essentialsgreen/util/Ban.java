@@ -46,6 +46,24 @@ public class Ban {
 			user.getPlayer().kickPlayer(ChatColor.translateAlternateColorCodes('&', getBanScreen()));
 	}
 	
+	public void setTempBan(boolean ban, String reason, String author, Date date, Date enddate) throws IOException {
+		//Check values!
+		if(reason == null) reason = "";
+		if(author == null) author = "";
+		if(date == null) date = new Date();
+		if(enddate == null) return;
+		//Set values.
+		offlinePlayer.setBanned(ban);
+		setReason(reason);
+		setAuthor(author);
+		setDate(date);
+		setEndDate(date);
+		setType(BanType.Temp);
+		//Kick the player when online!
+		if(offlinePlayer instanceof Player)
+			user.getPlayer().kickPlayer(ChatColor.translateAlternateColorCodes('&', getBanScreen()));
+	}
+	
 	public void setReason(String reason) throws IOException {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
@@ -56,8 +74,7 @@ public class Ban {
 	public void setDate(Date date) throws IOException {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
-		SimpleDateFormat time = new SimpleDateFormat("dd.MM.yyyy - HH:mm:ss");
-		useryaml.set("Ban.date", time.format(date));
+		useryaml.set("Ban.date", date.getTime());
 		useryaml.save(userfile);
 	}
 	
@@ -76,6 +93,13 @@ public class Ban {
 		useryaml.save(userfile);
 	}
 	
+	public void setEndDate(Date date) throws IOException {
+		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
+		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
+		useryaml.set("Ban.enddate", date.getTime());
+		useryaml.save(userfile);
+	}
+	
 	public String getReason() {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
@@ -85,7 +109,10 @@ public class Ban {
 	public String getDate() {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
-		return useryaml.getString("Ban.date");
+		long datetime = useryaml.getLong("Ban.date");
+		Date date = new Date(datetime);
+		SimpleDateFormat time = new SimpleDateFormat("dd.MM.yyyy - HH:mm:ss");
+		return time.format(date);
 	}
 	
 	public String getAuthor() {
@@ -98,6 +125,15 @@ public class Ban {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
 		return BanType.of(useryaml.getString("Ban.type"));
+	}
+	
+	public String getEndDate() {
+		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
+		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
+		long datetime = useryaml.getLong("Ban.enddate");
+		Date date = new Date(datetime);
+		SimpleDateFormat time = new SimpleDateFormat("dd.MM.yyyy - HH:mm:ss");
+		return time.format(date);
 	}
 	
 	public boolean isBanned() {
