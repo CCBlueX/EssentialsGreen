@@ -2,11 +2,12 @@ Username: username
 IsNewPlayer: isnewplayer
 IP: ip
 Port: port
-Prefix: ''
+prefix: ''
 Ban:
   type: 'null'
   reason: 'null'
   author: 'null'
-  date: 'null'
+  date: 0
+  enddate: 0
 Mute:
   enable: 'false'

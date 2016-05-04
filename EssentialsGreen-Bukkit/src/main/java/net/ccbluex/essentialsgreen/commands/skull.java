@@ -1,6 +1,5 @@
 package net.ccbluex.essentialsgreen.commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -8,6 +7,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class skull implements CommandExecutor {
 

@@ -13,10 +13,11 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerLoginEvent.Result;
-import org.bukkit.event.player.PlayerQuitEvent;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
 import net.ccbluex.essentialsgreen.util.User;
+
+import org.bukkit.event.player.PlayerQuitEvent;
 
 public class EGListener implements Listener {
 

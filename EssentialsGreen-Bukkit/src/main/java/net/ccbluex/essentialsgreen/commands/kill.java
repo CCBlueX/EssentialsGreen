@@ -1,6 +1,5 @@
 package net.ccbluex.essentialsgreen.commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
 import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -10,6 +9,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class kill implements CommandExecutor{
 

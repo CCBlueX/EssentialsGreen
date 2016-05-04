@@ -1,11 +1,12 @@
 package net.ccbluex.essentialsgreen.commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class whitelist implements CommandExecutor {
 

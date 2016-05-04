@@ -1,11 +1,11 @@
 package net.ccbluex.essentialsgreen.commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.User;
-
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
+import net.ccbluex.essentialsgreen.util.User;
 
 public class unban implements CommandExecutor {
 

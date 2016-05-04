@@ -14,13 +14,13 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.mcstats.Metrics;
 
+import net.gravitydevelopment.updater.Updater;
+import net.gravitydevelopment.updater.Updater.UpdateResult;
 import net.ccbluex.APIs.FileAPI;
 import net.ccbluex.APIs.NetworkAPI;
 import net.ccbluex.essentialsgreen.commands.*;
 import net.ccbluex.essentialsgreen.listeners.*;
 import net.ccbluex.essentialsgreen.util.User;
-import net.gravitydevelopment.updater.Updater;
-import net.gravitydevelopment.updater.Updater.UpdateResult;
 
 public class EssentialsGreen extends JavaPlugin {
 

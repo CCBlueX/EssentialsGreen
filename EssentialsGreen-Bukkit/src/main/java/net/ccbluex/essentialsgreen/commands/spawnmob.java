@@ -2,14 +2,14 @@ package net.ccbluex.essentialsgreen.commands;
 
 import java.util.HashSet;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
-
 import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 @SuppressWarnings({ "deprecation", "unused" })
 public class spawnmob implements CommandExecutor {

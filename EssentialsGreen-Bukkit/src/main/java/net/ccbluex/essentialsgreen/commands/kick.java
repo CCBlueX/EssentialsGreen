@@ -1,8 +1,8 @@
 package net.ccbluex.essentialsgreen.commands;
 
+import net.md_5.bungee.api.ChatColor;
 import net.ccbluex.APIs.StringAPI;
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.md_5.bungee.api.ChatColor;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;

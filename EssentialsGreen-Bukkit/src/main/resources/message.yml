@@ -59,5 +59,3 @@ Thepingfromplayer: 'The Ping from {Player} is {Ping}.'
 thenamemustunder: '§4[§lError§r§4] The name must be under 16'
 yournameisnow: 'Your name is now §7{Nick}'
 yournameisnowagain: 'Your name is now again §7{Player}'
-#Command: {"back", "backteleport"}
-youteleporttolast: 'You teleport to your last position.'

@@ -1,7 +1,5 @@
 package net.ccbluex.essentialsgreen.commands;
 
-import net.ccbluex.essentialsgreen.EssentialsGreen;
-
 import java.io.File;
 
 import org.bukkit.Bukkit;
@@ -12,6 +10,8 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+
+import net.ccbluex.essentialsgreen.EssentialsGreen;
 
 public class spawn implements CommandExecutor {
 
