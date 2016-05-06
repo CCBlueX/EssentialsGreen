@@ -14,7 +14,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.CreatureType;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 
 @SuppressWarnings("deprecation")
@@ -97,11 +97,9 @@ public class TabCompleteListener implements TabCompleter {
 		}else if(command.equalsIgnoreCase("spawn")){
 		}else if(command.equalsIgnoreCase("spawnmob")){
 			if(args.length == 1){
-				CreatureType[] types = CreatureType.values();
-				for(CreatureType type : types){
-					list.add(type.toString());
-				}
-				return list;
+				EntityType[] types = EntityType.values();
+				for(EntityType type : types)
+					list.add(type.name());
 			}else if(args.length == 2){
 				list.add("1");
 				return list;
