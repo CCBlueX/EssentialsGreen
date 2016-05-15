@@ -14,7 +14,7 @@ A Minecraft Bukkit plugin. It is licensed under the [MIT License].
 * [Eclipse]
 
 ## Inportant
-* The plugin is in [Java] 7 created.
+* The plugin use [Java] JDK 7
 
 ## Contributing
 Are you a talented programmer looking to contribute some code? We'd love the help!
