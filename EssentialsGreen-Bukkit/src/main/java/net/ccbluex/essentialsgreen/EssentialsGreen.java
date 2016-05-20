@@ -35,35 +35,32 @@ public class EssentialsGreen extends JavaPlugin {
 	
 	@Override
 	public void onLoad(){
-		/* Load the maintance! */ {
-			instance = this;
-		}
+		/* Load the maintance! */
+		instance = this;
 		
-		/* Load the Logger */ {
-			log = getLogger();
-		}
+		/* Load the Logger */
+		log = getLogger();
 		
 		/* Say to the logger the server is starting! */
 		logger.startserver();
-		/* Create the files! */ {
-			//File: plugins/EssentialsGreen/config.yml
-			saveDefaultConfig();
-			//File: plugins/EssentialsGreen/message.yml / extra load!
-			getAPI().getMessageManager().createifnotexist();
-			//Load prefix
-			prefix = getAPI().getMessageManager().getMessage("prefix").toString() + " ";
-			//File: plugins/EssentialsGreen/spawn.yml
-			saveResource("spawn.yml", false);;
-			//File: plugins/EssentialsGreen/users
-			File UserdataFile = new File("plugins/EssentialsGreen/users");
-			UserdataFile.mkdir();
-			//File: plugins/EssentialsGreen/Warp
-			File WarpFile = new File("plugins/EssentialsGreen/Warp");
-			WarpFile.mkdir();
-			//File: plugins/EssentialsGreen/backups
-			File backupFile = new File("plugins/EssentialsGreen/backups");
-			backupFile.mkdir();
-		}
+		/* Create the files! */
+		//File: plugins/EssentialsGreen/config.yml
+		saveDefaultConfig();
+		//File: plugins/EssentialsGreen/message.yml / extra load!
+		getAPI().getMessageManager().createifnotexist();
+		//Load prefix
+		prefix = getAPI().getMessageManager().getMessage("prefix").toString() + " ";
+		//File: plugins/EssentialsGreen/spawn.yml
+		saveResource("spawn.yml", false);;
+		//File: plugins/EssentialsGreen/users
+		File UserdataFile = new File("plugins/EssentialsGreen/users");
+		UserdataFile.mkdir();
+		//File: plugins/EssentialsGreen/Warp
+		File WarpFile = new File("plugins/EssentialsGreen/Warp");
+		WarpFile.mkdir();
+		//File: plugins/EssentialsGreen/backups
+//		File backupFile = new File("plugins/EssentialsGreen/backups");
+//		backupFile.mkdir();
 	}
 	
 	@Override
@@ -146,8 +143,8 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	private void isfilestoold(){
-		//Is config toooo old?
-		if(Double.parseDouble(getAPI().getVersion()) > getConfig().getDouble("ConfigVersion")){
+		//if is config to old.
+		if(Double.parseDouble(getAPI().getVersion()) > getConfig().getDouble("ConfigVersion")) {
 			File oldc = FileAPI.getFile("plugins/EssentialsGreen/config.yml");
 			try{
 				FileAPI.copyfile(oldc, new File("plugins/EssentialsGreen/oldconfig.yml"));
@@ -157,12 +154,12 @@ public class EssentialsGreen extends JavaPlugin {
 			oldc.delete();
 			saveDefaultConfig();
 		}
-		//Is Message toooo old?
-		File messagef = FileAPI.getFile("plugins/EssentialsGreen/message.yml");
+		//if is message file to old.
+		File messagefile = FileAPI.getFile("plugins/EssentialsGreen/message.yml");
 		YamlConfiguration messageyaml = FileAPI.getYaml("plugins/EssentialsGreen/message.yml");
-		if(Double.parseDouble(getAPI().getVersion()) > messageyaml.getDouble("MessageVersion")){
-			try {
-				FileAPI.copyfile(messagef, new File("plugins/EssentialsGreen/oldmessage.yml"));
+		if(Double.parseDouble(getAPI().getVersion()) > messageyaml.getDouble("MessageVersion")) {
+			try{
+				FileAPI.copyfile(messagefile, new File("plugins/EssentialsGreen/oldmessage.yml"));
 			}catch (IOException e){
 				e.printStackTrace();
 			}
