@@ -12,14 +12,12 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.mcstats.Metrics;
+import org.mcstats.MetricsLite;
 
-import net.gravitydevelopment.updater.Updater;
-import net.gravitydevelopment.updater.Updater.UpdateResult;
 import net.ccbluex.APIs.FileAPI;
-import net.ccbluex.APIs.NetworkAPI;
 import net.ccbluex.essentialsgreen.commands.*;
 import net.ccbluex.essentialsgreen.listeners.*;
+import net.ccbluex.essentialsgreen.managers.SignManager;
 import net.ccbluex.essentialsgreen.util.User;
 
 public class EssentialsGreen extends JavaPlugin {
@@ -31,21 +29,23 @@ public class EssentialsGreen extends JavaPlugin {
 	/* The prefix of the plugin */
 	public static String prefix;
 	/* Save here the loaded metrics of the EssentialsGreen plugin*/
-	Metrics metrics;
+	MetricsLite metrics;
+	/* Managers */
+	public SignManager signmanager;
 	
 	@Override
 	public void onLoad(){
-		/* Load the maintance! */{
+		/* Load the maintance! */ {
 			instance = this;
 		}
 		
-		/* Load the Logger */{
+		/* Load the Logger */ {
 			log = getLogger();
 		}
 		
 		/* Say to the logger the server is starting! */
 		logger.startserver();
-		/* Create the files! */{
+		/* Create the files! */ {
 			//File: plugins/EssentialsGreen/config.yml
 			saveDefaultConfig();
 			//File: plugins/EssentialsGreen/message.yml / extra load!
@@ -68,10 +68,13 @@ public class EssentialsGreen extends JavaPlugin {
 	
 	@Override
 	public void onEnable(){
-		//Start: onEnable
+		/* Send enable message */
 		log.info(prefix + getAPI().getMessageManager().getMessage("isenable"));
-		//Is files toooo old?
+		/* if is files to old. */
 		isfilestoold();
+		//Load signmanager
+		signmanager = new SignManager();
+		signmanager.init();
 		//Register: Commands
 		registerCommands();
 		//Register: Listeners
@@ -80,29 +83,6 @@ public class EssentialsGreen extends JavaPlugin {
 		groupprefixscheud();
 		//Start Metrics
 		startMetrics();
-		//Auto-Updater
-		Thread AutoUp = new Thread(new Runnable() {
-			
-			@Override
-			public void run() {
-				Updater update = new Updater(EssentialsGreen.instance, 91293, getFile(), Updater.UpdateType.NO_DOWNLOAD, false);
-				if(update.getResult() == UpdateResult.UPDATE_AVAILABLE){
-					log.info(getAPI().getMessageManager().getMessage("NewVersion"));
-					try{
-						log.info(getAPI().getMessageManager().getMessage("Updateisdown"));
-						NetworkAPI.downloadFile(update.getLatestFileLink(), "plugins/" + update.getLatestName() + ".jar");
-						log.info(getAPI().getMessageManager().getMessage("Updateisfinish"));
-					}catch(IllegalStateException | IOException e){
-						e.printStackTrace();
-					}
-				}else if(update.getResult() == UpdateResult.NO_UPDATE){
-					log.info(getAPI().getMessageManager().getMessage("NoNewVersion"));
-				}else{
-					log.info(getAPI().getMessageManager().getMessage("NoInternetConnection"));
-				}
-			}
-		});
-		AutoUp.start();
 		log.info(prefix + getAPI().getMessageManager().getMessage("enable"));
 	}
 	
@@ -161,7 +141,7 @@ public class EssentialsGreen extends JavaPlugin {
 	private void registerListeners(){
 		registerListener(new EGListener());
 		registerListener(new PhysicListener());
-		registerListener(new Signs());
+		registerListener(signmanager);
 		registerListener(new logger());
 	}
 	
@@ -206,7 +186,7 @@ public class EssentialsGreen extends JavaPlugin {
 	
 	public void startMetrics(){
 		try{
-	        metrics = new Metrics(this);
+	        metrics = new MetricsLite(this);
 	        if(metrics.isOptOut()){
 	        	metrics.start();
 		        System.out.println(prefix + getAPI().getMessageManager().getMessage("MetricsStart"));

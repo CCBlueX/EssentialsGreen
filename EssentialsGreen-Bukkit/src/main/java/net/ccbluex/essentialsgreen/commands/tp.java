@@ -42,9 +42,9 @@ public class tp implements CommandExecutor {
 							if(StringAPI.isInteger(args[2])){
 								World w = Bukkit.getWorld(args[3]);
 								if(w != null){
-									Double x = new Double(args[0]);
-									Double y = new Double(args[1]);
-									Double z = new Double(args[2]);
+									Double x = new Double(args[0].replace("~", String.valueOf(p.getLocation().getX())));
+									Double y = new Double(args[1].replace("~", String.valueOf(p.getLocation().getY())));
+									Double z = new Double(args[2].replace("~", String.valueOf(p.getLocation().getZ())));
 									Location loc = new Location(w, x, y, z);
 									p.teleport(loc);
 									p.sendMessage(EssentialsGreen.prefix + "Teleport...");
@@ -61,9 +61,9 @@ public class tp implements CommandExecutor {
 							if(StringAPI.isInteger(args[3])){
 								World w = Bukkit.getWorld(args[4]);
 								if(w != null){
-									Double x = new Double(args[1]);
-									Double y = new Double(args[2]);
-									Double z = new Double(args[3]);
+									Double x = new Double(args[0].replace("~", String.valueOf(target.getLocation().getX())));
+									Double y = new Double(args[1].replace("~", String.valueOf(target.getLocation().getY())));
+									Double z = new Double(args[2].replace("~", String.valueOf(target.getLocation().getZ())));
 									Location loc = new Location(w, x, y, z);
 									target.teleport(loc);
 									target.sendMessage(EssentialsGreen.prefix + "Teleport...");

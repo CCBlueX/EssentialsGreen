@@ -16,7 +16,7 @@ public class heal implements CommandExecutor {
 			if(args.length == 0){
 				if(sender instanceof Player){
 					Player p = (Player)sender;
-					p.setHealth(20.0);
+					p.setHealth(p.getMaxHealth());
 					p.setFoodLevel(20);
 					p.sendMessage(EssentialsGreen.prefix + "You'd healed");
 				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
