@@ -488,7 +488,7 @@ public class MetricsLite {
      */
     private static String escapeJSON(String text) {
         StringBuilder builder = new StringBuilder();
-
+        
         builder.append('"');
         for (int index = 0; index < text.length(); index++) {
             char chr = text.charAt(index);
@@ -522,7 +522,6 @@ public class MetricsLite {
             }
         }
         builder.append('"');
-
         return builder.toString();
     }
 
@@ -535,5 +534,4 @@ public class MetricsLite {
     private static String urlEncode(final String text) throws UnsupportedEncodingException {
         return URLEncoder.encode(text, "UTF-8");
     }
-
 }
