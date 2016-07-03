@@ -62,7 +62,7 @@ public class TabCompleteListener implements TabCompleter {
 				Material[] materials = Material.values();
 				for(Material material : materials) {
 					String name = material.name();
-					if(args[1] == null || name.startsWith(args[1]))
+					if(args[1] == null || name.toUpperCase().startsWith(args[1].toUpperCase()))
 						list.add(name);
 				}
 				return list;
