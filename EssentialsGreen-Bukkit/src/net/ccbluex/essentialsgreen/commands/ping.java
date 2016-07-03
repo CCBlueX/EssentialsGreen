@@ -38,7 +38,7 @@ public class ping implements CommandExecutor {
 					if(p != null){
 						try{
 							int Ping = EssentialsGreen.getAPI().getUserManager().getUser(args[0]).getPing();
-							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Thepingfromplayer").toString().replace("{Player}", sender.getName()).replace("{Ping}", String.valueOf(Ping)));
+							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Thepingfromplayer").toString().replace("{Player}", Bukkit.getPlayer(args[0]).getName()).replace("{Ping}", String.valueOf(Ping)));
 						}catch(NoSuchFieldException | SecurityException | IllegalArgumentException | IllegalAccessException | InvocationTargetException | NoSuchMethodException e){
 							sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("UnError"));
 							e.printStackTrace();
