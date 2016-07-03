@@ -66,8 +66,9 @@ public class ItemSign extends EventSign {
 			if(!sign.getLine(1).equalsIgnoreCase("§4Error Item")) {
 				String[] split = sign.getLine(1).split(":");
 				ItemStack item = new ItemStack(new Integer(split[0]), 1, (short) 0, new Byte(split[1]));
+				item.setAmount(item.getMaxStackSize());
 				Inventory inventory = Bukkit.createInventory(null, InventoryType.CHEST, "§1§l[ITEM]");
-				for(int i = 1; i < inventory.getSize(); i++)
+				for(int i = 0; i < inventory.getSize(); i++)
 					inventory.setItem(i, item);
 				p.openInventory(inventory);
 			}
