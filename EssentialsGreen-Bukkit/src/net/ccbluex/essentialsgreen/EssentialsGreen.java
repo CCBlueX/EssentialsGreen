@@ -131,7 +131,6 @@ public class EssentialsGreen extends JavaPlugin {
 //		registerCommand("tempban", new tempban());
 		registerCommand("vanish", new vanish());
 		registerCommand("chat", new chat());
-//		registerCommand("backup", new backup());
 		registerCommand("ping", new ping());
 	}
 	

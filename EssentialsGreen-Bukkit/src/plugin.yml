@@ -88,7 +88,5 @@ commands:
           aliases: [v]
      chat:
           usage: /chat
-#    backup:
-#         usage: /backup
      ping:
            usage: /ping [Player]
