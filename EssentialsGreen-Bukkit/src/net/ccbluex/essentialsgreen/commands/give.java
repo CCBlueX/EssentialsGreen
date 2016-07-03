@@ -15,20 +15,20 @@ public class give implements CommandExecutor {
 
 	@SuppressWarnings({"deprecation" })
 	@Override
-	public boolean onCommand(CommandSender p, Command cmd, String Label, String[] args){
-		if(p.hasPermission("EssentialsGreen.give")){
-			if(args.length == 0){
+	public boolean onCommand(CommandSender p, Command cmd, String Label, String[] args) {
+		if(p.hasPermission("EssentialsGreen.give")) {
+			if(args.length == 0) {
 				p.sendMessage(EssentialsGreen.prefix + "/give <Player> <Materiel|ID> [Ammount] [SubID]");
-			}else if(args.length > 1){
+			}else if(args.length > 1) {
 				Player target = Bukkit.getPlayer(args[0]);
-				if(!(target == null)){
-					if(Integer.getInteger(args[1]) != null){
-						if(ItemAPI.checkID(Integer.getInteger(args[1])) == true){
-							if(args.length == 2){
+				if(!(target == null)) {
+					if(Integer.getInteger(args[1]) != null) {
+						if(ItemAPI.checkID(Integer.getInteger(args[1])) == true) {
+							if(args.length == 2) {
 								Material Materiel = ItemAPI.getMaterial(new Integer(args[1]));
 								target.getInventory().addItem(new ItemStack(Materiel, 1));
 								p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : 1");
-							}else if(args.length == 3){
+							}else if(args.length == 3) {
 								Material Materiel = ItemAPI.getMaterial(new Integer(args[1]));
 								target.getInventory().addItem(new ItemStack(Materiel, new Integer(args[2])));
 								p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
@@ -38,12 +38,12 @@ public class give implements CommandExecutor {
 								p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
 							}
 						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] ID not Found");
-					}else if(ItemAPI.checkMaterial(args[1])){
-						if(args.length == 2){
+					}else if(ItemAPI.checkMaterial(args[1])) {
+						if(args.length == 2) {
 							Material Materiel = Material.matchMaterial(args[1]);
 							target.getInventory().addItem(new ItemStack(Materiel, 1));
 							p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : 1");
-						}else if(args.length == 3){
+						}else if(args.length == 3) {
 							Material Materiel = Material.matchMaterial(args[1]);
 							target.getInventory().addItem(new ItemStack(Materiel, new Integer(args[2])));
 							p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);

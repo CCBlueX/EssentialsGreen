@@ -15,13 +15,13 @@ public class fly implements CommandExecutor {
 	
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender.hasPermission("EssentialsGreen.fly")){
-			if(args.length == 0){
-				if(sender instanceof Player){
+		if(sender.hasPermission("EssentialsGreen.fly")) {
+			if(args.length == 0) {
+				if(sender instanceof Player) {
 					Player p = (Player)sender;
-					if(!p.getGameMode().equals(GameMode.CREATIVE)){
+					if(!p.getGameMode().equals(GameMode.CREATIVE)) {
 						String PN = p.getName();
-						if(FlyingPlayers.contains(PN)){
+						if(FlyingPlayers.contains(PN)) {
 							p.setAllowFlight(false);
 							p.setFlying(false);
 							p.sendMessage(EssentialsGreen.prefix + "Fly Mode changed!");
@@ -35,11 +35,11 @@ public class fly implements CommandExecutor {
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This event is only for people without Creative Mode!");
 				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else{
-				if(args.length > 0){
+				if(args.length > 0) {
 					Player target = Bukkit.getPlayer(args[0]);
-					if(!(target == null)){
-						if(!target.getGameMode().equals(GameMode.CREATIVE)){
-							if(FlyingPlayers.contains(args[0])){
+					if(!(target == null)) {
+						if(!target.getGameMode().equals(GameMode.CREATIVE)) {
+							if(FlyingPlayers.contains(args[0])) {
 								target.setAllowFlight(false);
 								target.setFlying(false);
 								target.sendMessage(EssentialsGreen.prefix + "Fly Mode changed!");

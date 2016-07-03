@@ -11,10 +11,10 @@ import net.ccbluex.essentialsgreen.EssentialsGreen;
 public class heal implements CommandExecutor {
 
 	@Override
-	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args){
-		if(sender.hasPermission("EssentialsGreen.Heal")){
-			if(args.length == 0){
-				if(sender instanceof Player){
+	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
+		if(sender.hasPermission("EssentialsGreen.Heal")) {
+			if(args.length == 0) {
+				if(sender instanceof Player) {
 					Player p = (Player)sender;
 					p.setHealth(p.getMaxHealth());
 					p.setFoodLevel(20);
@@ -22,7 +22,7 @@ public class heal implements CommandExecutor {
 				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else{
 				Player p = Bukkit.getPlayer(args[0]);
-				if(!(p == null)){
+				if(!(p == null)) {
 					p.setHealth(20.0);
 					p.setFoodLevel(20);
 					sender.sendMessage(EssentialsGreen.prefix + "You've healed " + args[0]);

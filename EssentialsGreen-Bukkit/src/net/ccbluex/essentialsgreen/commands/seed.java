@@ -13,12 +13,12 @@ public class seed implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label,String[] args) {
-		if(sender instanceof Player){
+		if(sender instanceof Player) {
 			Player p = (Player)sender;
-			if(p.hasPermission("EssentialsGreen.seed")){
-				if(args.length > 0){
+			if(p.hasPermission("EssentialsGreen.seed")) {
+				if(args.length > 0) {
 					World W = Bukkit.getWorld(args[0]);
-					if(!(W == null)){
+					if(!(W == null)) {
 						p.sendMessage(EssentialsGreen.prefix + "Seed: " + W.getSeed());
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not!");
 				}else{
@@ -27,9 +27,9 @@ public class seed implements CommandExecutor {
 				}
 			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		}else{
-			if(args.length > 0){
+			if(args.length > 0) {
 				World W = Bukkit.getWorld(args[0]);
-				if(!(W == null)){
+				if(!(W == null)) {
 					sender.sendMessage(EssentialsGreen.prefix + "Seed: " + W.getSeed());
 				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not!");
 			}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] provide a World");

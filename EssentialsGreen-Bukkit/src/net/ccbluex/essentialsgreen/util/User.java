@@ -43,7 +43,7 @@ public class User {
 	}
 	
 	
-	public Ban getBan(){
+	public Ban getBan() {
 		return new Ban(this);
 	}
 	
@@ -54,7 +54,7 @@ public class User {
 		useryaml.save(userfile);
 	}
 	
-	public boolean isMute(){
+	public boolean isMute() {
 		File userfile = new File("plugins/EssentialsGreen/users/" + offlinePlayer.getUniqueId().toString() + ".user");
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
 		return useryaml.getString("Mute.enable").equalsIgnoreCase("true");
@@ -65,7 +65,7 @@ public class User {
 		YamlConfiguration useryaml = YamlConfiguration.loadConfiguration(userfile);
 		useryaml.set("Username", offlinePlayer.getName());
 		Player p = getPlayer();
-		if(p != null){
+		if(p != null) {
 			useryaml.set("IP", p.getAddress().getAddress().toString());
 			useryaml.set("Port", p.getAddress().getPort());
 		}
@@ -74,7 +74,7 @@ public class User {
 	
 	public int getPing() throws NoSuchFieldException, SecurityException, IllegalArgumentException, IllegalAccessException, InvocationTargetException, NoSuchMethodException {
 		Player p = getPlayer();
-		if(p != null){
+		if(p != null) {
 			Object nms_player = p.getClass().getMethod("getHandle").invoke(p);
 			Field fieldPing = nms_player.getClass().getDeclaredField("ping");
 			fieldPing.setAccessible(true);

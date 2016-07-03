@@ -12,8 +12,8 @@ public class asConsole implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender.hasPermission("EssentialsGreen.asConsole")){
-			if(args.length == 0){
+		if(sender.hasPermission("EssentialsGreen.asConsole")) {
+			if(args.length == 0) {
 				sender.sendMessage(EssentialsGreen.prefix + "/asConsole <Command...>");
 			}else{
 				String command = StringAPI.toCompleteString(args, 0);

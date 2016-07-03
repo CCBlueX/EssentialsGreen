@@ -15,11 +15,11 @@ import net.ccbluex.essentialsgreen.EssentialsGreen;
 public class spawnmob implements CommandExecutor {
 
 	@Override
-	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args){
-		if(sender.hasPermission("EssentialsGreen.spawnmob")){
-			if(sender instanceof Player){
+	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
+		if(sender.hasPermission("EssentialsGreen.spawnmob")) {
+			if(sender instanceof Player) {
 				Player p = (Player)sender;
-				if(args.length == 0){
+				if(args.length == 0) {
 					p.sendMessage(EssentialsGreen.prefix + "/spawnmob <Mob> [Ammount]\n"
 							+ "Mob\n"
 							+ "Bat,Blaze,Cave_Spider,Chicken,Cow\n"
@@ -30,17 +30,17 @@ public class spawnmob implements CommandExecutor {
 							+ "Spider,Squid,Villager,Witch\n"
 							+ "Wither,Wolf,Zombie");
 					
-				}else if(args.length > 0){
-					if(args.length == 1){
+				}else if(args.length > 0) {
+					if(args.length == 1) {
 						EntityType E = EntityType.fromName(args[0]);
-						if(E != null){
+						if(E != null) {
 							p.getWorld().spawnEntity(p.getTargetBlock((HashSet<Byte>)null, 100000).getLocation(), E);
 						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This mob exist not!");
 					}else{
-						if(new Integer(args[1]) != null){
+						if(new Integer(args[1]) != null) {
 							EntityType E = EntityType.fromName(args[0]);
-							if(E != null){
-								for(int i = 0; new Integer(args[1]) > i; i++){
+							if(E != null) {
+								for(int i = 0; new Integer(args[1]) > i; i++) {
 									p.getWorld().spawnEntity(p.getTargetBlock((HashSet<Byte>)null, 100000).getLocation(), E);
 								}
 							}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This mob exist not!");

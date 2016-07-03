@@ -14,9 +14,9 @@ public class clear implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender.hasPermission("EssentialsGreen.clear")){
-			if(args.length == 0){
-				if(sender instanceof Player){
+		if(sender.hasPermission("EssentialsGreen.clear")) {
+			if(args.length == 0) {
+				if(sender instanceof Player) {
 					Player p = (Player)sender;
 					ItemStack AIR = new ItemStack(Material.AIR);
 					p.getInventory().clear();
@@ -26,9 +26,9 @@ public class clear implements CommandExecutor {
 					p.getInventory().setBoots(AIR);
 					p.sendMessage(EssentialsGreen.prefix + "Inventory cleared!");
 				}else sender.sendMessage(EssentialsGreen.prefix + "/clear <Player>");
-			}else if(args.length > 0){
+			}else if(args.length > 0) {
 				Player Target = Bukkit.getPlayer(args[0]);
-				if(!(Target == null)){
+				if(!(Target == null)) {
 					ItemStack AIR = new ItemStack(Material.AIR);
 					Target.getInventory().clear();
 					Target.getInventory().setHelmet(AIR);

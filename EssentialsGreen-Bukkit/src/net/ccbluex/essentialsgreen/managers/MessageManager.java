@@ -32,7 +32,7 @@ public class MessageManager {
 		yaml.save(messagefile);
 	}
 	
-	public void create(){
+	public void create() {
 		EssentialsGreen.instance.saveResource("message.yml", true);
 	}
 	

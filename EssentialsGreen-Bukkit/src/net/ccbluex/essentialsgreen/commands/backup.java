@@ -26,13 +26,13 @@ import net.ccbluex.essentialsgreen.EssentialsGreen;
 public class backup implements CommandExecutor {
 
 	@Override
-	public boolean onCommand(final CommandSender sender, Command cmd, String label, String[] args){
-		if(sender.hasPermission("EssentialsGreen.backup")){
+	public boolean onCommand(final CommandSender sender, Command cmd, String label, String[] args) {
+		if(sender.hasPermission("EssentialsGreen.backup")) {
 			sender.sendMessage(EssentialsGreen.prefix + "The backup is starting!");
 			//Save all data
 			{
 				//Player saving
-				for(Player p : Bukkit.getOnlinePlayers()){
+				for(Player p : Bukkit.getOnlinePlayers()) {
 					p.saveData();
 				}
 				
@@ -41,7 +41,7 @@ public class backup implements CommandExecutor {
 			
 			{
 				//World saving
-				for(World w : Bukkit.getWorlds()){
+				for(World w : Bukkit.getWorlds()) {
 					w.save();
 				}
 			}
@@ -55,11 +55,11 @@ public class backup implements CommandExecutor {
 					File[] all = new File("/").listFiles();
 					File out = new File("plugins/EssentialsGreen/backups/" + time.format(date));
 					out.mkdir();
-					for(File f : all){
+					for(File f : all) {
 						try{
 							Files.copy(f, out);
-						}catch(FileNotFoundException e){
-						}catch(Exception e){
+						}catch(FileNotFoundException e) {
+						}catch(Exception e) {
 							e.printStackTrace();
 						}
 					}

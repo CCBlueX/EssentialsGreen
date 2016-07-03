@@ -13,12 +13,12 @@ import net.ccbluex.essentialsgreen.EssentialsGreen;
 public class vanish implements CommandExecutor {
 
 	@Override
-	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args){
-		if(sender.hasPermission("EssentialsGreen.vanish")){
-			if(args.length < 1){
-				if(sender instanceof Player){
+	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
+		if(sender.hasPermission("EssentialsGreen.vanish")) {
+			if(args.length < 1) {
+				if(sender instanceof Player) {
 					Player p = (Player)sender;
-					if(!p.hasPotionEffect(PotionEffectType.INVISIBILITY)){
+					if(!p.hasPotionEffect(PotionEffectType.INVISIBILITY)) {
 						PotionEffect PE = new PotionEffect(PotionEffectType.INVISIBILITY, 100000, 1);
 						p.addPotionEffect(PE);
 						p.sendMessage(EssentialsGreen.prefix + "Vanish is enable!");
@@ -30,8 +30,8 @@ public class vanish implements CommandExecutor {
 				}else sender.sendMessage(EssentialsGreen.prefix + "/vanish <Player>");
 			}else{
 				Player p = Bukkit.getPlayer(args[0]);
-				if(p != null){
-					if(!p.hasPotionEffect(PotionEffectType.INVISIBILITY)){
+				if(p != null) {
+					if(!p.hasPotionEffect(PotionEffectType.INVISIBILITY)) {
 						PotionEffect PE = new PotionEffect(PotionEffectType.INVISIBILITY, 100000, 1);
 						p.addPotionEffect(PE);
 						p.sendMessage(EssentialsGreen.prefix + "You Vanish is enable!");

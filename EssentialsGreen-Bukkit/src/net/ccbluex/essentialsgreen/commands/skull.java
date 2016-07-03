@@ -14,17 +14,17 @@ public class skull implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label,String[] args) {
-		if(sender.hasPermission("EssentialsGreen.skull")){
-			if(sender instanceof Player){
+		if(sender.hasPermission("EssentialsGreen.skull")) {
+			if(sender instanceof Player) {
 				Player p  = (Player)sender;
-				if(args.length == 0){
+				if(args.length == 0) {
 					ItemStack Item = new ItemStack(Material.SKULL_ITEM, 1, (short)3);
 					SkullMeta Meta = (SkullMeta)Item.getItemMeta();
 					Meta.setOwner(p.getName());
 					Item.setItemMeta(Meta);
 					p.getInventory().addItem(Item);
 					p.sendMessage(EssentialsGreen.prefix + "Skull add...");
-				}else if(args.length > 0){
+				}else if(args.length > 0) {
 					ItemStack Item = new ItemStack(Material.SKULL_ITEM, 1, (short)3);
 					SkullMeta Meta = (SkullMeta)Item.getItemMeta();
 					Meta.setOwner(args[0]);

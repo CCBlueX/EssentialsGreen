@@ -11,7 +11,7 @@ public enum BanType {
 
 	Permanent,Temp;
 	
-	public static BanType of(String bantype){
+	public static BanType of(String bantype) {
 		if(bantype.equalsIgnoreCase("perma"))
 			return Permanent;
 		else if(bantype.equalsIgnoreCase("temp"))

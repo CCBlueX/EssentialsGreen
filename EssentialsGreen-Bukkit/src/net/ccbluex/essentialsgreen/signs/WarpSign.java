@@ -48,7 +48,7 @@ public class WarpSign extends EventSign {
 	@Override
 	public void execute(Player p, Sign sign) {
 		if(sign.getLine(0).equalsIgnoreCase("§1[Warp]")) {
-			if(!sign.getLine(1).equalsIgnoreCase("<Warp>")){
+			if(!sign.getLine(1).equalsIgnoreCase("<Warp>")) {
 				p.performCommand("warp " + sign.getLine(1));
 			}
 		}

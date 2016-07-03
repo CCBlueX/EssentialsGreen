@@ -12,7 +12,7 @@ public class StringAPI {
 	
 	public static String toCompleteString(String[] args, int start) {
 		String text = "";
-		for(int i = start; args.length > i; i++){
+		for(int i = start; args.length > i; i++) {
 			if(text != "") {
 				text = text + " " + args[i];
 			}else{
@@ -27,7 +27,7 @@ public class StringAPI {
 	   try{
 	      Long.parseLong(string);
 	      isNumber = true;
-	   }catch(NumberFormatException e){
+	   }catch(NumberFormatException e) {
 	      isNumber = false;
 	   }
 	   return isNumber;
@@ -38,7 +38,7 @@ public class StringAPI {
 		try{
 			Integer.parseInt(string);
 			isNumber = true;
-		}catch(NumberFormatException e){
+		}catch(NumberFormatException e) {
 			isNumber = false;
 		}
 		return isNumber;

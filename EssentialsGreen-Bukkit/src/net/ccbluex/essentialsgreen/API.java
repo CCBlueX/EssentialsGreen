@@ -30,12 +30,12 @@ public class API {
 	}
 	
 	public void reloadPrefix() throws IOException {
-		for(Player p : Bukkit.getOnlinePlayers()){
+		for(Player p : Bukkit.getOnlinePlayers()) {
 			User user = getUserManager().getUser(p.getUniqueId());
 			try{
 				Class.forName("ru.tehkode.permissions.bukkit.PermissionsEx");
 			    user.setPrefix(ru.tehkode.permissions.bukkit.PermissionsEx.getUser(p).getPrefix());
-			}catch(ClassNotFoundException e){
+			}catch(ClassNotFoundException e) {
 				user.setPrefix("");
 			}
 		}

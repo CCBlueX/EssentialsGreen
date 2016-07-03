@@ -22,9 +22,9 @@ import net.ccbluex.essentialsgreen.EssentialsGreen;
 public class logger implements Listener {
 
 	@EventHandler
-	public void PlayerJoin(PlayerJoinEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("PlayerJoinLog").equalsIgnoreCase("true")){
+	public void PlayerJoin(PlayerJoinEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("PlayerJoinLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 				File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -33,7 +33,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | World : " + e.getPlayer().getWorld().getName() + " | Username : " + e.getPlayer().getName(), e.getJoinMessage());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}
@@ -41,9 +41,9 @@ public class logger implements Listener {
 	}
 
 	@EventHandler
-	public void PlayerLeave(PlayerQuitEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("PlayerQuitLog").equalsIgnoreCase("true")){
+	public void PlayerLeave(PlayerQuitEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("PlayerQuitLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 				File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -52,7 +52,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | World : " + e.getPlayer().getWorld().getName() + " | Username : " + e.getPlayer().getName(), e.getQuitMessage());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}
@@ -60,9 +60,9 @@ public class logger implements Listener {
 	}
 
 	@EventHandler
-	public void AsyncPlayerChatListener(AsyncPlayerChatEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("ChatLog").equalsIgnoreCase("true")){
+	public void AsyncPlayerChatListener(AsyncPlayerChatEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("ChatLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -71,7 +71,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | World : " + e.getPlayer().getWorld().getName() + " | Username : " + e.getPlayer().getName(), e.getMessage());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}
@@ -79,9 +79,9 @@ public class logger implements Listener {
 	}
 
 	@EventHandler
-	public void PlayerCommandPreprocessListener(PlayerCommandPreprocessEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("CommandLog").equalsIgnoreCase("true")){
+	public void PlayerCommandPreprocessListener(PlayerCommandPreprocessEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("CommandLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -90,7 +90,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | World : " + e.getPlayer().getWorld().getName() + " | Username : " + e.getPlayer().getName(), e.getMessage());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}
@@ -98,9 +98,9 @@ public class logger implements Listener {
 	}
 
 	@EventHandler
-	public void PlayerChangedWorldListener(PlayerChangedWorldEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("ChangeWorldLog").equalsIgnoreCase("true")){
+	public void PlayerChangedWorldListener(PlayerChangedWorldEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("ChangeWorldLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -109,7 +109,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | Username : " + e.getPlayer().getName(), "Changed in world: " + e.getPlayer().getWorld().getName());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					
 				}
 			}
@@ -117,9 +117,9 @@ public class logger implements Listener {
 	}
 	
 	@EventHandler
-	public void BlockPlace(BlockPlaceEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("BlockPlaceLog").equalsIgnoreCase("true")){
+	public void BlockPlace(BlockPlaceEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("BlockPlaceLog").equalsIgnoreCase("true")) {
 				Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -128,7 +128,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | Username : " + e.getPlayer().getName(), ": Block place | Type: " + e.getBlock().getType() + " | can build: " + e.canBuild() + " | data: " + e.getBlock().getData());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					
 				}
 			}
@@ -136,9 +136,9 @@ public class logger implements Listener {
 	}
 	
 	@EventHandler
-	public void BlockPlace(BlockBreakEvent e){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("BlockBreakLog").equalsIgnoreCase("true")){
+	public void BlockPlace(BlockBreakEvent e) {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("BlockBreakLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -147,16 +147,16 @@ public class logger implements Listener {
 				Yaml.set(time.format(date) + " | Username : " + e.getPlayer().getName(), ": Block break | Type: " + e.getBlock().getType() + " | can break: " + !e.isCancelled() + " | data: " + e.getBlock().getData());
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}
 		}
 	}
 	
-	public static void startserver(){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("BlockBreakLog").equalsIgnoreCase("true")){
+	public static void startserver() {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("BlockBreakLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -165,16 +165,16 @@ public class logger implements Listener {
 				Yaml.set(time.format(date), "The server is starting...");
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}
 		}
 	}
 	
-	public static void stopserver(){
-		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")){
-			if(EssentialsGreen.instance.getConfig().getString("BlockBreakLog").equalsIgnoreCase("true")){
+	public static void stopserver() {
+		if(EssentialsGreen.instance.getConfig().getString("Logger").equalsIgnoreCase("true")) {
+			if(EssentialsGreen.instance.getConfig().getString("BlockBreakLog").equalsIgnoreCase("true")) {
 			    Date date = new Date();
 			    SimpleDateFormat time = new SimpleDateFormat("dd_MM_yyyy-HH:mm:ss");
 			    File file = new File(EssentialsGreen.instance.getConfig().getString("LoggerFile"));
@@ -183,7 +183,7 @@ public class logger implements Listener {
 				Yaml.set(time.format(date), "The server is stopping...");
 				try{
 					Yaml.save(file);
-				}catch(IOException e1){
+				}catch(IOException e1) {
 					e1.printStackTrace();
 				}
 			}

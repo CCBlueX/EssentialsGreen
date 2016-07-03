@@ -13,12 +13,12 @@ public class msg implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender.hasPermission("EssentialsGreen.msg")){
-			if(args.length == 0){
+		if(sender.hasPermission("EssentialsGreen.msg")) {
+			if(args.length == 0) {
 				sender.sendMessage(EssentialsGreen.prefix + "/msg <Player> <Message...>");
-			}else if(args.length > 1){
+			}else if(args.length > 1) {
 				Player target = Bukkit.getPlayer(args[0]);
-				if(!(target == null)){
+				if(!(target == null)) {
 					String Text = StringAPI.toCompleteString(args, 1).replace('&', '§');
 					sender.sendMessage(EssentialsGreen.prefix + "§3[MSG]§f Message sent!");
 					target.sendMessage(EssentialsGreen.prefix + "§3[MSG]§f " + sender.getName() + " §2-->§f " + Text);

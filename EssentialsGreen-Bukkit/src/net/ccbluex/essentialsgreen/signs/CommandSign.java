@@ -52,7 +52,7 @@ public class CommandSign extends EventSign {
 	 */
 	@Override
 	public void execute(Player p, Sign sign) {
-		if(sign.getLine(0).equalsIgnoreCase("§1[Command]")){
+		if(sign.getLine(0).equalsIgnoreCase("§1[Command]")) {
 			p.performCommand(sign.getLine(1).replace("@p", p.getName()));
 		}
 	}

@@ -23,7 +23,7 @@ import net.ccbluex.essentialsgreen.util.User;
 public class UserManager {
 
 	public User createUser(Player p, boolean isNew) throws IOException {
-		if(p != null){
+		if(p != null) {
 			YamlConfiguration defaultyaml = YamlConfiguration.loadConfiguration(FileAPI.getResource("uuid.user", getClass()));
 			defaultyaml.set("Username", p.getName());
 			defaultyaml.set("IsNewPlayer", isNew);
@@ -36,7 +36,7 @@ public class UserManager {
 		return null;
 	}
 	
-	public User getUser(String name){
+	public User getUser(String name) {
 		return getUser(Bukkit.getOfflinePlayer(name).getUniqueId());
 	}
 	
@@ -48,9 +48,9 @@ public class UserManager {
 	public boolean existUser(String name) {
 		File F = new File("plugins/EssentialsGreen/users");
 		File[] list = F.listFiles();
-		for(int i = 0; i < list.length; i++){
+		for(int i = 0; i < list.length; i++) {
 			YamlConfiguration Player = YamlConfiguration.loadConfiguration(list[i]);
-			if(Player.getString("Username").equalsIgnoreCase(name)){
+			if(Player.getString("Username").equalsIgnoreCase(name)) {
 				return true;
 			}
 		}

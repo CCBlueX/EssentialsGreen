@@ -15,9 +15,9 @@ public class setspawn implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender instanceof Player){
+		if(sender instanceof Player) {
 			Player p = (Player)sender;
-			if(p.hasPermission("EssntialsGreen.setspawn")){
+			if(p.hasPermission("EssntialsGreen.setspawn")) {
 				Location loc = p.getLocation();
 				File spawnfile = new File("plugins/EssentialsGreen/spawn.yml");
 				YamlConfiguration spawnyml = YamlConfiguration.loadConfiguration(spawnfile);

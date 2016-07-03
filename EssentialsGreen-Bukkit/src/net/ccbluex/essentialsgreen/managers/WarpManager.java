@@ -32,7 +32,7 @@ public class WarpManager {
 	
 	public Collection<Warp> getWarps() {
 		Collection<Warp> Warps = new ArrayList<Warp>();
-		for(File file : new File("plugins/EssentialsGreen/Warp").listFiles()){
+		for(File file : new File("plugins/EssentialsGreen/Warp").listFiles()) {
 			final String Warp = YamlConfiguration.loadConfiguration(file).getString("Name");
 			Warp warp = new Warp() {
 				
@@ -55,9 +55,9 @@ public class WarpManager {
 				public Results setLocation(double x, double y, double z, Float yaw, Float pitch, String World) {
 					File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml");
 					YamlConfiguration WarpYaml = YamlConfiguration.loadConfiguration(WarpFile);
-					if(Bukkit.getWorld(World) != null){
+					if(Bukkit.getWorld(World) != null) {
 						Location loc = new Location(Bukkit.getWorld(World), x, y, z, yaw, pitch);
-						if(loc != null){
+						if(loc != null) {
 							WarpYaml.set("Location.X", x);
 							WarpYaml.set("Location.Y", y);
 							WarpYaml.set("Location.Z", z);
@@ -113,7 +113,7 @@ public class WarpManager {
 					File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml");
 					YamlConfiguration File = YamlConfiguration.loadConfiguration(WarpFile);
 					World world = Bukkit.getWorld(File.getString("Location.World"));
-					if(world != null){
+					if(world != null) {
 						Location loc = new Location(world, File.getDouble("Location.X"), File.getDouble("Location.Y"), File.getDouble("Location.Z"), new Float(File.getString("Location.Yaw")), new Float(File.getString("Location.Pitch")));
 						return loc;
 					}
@@ -126,7 +126,7 @@ public class WarpManager {
 	}
 	
 	public Warp getWarp(final String Warp) {
-		if(new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml").exists()){
+		if(new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml").exists()) {
 			Warp warp = new Warp() {
 				
 				@Override
@@ -148,9 +148,9 @@ public class WarpManager {
 				public Results setLocation(double x, double y, double z, Float yaw, Float pitch, String World) {
 					File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml");
 					YamlConfiguration WarpYaml = YamlConfiguration.loadConfiguration(WarpFile);
-					if(Bukkit.getWorld(World) != null){
+					if(Bukkit.getWorld(World) != null) {
 						Location loc = new Location(Bukkit.getWorld(World), x, y, z, yaw, pitch);
-						if(loc != null){
+						if(loc != null) {
 							WarpYaml.set("Location.X", x);
 							WarpYaml.set("Location.Y", y);
 							WarpYaml.set("Location.Z", z);
@@ -206,7 +206,7 @@ public class WarpManager {
 					File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml");
 					YamlConfiguration File = YamlConfiguration.loadConfiguration(WarpFile);
 					World world = Bukkit.getWorld(File.getString("Location.World"));
-					if(world != null){
+					if(world != null) {
 						Location loc = new Location(world, File.getDouble("Location.X"), File.getDouble("Location.Y"), File.getDouble("Location.Z"), new Float(File.getString("Location.Yaw")), new Float(File.getString("Location.Pitch")));
 						return loc;
 					}
@@ -219,9 +219,9 @@ public class WarpManager {
 	}
 	
 	public Warp getWarp(UUID uuid) {
-		for(File file : new File("plugins/EssentialsGreen/Warp").listFiles()){
+		for(File file : new File("plugins/EssentialsGreen/Warp").listFiles()) {
 			YamlConfiguration warpyml = YamlConfiguration.loadConfiguration(file);
-			if(UUID.fromString(YamlConfiguration.loadConfiguration(file).getString("")) == uuid){
+			if(UUID.fromString(YamlConfiguration.loadConfiguration(file).getString("")) == uuid) {
 				final String Warp = warpyml.getName();
 				Warp warp = new Warp() {
 					
@@ -244,9 +244,9 @@ public class WarpManager {
 					public Results setLocation(double x, double y, double z, Float yaw, Float pitch, String World) {
 						File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml");
 						YamlConfiguration WarpYaml = YamlConfiguration.loadConfiguration(WarpFile);
-						if(Bukkit.getWorld(World) != null){
+						if(Bukkit.getWorld(World) != null) {
 							Location loc = new Location(Bukkit.getWorld(World), x, y, z, yaw, pitch);
-							if(loc != null){
+							if(loc != null) {
 								WarpYaml.set("Location.X", x);
 								WarpYaml.set("Location.Y", y);
 								WarpYaml.set("Location.Z", z);
@@ -302,7 +302,7 @@ public class WarpManager {
 						File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Warp + ".yml");
 						YamlConfiguration File = YamlConfiguration.loadConfiguration(WarpFile);
 						World world = Bukkit.getWorld(File.getString("Location.World"));
-						if(world != null){
+						if(world != null) {
 							Location loc = new Location(world, File.getDouble("Location.X"), File.getDouble("Location.Y"), File.getDouble("Location.Z"), new Float(File.getString("Location.Yaw")), new Float(File.getString("Location.Pitch")));
 							return loc;
 						}
@@ -315,14 +315,14 @@ public class WarpManager {
 		return null;
 	}
 	
-	public boolean contains(String Name){
+	public boolean contains(String Name) {
 		File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Name + ".yml");
 		return WarpFile.exists();
 	}
 	
-	public Results addWarp(String Name, double x, double y, double z, Float yaw, Float pitch, String World){
+	public Results addWarp(String Name, double x, double y, double z, Float yaw, Float pitch, String World) {
 		File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Name + ".yml");
-		if(!WarpFile.exists()){
+		if(!WarpFile.exists()) {
 			YamlConfiguration WarpYaml = YamlConfiguration.loadConfiguration(WarpFile);
 			WarpYaml.set("Name", Name);
 			WarpYaml.set("UUID", UUID.randomUUID().toString());
@@ -334,7 +334,7 @@ public class WarpManager {
 			WarpYaml.set("Location.World", World);
 			try{
 				WarpYaml.save(WarpFile);
-			}catch (IOException e){
+			}catch (IOException e) {
 				e.printStackTrace();
 				return Results.File_can_not_save;
 			}
@@ -344,7 +344,7 @@ public class WarpManager {
 	
 	public Results addWarp(String Name, Location loc) {
 		File WarpFile = new File("plugins/EssentialsGreen/Warp/" + Name + ".yml");
-		if(!WarpFile.exists()){
+		if(!WarpFile.exists()) {
 			YamlConfiguration WarpYaml = YamlConfiguration.loadConfiguration(WarpFile);
 			WarpYaml.set("Name", Name);
 			WarpYaml.set("UUID", UUID.randomUUID().toString());
@@ -356,7 +356,7 @@ public class WarpManager {
 			WarpYaml.set("Location.World", loc.getWorld().getName());
 			try{
 				WarpYaml.save(WarpFile);
-			}catch (IOException e){
+			}catch (IOException e) {
 				e.printStackTrace();
 				return Results.File_can_not_save;
 			}

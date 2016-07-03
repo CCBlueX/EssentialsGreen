@@ -20,7 +20,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 public class EGListener implements Listener {
 	
 	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onLogin(PlayerLoginEvent e){
+	public void onLogin(PlayerLoginEvent e) {
 		Player p = e.getPlayer();
 		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getUniqueId());
 		//Banned: Load ban screen and set ban Screen!
@@ -29,12 +29,12 @@ public class EGListener implements Listener {
 	}
 
 	@EventHandler(priority= EventPriority.HIGH)
-	public void onJoin(PlayerJoinEvent e){
+	public void onJoin(PlayerJoinEvent e) {
 		Player p = e.getPlayer();
 		User user = null;
 		//Create or Update the user file from the player!
 		try{
-			if(EssentialsGreen.getAPI().getUserManager().existUser(p.getUniqueId()) == false){
+			if(EssentialsGreen.getAPI().getUserManager().existUser(p.getUniqueId()) == false) {
 				user = EssentialsGreen.getAPI().getUserManager().createUser(p, true);
 				EssentialsGreen.getAPI().reloadPrefix();
 			}else{
@@ -42,34 +42,39 @@ public class EGListener implements Listener {
 				user.updateUser();
 				EssentialsGreen.getAPI().reloadPrefix();
 			}
-		}catch(Exception ex){
-			ex.printStackTrace();
+		}catch(Exception exception) {
+			exception.printStackTrace();
 		}
 		
-		//JoinMessage
-		if(user.isNewPlayer() == false)
+		//Set the join message
+		if(!user.isNewPlayer())
 			e.setJoinMessage((EssentialsGreen.instance.getConfig().getString("JoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
-		else{
+		else
 			e.setJoinMessage((EssentialsGreen.instance.getConfig().getString("FirstJoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
+		
+		//Set is new player to true if is false.
+		if(!user.isNewPlayer()) {
 			try{
 				user.setNewPlayer(false);
-			}catch(IOException e1){ }
+			}catch(IOException exception) {
+				exception.printStackTrace();
+			}
 		}
 		
-		//SpawnTeleport with a if methode
+		//Send the player to spawn if is join spawn teleport enable in the config.
 		if(EssentialsGreen.instance.getConfig().getString("JoinSpawnTeleport").equalsIgnoreCase("true"))
-			p.performCommand("Spawn");
+			p.performCommand("spawn");
 	}
 
 	@EventHandler
-	public void onQuit(PlayerQuitEvent e){
+	public void onQuit(PlayerQuitEvent e) {
 		Player p = e.getPlayer();
 		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getName());
 		e.setQuitMessage(EssentialsGreen.instance.getConfig().getString("LeaveMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName()).replace('&', '§'));
 	}
 
 	@EventHandler(priority= EventPriority.HIGHEST)
-	public void onChatEvent(AsyncPlayerChatEvent e){
+	public void onChatEvent(AsyncPlayerChatEvent e) {
 		Player p = e.getPlayer();
 		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getName());
 		//Check: is player op?
@@ -79,7 +84,7 @@ public class EGListener implements Listener {
 			e.setFormat(EssentialsGreen.instance.getConfig().getString("ChatFormat").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
 		
 		//Check: is player mute?
-		if(user.isMute()){
+		if(user.isMute()) {
 			//Cancel the event!
 			e.setCancelled(true);
 			//send mute message
@@ -88,7 +93,7 @@ public class EGListener implements Listener {
 	}
 
 	@EventHandler
-	public void onDeath(PlayerDeathEvent e){
+	public void onDeath(PlayerDeathEvent e) {
 		Player p = e.getEntity();
 		e.setDeathMessage(e.getDeathMessage().replace(p.getName(), p.getDisplayName()));
 	}

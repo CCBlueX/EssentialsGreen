@@ -13,9 +13,9 @@ public class setworldspawn implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender instanceof Player){
+		if(sender instanceof Player) {
 			Player p = (Player)sender;
-			if(p.hasPermission("EssentialsGreen.setworldspawn")){
+			if(p.hasPermission("EssentialsGreen.setworldspawn")) {
 				World W = p.getWorld();
 				Location loc = p.getLocation();
 				W.setSpawnLocation((int)loc.getX(), (int)loc.getY(), (int)loc.getZ());

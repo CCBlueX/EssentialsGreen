@@ -34,7 +34,7 @@ public class EssentialsGreen extends JavaPlugin {
 	public SignManager signmanager;
 	
 	@Override
-	public void onLoad(){
+	public void onLoad() {
 		/* Load the maintance! */
 		instance = this;
 		
@@ -64,7 +64,7 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	@Override
-	public void onEnable(){
+	public void onEnable() {
 		/* Send enable message */
 		log.info(prefix + getAPI().getMessageManager().getMessage("isenable"));
 		/* if is files to old. */
@@ -84,7 +84,7 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	@Override
-	public void onDisable(){
+	public void onDisable() {
 		log.info(prefix + getAPI().getMessageManager().getMessage("isdisable"));
 		/* Say to the logger the server is stopping! */
 		logger.stopserver();
@@ -93,7 +93,7 @@ public class EssentialsGreen extends JavaPlugin {
 		log.info(prefix + getAPI().getMessageManager().getMessage("disable"));
 	}
 
-	private void registerCommands(){
+	private void registerCommands() {
 		// * Commands * //
 		registerCommand("tp", new tp());
 		registerCommand("gamemode", new gamemode());
@@ -135,20 +135,20 @@ public class EssentialsGreen extends JavaPlugin {
 		registerCommand("ping", new ping());
 	}
 	
-	private void registerListeners(){
+	private void registerListeners() {
 		registerListener(new EGListener());
 		registerListener(new PhysicListener());
 		registerListener(signmanager);
 		registerListener(new logger());
 	}
 	
-	private void isfilestoold(){
+	private void isfilestoold() {
 		//if is config to old.
 		if(Double.parseDouble(getAPI().getVersion()) > getConfig().getDouble("ConfigVersion")) {
 			File oldc = FileAPI.getFile("plugins/EssentialsGreen/config.yml");
 			try{
 				FileAPI.copyfile(oldc, new File("plugins/EssentialsGreen/oldconfig.yml"));
-			}catch(IOException e){
+			}catch(IOException e) {
 				e.printStackTrace();
 			}
 			oldc.delete();
@@ -160,7 +160,7 @@ public class EssentialsGreen extends JavaPlugin {
 		if(Double.parseDouble(getAPI().getVersion()) > messageyaml.getDouble("MessageVersion")) {
 			try{
 				FileAPI.copyfile(messagefile, new File("plugins/EssentialsGreen/oldmessage.yml"));
-			}catch (IOException e){
+			}catch (IOException e) {
 				e.printStackTrace();
 			}
 			getAPI().getMessageManager().create();
@@ -168,76 +168,76 @@ public class EssentialsGreen extends JavaPlugin {
 		}
 	}
 	
-	private void groupprefixscheud(){
-		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable(){
+	private void groupprefixscheud() {
+		Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new Runnable() {
 			@Override
-			public void run(){
+			public void run() {
 				try{
 					getAPI().reloadPrefix();
-				}catch(IOException e){
+				}catch(IOException e) {
 					e.printStackTrace();
 				}
 			}
 		}, 0, 5);
 	}
 	
-	public void startMetrics(){
+	public void startMetrics() {
 		try{
 	        metrics = new MetricsLite(this);
-	        if(metrics.isOptOut()){
+	        if(metrics.isOptOut()) {
 	        	metrics.start();
 		        System.out.println(prefix + getAPI().getMessageManager().getMessage("MetricsStart"));
 	        }else{
 		        throw new Exception();
 	        }
-	    }catch(Exception e){
+	    }catch(Exception e) {
 	        System.err.println(prefix + getAPI().getMessageManager().getMessage("MetricsStartFailed"));
 	    }
 	}
 	
-	public void stopMetrics(){
+	public void stopMetrics() {
 		try{
 			metrics.disable();
 			System.out.println(prefix + getAPI().getMessageManager().getMessage("MetricsStop"));
-		}catch(Exception e){
+		}catch(Exception e) {
 			System.err.println(prefix + getAPI().getMessageManager().getMessage("MetricsStopFailed"));
 			e.printStackTrace();
 		}
 	}
 	
-	private void registerCommand(String command, CommandExecutor ce){
+	private void registerCommand(String command, CommandExecutor ce) {
 		getCommand(command).setExecutor(ce);
 		getCommand(command).setTabCompleter(new TabCompleteListener());
 	}
 	
-	private void registerListener(Listener listener){
+	private void registerListener(Listener listener) {
 		Bukkit.getPluginManager().registerEvents(listener, this);
 	}
 	
 	//Default: Command
 	@Override
-	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args){
-		if(cmd.getName().equalsIgnoreCase("EssentialsGreen")){
-			if(args.length == 0){
+	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
+		if(cmd.getName().equalsIgnoreCase("EssentialsGreen")) {
+			if(args.length == 0) {
 				sender.sendMessage(prefix + " [COMMANDS]\n§3"
 						+ "/eg info\n"
 						+ "/eg reload");
 			}else{
-				if(args[0].equalsIgnoreCase("info")){
+				if(args[0].equalsIgnoreCase("info")) {
 					sender.sendMessage(prefix + "§a\n"
 							+ "Name: " + getDescription().getName() + "\n"
 							+ "Version: " + getDescription().getVersion() + "\n"
 							+ "Authors: " + getDescription().getAuthors() + ""
 					);
-				}else if(args[0].equalsIgnoreCase("reload")){
-					if(sender.hasPermission("EssentialsGreen.reload")){
+				}else if(args[0].equalsIgnoreCase("reload")) {
+					if(sender.hasPermission("EssentialsGreen.reload")) {
 						reloadConfig();
 						sender.sendMessage("§7Config reload!");
-						for(Player p : Bukkit.getOnlinePlayers()){
+						for(Player p : Bukkit.getOnlinePlayers()) {
 							User user = getAPI().getUserManager().getUser(p.getUniqueId());
 							try{
 								user.updateUser();
-							}catch(IOException e){
+							}catch(IOException e) {
 								e.printStackTrace();
 							}
 						}
@@ -250,7 +250,7 @@ public class EssentialsGreen extends JavaPlugin {
 	}
 	
 	/* This Methode is a API for Developer. */
-	public static API getAPI(){
+	public static API getAPI() {
 		return API.getAPI();
 	}
 }

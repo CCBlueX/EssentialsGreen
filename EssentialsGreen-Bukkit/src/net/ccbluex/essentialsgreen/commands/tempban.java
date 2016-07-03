@@ -21,8 +21,8 @@ public class tempban implements CommandExecutor {
 	@SuppressWarnings("deprecation")
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender.hasPermission("EssentialsGreen.ban")){
-			if(args.length < 3){
+		if(sender.hasPermission("EssentialsGreen.ban")) {
+			if(args.length < 3) {
 				sender.sendMessage(EssentialsGreen.prefix + "/tempban <Player> <Time in Seconds> <Reason...>");
 			}else{
 				String Reason = "";
@@ -30,9 +30,9 @@ public class tempban implements CommandExecutor {
 				File File = new File("plugins/EssentialsGreen/userdata/" + Player.getUniqueId().toString() + ".data");
 				YamlConfiguration UserFileYaml = YamlConfiguration.loadConfiguration(File);
 				Reason = StringAPI.toCompleteString(args, 2).replace('&', '§');
-				if(File.exists()){
-					if(!Bukkit.getOperators().contains(args[0])){
-						if(StringAPI.isInteger(args[1])){
+				if(File.exists()) {
+					if(!Bukkit.getOperators().contains(args[0])) {
+						if(StringAPI.isInteger(args[1])) {
 							UserFileYaml.set("Ban.Enable", "true");
 							UserFileYaml.set("Ban.Type", "Tempban");
 							UserFileYaml.set("Ban.Reason", Reason);
@@ -43,12 +43,12 @@ public class tempban implements CommandExecutor {
 							UserFileYaml.set("Ban.Ex", Integer.parseInt(args[1]));
 							UserFileYaml.set("Ban.dateSeconds", System.currentTimeMillis()/1000L);
 							Player target = Bukkit.getPlayer(args[0]);
-							if(target != null){
+							if(target != null) {
 								target.kickPlayer((EssentialsGreen.instance.getConfig().getString("Ban-Message") + "\n§fAuthor: §e" + UserFileYaml.getString("Ban.Author") + " §fDate: §e" + UserFileYaml.getString("Ban.date") + "\n§fExpires in §e" + UserFileYaml.getString("Ban.Ex") + " §fSeconds" + "\n§fReason: §7" + UserFileYaml.getString("Ban.Reason")).replace('&', '§'));
 							}
 							try{
 								UserFileYaml.save(File);
-							}catch (IOException e){
+							}catch (IOException e) {
 								sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The User file can not save!");
 							}
 							sender.sendMessage(EssentialsGreen.prefix + args[0] + " banned!");

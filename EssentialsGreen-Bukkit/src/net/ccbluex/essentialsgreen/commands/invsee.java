@@ -12,14 +12,14 @@ public class invsee implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
-		if(sender instanceof Player){
+		if(sender instanceof Player) {
 			Player p = (Player)sender;
-			if(p.hasPermission("EssentialsGreen.invsee")){
-				if(args.length == 0){
+			if(p.hasPermission("EssentialsGreen.invsee")) {
+				if(args.length == 0) {
 					p.sendMessage(EssentialsGreen.prefix + "/invsee <Player>");
-				}else if(args.length > 0){
+				}else if(args.length > 0) {
 					Player target = Bukkit.getPlayer(args[0]);
-					if(!(target == null)){
+					if(!(target == null)) {
 						p.openInventory(target.getInventory());
 					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
 				}

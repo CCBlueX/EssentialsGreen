@@ -15,18 +15,18 @@ public class PhysicListener implements Listener {
 
 	@SuppressWarnings("deprecation")
 	@EventHandler
-	public void ExplosionEvent(EntityExplodeEvent e){
+	public void ExplosionEvent(EntityExplodeEvent e) {
 		//Physic Explosion
-		if(!e.isCancelled()){
-			if(!e.blockList().isEmpty()){
+		if(!e.isCancelled()) {
+			if(!e.blockList().isEmpty()) {
 				String pea = EssentialsGreen.instance.getConfig().getString("PhysicExplosion");
-				if(pea.equalsIgnoreCase("true")){
+				if(pea.equalsIgnoreCase("true")) {
 					e.setYield(0F);
 					double x = (double)(Math.random() * 0.2D);
 					double y = 0.5D;
 					double z = (double)(Math.random() * 0.1D);
 					World World = e.getLocation().getWorld();
-					for(int i = 0; i < e.blockList().size(); i++){
+					for(int i = 0; i < e.blockList().size(); i++) {
 						Block b = e.blockList().get(i);
 						FallingBlock fb = World.spawnFallingBlock(b.getLocation(), b.getType(), b.getData());
 						fb.setDropItem(true);
