@@ -20,8 +20,8 @@ public class spawnpoint implements CommandExecutor {
 				if(sender instanceof Player) {
 					Player p = (Player)sender;
 					p.setBedSpawnLocation(p.getLocation());
-					p.sendMessage(EssentialsGreen.prefix + "Spawn Location set!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "/spawnpoint [<Player|@a>] or /spawnpoint <Player|@a> <X> <Y> <Z> <World>");
+					p.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "/spawnpoint [<Player|@a>] or /spawnpoint <Player|@a> <X> <Y> <Z> <World>");
 			}else if(args.length == 1) {
 				if(sender instanceof Player) {
 					Player p = (Player)sender;
@@ -29,15 +29,15 @@ public class spawnpoint implements CommandExecutor {
 						for(Player target : Bukkit.getOnlinePlayers()) {
 							target.setBedSpawnLocation(p.getLocation());
 						}
-						p.sendMessage(EssentialsGreen.prefix + "Spawn Location set from All Players!");
+						p.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set from All Players!");
 					}else{
 						Player target = Bukkit.getPlayer(args[0]);
 						if(!(target == null)) {
 							target.setBedSpawnLocation(p.getLocation());
-							p.sendMessage(EssentialsGreen.prefix + "Spawn Location set from " + args[0] + "!");
-						}else p.sendMessage(EssentialsGreen.prefix + "T§4[§lError§r§4] The player is not online");
+							p.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set from " + args[0] + "!");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "T§4[§lError§r§4] The player is not online");
 					}
-				}else sender.sendMessage(EssentialsGreen.prefix + "/spawnpoint [<Player|@a>] or /spawnpoint <Player|@a> <X> <Y> <Z> <World>");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "/spawnpoint [<Player|@a>] or /spawnpoint <Player|@a> <X> <Y> <Z> <World>");
 			}else if(args.length > 4) {
 				if(StringAPI.isDouble(args[1]) & StringAPI.isDouble(args[2]) & StringAPI.isDouble(args[3])) {
 					double X = Double.parseDouble(args[1]);
@@ -50,18 +50,18 @@ public class spawnpoint implements CommandExecutor {
 							for(Player target : Bukkit.getOnlinePlayers()) {
 								target.setBedSpawnLocation(loc);
 							}
-							sender.sendMessage(EssentialsGreen.prefix + "Spawn Location set from All Players to " + X + " " + Y + " " + Z + "!");
+							sender.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set from All Players to " + X + " " + Y + " " + Z + "!");
 						}else{
 							Player target = Bukkit.getPlayer(args[0]);
 							if(!(target == null)) {
 								target.setBedSpawnLocation(loc);
-								sender.sendMessage(EssentialsGreen.prefix + "Spawn Location set from " + args[0] + "!");
-							}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
+								sender.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set from " + args[0] + "!");
+							}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The player is not online");
 						}
-					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] Write the Cordinates!");
+					}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World exist not!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] Write the Cordinates!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

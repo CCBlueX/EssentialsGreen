@@ -23,17 +23,17 @@ public class skull implements CommandExecutor {
 					Meta.setOwner(p.getName());
 					Item.setItemMeta(Meta);
 					p.getInventory().addItem(Item);
-					p.sendMessage(EssentialsGreen.prefix + "Skull add...");
+					p.sendMessage(EssentialsGreen.PREFIX + "Skull add...");
 				}else if(args.length > 0) {
 					ItemStack Item = new ItemStack(Material.SKULL_ITEM, 1, (short)3);
 					SkullMeta Meta = (SkullMeta)Item.getItemMeta();
 					Meta.setOwner(args[0]);
 					Item.setItemMeta(Meta);
 					p.getInventory().addItem(Item);
-					p.sendMessage(EssentialsGreen.prefix + "Skull add...");
+					p.sendMessage(EssentialsGreen.PREFIX + "Skull add...");
 				}
-			}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+			}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

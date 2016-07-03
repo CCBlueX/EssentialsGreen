@@ -22,11 +22,11 @@ public class API {
 	}
 	
 	public String getName() {
-		return EssentialsGreen.instance.getDescription().getName();
+		return EssentialsGreen.INSTANCE.getDescription().getName();
 	}
 	
 	public String getVersion() {
-		return EssentialsGreen.instance.getDescription().getVersion();
+		return EssentialsGreen.INSTANCE.getDescription().getVersion();
 	}
 	
 	public void reloadPrefix() throws IOException {

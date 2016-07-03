@@ -20,7 +20,7 @@ public class spawnmob implements CommandExecutor {
 			if(sender instanceof Player) {
 				Player p = (Player)sender;
 				if(args.length == 0) {
-					p.sendMessage(EssentialsGreen.prefix + "/spawnmob <Mob> [Ammount]\n"
+					p.sendMessage(EssentialsGreen.PREFIX + "/spawnmob <Mob> [Ammount]\n"
 							+ "Mob\n"
 							+ "Bat,Blaze,Cave_Spider,Chicken,Cow\n"
 							+ "Creeper,Ender_Crystal,Ender_Dragon,EnderMan\n"
@@ -35,7 +35,7 @@ public class spawnmob implements CommandExecutor {
 						EntityType E = EntityType.fromName(args[0]);
 						if(E != null) {
 							p.getWorld().spawnEntity(p.getTargetBlock((HashSet<Byte>)null, 100000).getLocation(), E);
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This mob exist not!");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This mob exist not!");
 					}else{
 						if(new Integer(args[1]) != null) {
 							EntityType E = EntityType.fromName(args[0]);
@@ -43,12 +43,12 @@ public class spawnmob implements CommandExecutor {
 								for(int i = 0; new Integer(args[1]) > i; i++) {
 									p.getWorld().spawnEntity(p.getTargetBlock((HashSet<Byte>)null, 100000).getLocation(), E);
 								}
-							}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This mob exist not!");
+							}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This mob exist not!");
 						}else p.getWorld().spawnEntity(p.getLocation(), EntityType.fromName(args[0]));
 					}
 				}
-			}else sender.sendMessage(EssentialsGreen.prefix +EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+			}else sender.sendMessage(EssentialsGreen.PREFIX +EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

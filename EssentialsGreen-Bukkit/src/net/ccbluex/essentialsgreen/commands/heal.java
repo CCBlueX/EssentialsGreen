@@ -18,18 +18,18 @@ public class heal implements CommandExecutor {
 					Player p = (Player)sender;
 					p.setHealth(p.getMaxHealth());
 					p.setFoodLevel(20);
-					p.sendMessage(EssentialsGreen.prefix + "You'd healed");
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+					p.sendMessage(EssentialsGreen.PREFIX + "You'd healed");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else{
 				Player p = Bukkit.getPlayer(args[0]);
 				if(!(p == null)) {
 					p.setHealth(20.0);
 					p.setFoodLevel(20);
-					sender.sendMessage(EssentialsGreen.prefix + "You've healed " + args[0]);
-					p.sendMessage(EssentialsGreen.prefix + "You'd healed from " + sender.getName());
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The Player is not online!");
+					sender.sendMessage(EssentialsGreen.PREFIX + "You've healed " + args[0]);
+					p.sendMessage(EssentialsGreen.PREFIX + "You'd healed from " + sender.getName());
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The Player is not online!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -22,14 +22,14 @@ public class speed implements CommandExecutor {
 						if(Integer.parseInt(args[0]) < 11) {
 							if(p.isFlying()) {
 								p.setFlySpeed(i);
-								p.sendMessage(EssentialsGreen.prefix + "Fly Speed changed!");
+								p.sendMessage(EssentialsGreen.PREFIX + "Fly Speed changed!");
 							}else{
 								p.setWalkSpeed(i);
-								p.sendMessage(EssentialsGreen.prefix + "Walk Speed changed!");
+								p.sendMessage(EssentialsGreen.PREFIX + "Walk Speed changed!");
 							}
-						}else p.sendMessage(EssentialsGreen.prefix + "Please Write a number under 11");
-					}else p.sendMessage(EssentialsGreen.prefix + "This is not a number");
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+						}else p.sendMessage(EssentialsGreen.PREFIX + "Please Write a number under 11");
+					}else p.sendMessage(EssentialsGreen.PREFIX + "This is not a number");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else{
 				if(args.length > 1) {
 					Player target = Bukkit.getPlayer(args[1]);
@@ -39,19 +39,19 @@ public class speed implements CommandExecutor {
 							if(Integer.parseInt(args[0]) < 11) {
 								if(target.isFlying()) {
 									target.setFlySpeed(i);
-									target.sendMessage(EssentialsGreen.prefix + "Fly Speed changed!");
-									sender.sendMessage(EssentialsGreen.prefix + "Fly Speed changed from " + args[1] + "!");
+									target.sendMessage(EssentialsGreen.PREFIX + "Fly Speed changed!");
+									sender.sendMessage(EssentialsGreen.PREFIX + "Fly Speed changed from " + args[1] + "!");
 								}else{
 									target.setWalkSpeed(i);
-									target.sendMessage(EssentialsGreen.prefix + "Walk Speed changed!");
-									sender.sendMessage(EssentialsGreen.prefix + "Walk Speed changed from " + args[1] + "!");
+									target.sendMessage(EssentialsGreen.PREFIX + "Walk Speed changed!");
+									sender.sendMessage(EssentialsGreen.PREFIX + "Walk Speed changed from " + args[1] + "!");
 								}
-							}else sender.sendMessage(EssentialsGreen.prefix + "Please Write a number under 11");
-						}else sender.sendMessage(EssentialsGreen.prefix + "This is not a number");
-					}else sender.sendMessage(EssentialsGreen.prefix + "This player is not online");
-				}else sender.sendMessage(EssentialsGreen.prefix + "/speed <number> [Player]");
+							}else sender.sendMessage(EssentialsGreen.PREFIX + "Please Write a number under 11");
+						}else sender.sendMessage(EssentialsGreen.PREFIX + "This is not a number");
+					}else sender.sendMessage(EssentialsGreen.PREFIX + "This player is not online");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "/speed <number> [Player]");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

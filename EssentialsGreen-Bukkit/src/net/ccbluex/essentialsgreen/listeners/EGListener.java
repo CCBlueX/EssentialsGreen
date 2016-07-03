@@ -48,9 +48,9 @@ public class EGListener implements Listener {
 		
 		//Set the join message
 		if(!user.isNewPlayer())
-			e.setJoinMessage((EssentialsGreen.instance.getConfig().getString("JoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
+			e.setJoinMessage((EssentialsGreen.INSTANCE.getConfig().getString("JoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
 		else
-			e.setJoinMessage((EssentialsGreen.instance.getConfig().getString("FirstJoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
+			e.setJoinMessage((EssentialsGreen.INSTANCE.getConfig().getString("FirstJoinMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName())).replace('&', '§'));
 		
 		//Set is new player to true if is false.
 		if(!user.isNewPlayer()) {
@@ -62,7 +62,7 @@ public class EGListener implements Listener {
 		}
 		
 		//Send the player to spawn if is join spawn teleport enable in the config.
-		if(EssentialsGreen.instance.getConfig().getString("JoinSpawnTeleport").equalsIgnoreCase("true"))
+		if(EssentialsGreen.INSTANCE.getConfig().getString("JoinSpawnTeleport").equalsIgnoreCase("true"))
 			p.performCommand("spawn");
 	}
 
@@ -70,7 +70,7 @@ public class EGListener implements Listener {
 	public void onQuit(PlayerQuitEvent e) {
 		Player p = e.getPlayer();
 		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getName());
-		e.setQuitMessage(EssentialsGreen.instance.getConfig().getString("LeaveMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName()).replace('&', '§'));
+		e.setQuitMessage(EssentialsGreen.INSTANCE.getConfig().getString("LeaveMessage").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName()).replace('&', '§'));
 	}
 
 	@EventHandler(priority= EventPriority.HIGHEST)
@@ -79,16 +79,16 @@ public class EGListener implements Listener {
 		User user = EssentialsGreen.getAPI().getUserManager().getUser(p.getName());
 		//Check: is player op?
 		if(p.isOp())
-			e.setFormat(EssentialsGreen.instance.getConfig().getString("ChatFormat").replace("{Group}", user.getPrefix()).replace("{Player}", "§" + EssentialsGreen.instance.getConfig().getInt("ops-name-color") + p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
+			e.setFormat(EssentialsGreen.INSTANCE.getConfig().getString("ChatFormat").replace("{Group}", user.getPrefix()).replace("{Player}", "§" + EssentialsGreen.INSTANCE.getConfig().getInt("ops-name-color") + p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
 		else
-			e.setFormat(EssentialsGreen.instance.getConfig().getString("ChatFormat").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
+			e.setFormat(EssentialsGreen.INSTANCE.getConfig().getString("ChatFormat").replace("{Group}", user.getPrefix()).replace("{Player}", p.getDisplayName()).replace("{Message}", e.getMessage()).replace('&', '§'));
 		
 		//Check: is player mute?
 		if(user.isMute()) {
 			//Cancel the event!
 			e.setCancelled(true);
 			//send mute message
-			p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmute").toString());
+			p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmute").toString());
 		}
 	}
 

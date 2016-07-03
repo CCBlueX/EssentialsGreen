@@ -21,30 +21,30 @@ public class vanish implements CommandExecutor {
 					if(!p.hasPotionEffect(PotionEffectType.INVISIBILITY)) {
 						PotionEffect PE = new PotionEffect(PotionEffectType.INVISIBILITY, 100000, 1);
 						p.addPotionEffect(PE);
-						p.sendMessage(EssentialsGreen.prefix + "Vanish is enable!");
+						p.sendMessage(EssentialsGreen.PREFIX + "Vanish is enable!");
 						p.sendMessage("§4§lWARNING: §eItems in the hand is not invisibility §3and §eArmor is not invisibility!");
 					}else{
 						p.removePotionEffect(PotionEffectType.INVISIBILITY);
-						p.sendMessage(EssentialsGreen.prefix + "Vanish is disable!");
+						p.sendMessage(EssentialsGreen.PREFIX + "Vanish is disable!");
 					}
-				}else sender.sendMessage(EssentialsGreen.prefix + "/vanish <Player>");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "/vanish <Player>");
 			}else{
 				Player p = Bukkit.getPlayer(args[0]);
 				if(p != null) {
 					if(!p.hasPotionEffect(PotionEffectType.INVISIBILITY)) {
 						PotionEffect PE = new PotionEffect(PotionEffectType.INVISIBILITY, 100000, 1);
 						p.addPotionEffect(PE);
-						p.sendMessage(EssentialsGreen.prefix + "You Vanish is enable!");
+						p.sendMessage(EssentialsGreen.PREFIX + "You Vanish is enable!");
 						p.sendMessage("§4§lWARNING: §eItems in the hand is not invisibility §3and §eArmor is not invisibility!");
-						sender.sendMessage(EssentialsGreen.prefix + "Vanish is enable at " + p.getName() + "!");
+						sender.sendMessage(EssentialsGreen.PREFIX + "Vanish is enable at " + p.getName() + "!");
 					}else{
 						p.removePotionEffect(PotionEffectType.INVISIBILITY);
-						p.sendMessage(EssentialsGreen.prefix + "You Vanish is disable!");
-						sender.sendMessage(EssentialsGreen.prefix + "Vanish is disable at " + p.getName() + "!");
+						p.sendMessage(EssentialsGreen.PREFIX + "You Vanish is disable!");
+						sender.sendMessage(EssentialsGreen.PREFIX + "Vanish is disable at " + p.getName() + "!");
 					}
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The Player is not online!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The Player is not online!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

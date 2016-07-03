@@ -20,7 +20,7 @@ public class warp implements CommandExecutor {
 			if(sender instanceof Player) {
 				Player p = (Player)sender;
 				if(args.length == 0) {
-					p.sendMessage(EssentialsGreen.prefix + " [Warp Manager]\n"
+					p.sendMessage(EssentialsGreen.PREFIX + " [Warp Manager]\n"
 							+ "/warp <Warp>\n"
 							+ "/warp add <Name>\n"
 							+ "/warp remove <Name>\n"
@@ -31,28 +31,28 @@ public class warp implements CommandExecutor {
 							if(args.length > 1) {
 								if(!EssentialsGreen.getAPI().getWarpManager().contains(args[1])) {
 									EssentialsGreen.getAPI().getWarpManager().addWarp(args[1], p.getLocation());
-									p.sendMessage(EssentialsGreen.prefix + "Warp add!");
-								}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This Warp already exists!");
-							}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] Please write a WarpName");
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] You do not have the permissions for the command!");
+									p.sendMessage(EssentialsGreen.PREFIX + "Warp add!");
+								}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This Warp already exists!");
+							}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] Please write a WarpName");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] You do not have the permissions for the command!");
 					}else if(args[0].equalsIgnoreCase("remove")) {
 						if(p.hasPermission("EssentialsGreen.Warp.*") | p.hasPermission("EssentialsGreen.Warp.remove")) {
 							if(args.length > 1) {
 								if(EssentialsGreen.getAPI().getWarpManager().removeWarp(args[1]) == Results.Success) {
-									p.sendMessage(EssentialsGreen.prefix + "Warp deleted!");
-								}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This Warp exists not!");
+									p.sendMessage(EssentialsGreen.PREFIX + "Warp deleted!");
+								}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This Warp exists not!");
 							}
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] You do not have the permissions for the command!");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] You do not have the permissions for the command!");
 					}else if(args[0].equalsIgnoreCase("list")) {
 						if(p.hasPermission("EssentialsGreen.Warp.*") | p.hasPermission("EssentialsGreen.Warp.list")) {
-							p.sendMessage(EssentialsGreen.prefix + "Warp List");
+							p.sendMessage(EssentialsGreen.PREFIX + "Warp List");
 							File WarpFile = new File("plugins/EssentialsGreen/Warp");
 							File[] Files = WarpFile.listFiles();
 							for(int i = 0; i < Files.length; i++) {
 								p.sendMessage("§e" + YamlConfiguration.loadConfiguration(Files[i]).getString("Name"));
 							}
 							p.sendMessage("§3" + Files.length + " warps exist!");
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] You do not have the permissions for the command!");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] You do not have the permissions for the command!");
 					}else{
 						File WarpFile = new File("plugins/EssentialsGreen/Warp/" + args[0] + ".yml");
 						if(WarpFile.exists()) {
@@ -60,14 +60,14 @@ public class warp implements CommandExecutor {
 								Warp warp = EssentialsGreen.getAPI().getWarpManager().getWarp(args[0]);
 								if(warp.getLocation() != null) {
 									p.teleport(warp.getLocation());
-									p.sendMessage(EssentialsGreen.prefix + "Teleport...");
-								}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not more!");
-							}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] You do not have the permissions for the Warp!");
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The Warp exist not more!");
+									p.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
+								}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World exist not more!");
+							}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] You do not have the permissions for the Warp!");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The Warp exist not more!");
 					}
 				}
-			}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+			}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

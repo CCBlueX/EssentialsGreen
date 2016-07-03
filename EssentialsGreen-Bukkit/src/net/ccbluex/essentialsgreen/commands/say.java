@@ -14,13 +14,13 @@ public class say implements CommandExecutor {
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
 		if(sender.hasPermission("EssentialsGreen.say")) {
 			if(args.length == 0) {
-				sender.sendMessage(EssentialsGreen.prefix + "/say <Message>");
+				sender.sendMessage(EssentialsGreen.PREFIX + "/say <Message>");
 			}else if(args.length > 0) {
 				String Text = StringAPI.toCompleteString(args, 0).replace('&', '§');
 				Bukkit.broadcastMessage("§3[§lSay§r§3] §e--->§f " + Text);
-				sender.sendMessage(EssentialsGreen.prefix + "Message sent!");
+				sender.sendMessage(EssentialsGreen.PREFIX + "Message sent!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

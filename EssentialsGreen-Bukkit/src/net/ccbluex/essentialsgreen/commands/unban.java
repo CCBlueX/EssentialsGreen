@@ -13,7 +13,7 @@ public class unban implements CommandExecutor {
 	public boolean onCommand(CommandSender p, Command cmd, String Label, String[] args) {
 		if(p.hasPermission("EssentialsGreen.unban")) {
 			if(args.length == 0) {
-				p.sendMessage(EssentialsGreen.prefix + "/unban <Player>");
+				p.sendMessage(EssentialsGreen.PREFIX + "/unban <Player>");
 			}else if(args.length > 0) {
 				if(EssentialsGreen.getAPI().getUserManager().existUser(args[0])) {
 					User user = EssentialsGreen.getAPI().getUserManager().getUser(args[0]);
@@ -23,11 +23,11 @@ public class unban implements CommandExecutor {
 						}catch (Exception e) {
 							e.printStackTrace();
 						}
-						p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnotmorebanned").toString().replace("{banplayer}", args[0]));
-					}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnotbanned").toString().replace("{banplayer}", args[0]));
-				}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisneverontheserver").toString().replace("{banplayer}", args[0]));
-			}else p.sendMessage(EssentialsGreen.prefix + "/unban <Player>");
-		}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+						p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnotmorebanned").toString().replace("{banplayer}", args[0]));
+					}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnotbanned").toString().replace("{banplayer}", args[0]));
+				}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisneverontheserver").toString().replace("{banplayer}", args[0]));
+			}else p.sendMessage(EssentialsGreen.PREFIX + "/unban <Player>");
+		}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

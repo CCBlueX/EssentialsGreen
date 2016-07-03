@@ -24,8 +24,8 @@ public class clear implements CommandExecutor {
 					p.getInventory().setChestplate(AIR);
 					p.getInventory().setLeggings(AIR);
 					p.getInventory().setBoots(AIR);
-					p.sendMessage(EssentialsGreen.prefix + "Inventory cleared!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "/clear <Player>");
+					p.sendMessage(EssentialsGreen.PREFIX + "Inventory cleared!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "/clear <Player>");
 			}else if(args.length > 0) {
 				Player Target = Bukkit.getPlayer(args[0]);
 				if(!(Target == null)) {
@@ -35,11 +35,11 @@ public class clear implements CommandExecutor {
 					Target.getInventory().setChestplate(AIR);
 					Target.getInventory().setLeggings(AIR);
 					Target.getInventory().setBoots(AIR);
-					Target.sendMessage(EssentialsGreen.prefix + "Inventory cleared!");
-					sender.sendMessage(EssentialsGreen.prefix + "Inventory cleared from " + args[0] + "!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This Player is not online!");
+					Target.sendMessage(EssentialsGreen.PREFIX + "Inventory cleared!");
+					sender.sendMessage(EssentialsGreen.PREFIX + "Inventory cleared from " + args[0] + "!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This Player is not online!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -41,7 +41,7 @@ public class CommandSign extends EventSign {
 				sign.setLine(0, "§1[Command]");
 			else{
 				sign.getBlock().breakNaturally();
-				p.sendMessage(EssentialsGreen.prefix + "OP is not allowed!");
+				p.sendMessage(EssentialsGreen.PREFIX + "OP is not allowed!");
 			}
 		}
 		return sign;

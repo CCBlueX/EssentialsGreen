@@ -21,18 +21,18 @@ public class tp implements CommandExecutor {
 					Player target = Bukkit.getPlayer(args[0]);
 					if(target != null) {
 						p.teleport(target);
-						p.sendMessage(EssentialsGreen.prefix + "Teleport...");
-					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+						p.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
+					}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The player is not online");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else if(args.length == 2) {
 				Player target = Bukkit.getPlayer(args[0]);
 				Player dp = Bukkit.getPlayer(args[1]);
 				if(target != null) {
 					if(dp != null) {
 						target.teleport(dp);
-						target.sendMessage(EssentialsGreen.prefix + "Teleport...");
-					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This destination player is not online");
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
+						target.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
+					}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This destination player is not online");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The target player is not online");
 			}else if(args.length == 4) {
 				if(sender instanceof Player) {
 					Player p = (Player)sender;
@@ -44,12 +44,12 @@ public class tp implements CommandExecutor {
 							Double z = Double.parseDouble(args[2].replace("~", String.valueOf(p.getLocation().getZ())));
 							Location loc = new Location(world, x, y, z);
 							p.teleport(loc);
-							p.sendMessage(EssentialsGreen.prefix + "Teleport...");
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World '" + args[3] + "' exist not!");
+							p.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World '" + args[3] + "' exist not!");
 					}catch(NumberFormatException e) {
-						p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] Syntax error!");
+						p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] Syntax error!");
 					}
-				}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+				}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 			}else if(args.length > 4) {
 				Player target = Bukkit.getPlayer(args[0]);
 				if(target != null) {
@@ -61,14 +61,14 @@ public class tp implements CommandExecutor {
 							Double z = Double.parseDouble(args[3].replace("~", String.valueOf(target.getLocation().getZ())));
 							Location loc = new Location(world, x, y, z);
 							target.teleport(loc);
-							target.sendMessage(EssentialsGreen.prefix + "Teleport...");
-						}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World '" + args[3] + "' exist not!");
+							target.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
+						}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World '" + args[3] + "' exist not!");
 					}catch(NumberFormatException e) {
-						sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] Syntax error!");
+						sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] Syntax error!");
 					}
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
-			}else 				sender.sendMessage(EssentialsGreen.prefix + "/tp [target player] <destination player> or /tp [target player] <x> <y> <z> <world>");
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The target player is not online");
+			}else 				sender.sendMessage(EssentialsGreen.PREFIX + "/tp [target player] <destination player> or /tp [target player] <x> <y> <z> <world>");
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

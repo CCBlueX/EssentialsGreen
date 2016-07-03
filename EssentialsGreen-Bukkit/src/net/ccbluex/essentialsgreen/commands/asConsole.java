@@ -14,13 +14,13 @@ public class asConsole implements CommandExecutor {
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
 		if(sender.hasPermission("EssentialsGreen.asConsole")) {
 			if(args.length == 0) {
-				sender.sendMessage(EssentialsGreen.prefix + "/asConsole <Command...>");
+				sender.sendMessage(EssentialsGreen.PREFIX + "/asConsole <Command...>");
 			}else{
 				String command = StringAPI.toCompleteString(args, 0);
 				Bukkit.getServer().dispatchCommand(Bukkit.getServer().getConsoleSender(), command);
-				sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("asconsolesend").toString());
+				sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("asconsolesend").toString());
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -19,7 +19,7 @@ public class PhysicListener implements Listener {
 		//Physic Explosion
 		if(!e.isCancelled()) {
 			if(!e.blockList().isEmpty()) {
-				String pea = EssentialsGreen.instance.getConfig().getString("PhysicExplosion");
+				String pea = EssentialsGreen.INSTANCE.getConfig().getString("PhysicExplosion");
 				if(pea.equalsIgnoreCase("true")) {
 					e.setYield(0F);
 					double x = (double)(Math.random() * 0.2D);

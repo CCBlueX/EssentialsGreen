@@ -28,11 +28,11 @@ public class spawn implements CommandExecutor {
 						if(world != null) {
 							Location SpawnLoc = new Location(world, spawnyml.getDouble("Spawn.Location.X"), spawnyml.getDouble("Spawn.Location.Y"), spawnyml.getDouble("Spawn.Location.Z"), new Float(spawnyml.getString("Spawn.Location.Yaw")), new Float(spawnyml.getString("Spawn.Location.Pitch")));
 							p.teleport(SpawnLoc);
-							p.sendMessage(EssentialsGreen.prefix + "Teleport...");
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not more!");
-					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] No Spawn Found");
-				}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
-			}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+							p.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World exist not more!");
+					}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] No Spawn Found");
+				}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+			}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		}else if(args.length > 0) {
 			if(sender.hasPermission("EssentialsGreen.spawn.other")) {
 				if(spawnyml.getString("Spawn.Enable").equalsIgnoreCase("true")) {
@@ -42,11 +42,11 @@ public class spawn implements CommandExecutor {
 						if(world != null) {
 							Location SpawnLoc = new Location(world, spawnyml.getDouble("Spawn.Location.X"), spawnyml.getDouble("Spawn.Location.Y"), spawnyml.getDouble("Spawn.Location.Z"), new Float(spawnyml.getString("Spawn.Location.Yaw")), new Float(spawnyml.getString("Spawn.Location.Pitch")));
 							target.teleport(SpawnLoc);
-							target.sendMessage(EssentialsGreen.prefix + "Spawn Teleport By " + sender.getName());
-						}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not more!");
-					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] No Spawn Found");
-			}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+							target.sendMessage(EssentialsGreen.PREFIX + "Spawn Teleport By " + sender.getName());
+						}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World exist not more!");
+					}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The player is not online!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] No Spawn Found");
+			}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		}
 		return true;
 	}

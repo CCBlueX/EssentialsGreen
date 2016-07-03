@@ -16,7 +16,7 @@ public class ban implements CommandExecutor {
 	public boolean onCommand(CommandSender p, Command cmd, String Label, final String[] args) {
 		if(p.hasPermission("EssentialsGreen.ban")) {
 			if(args.length == 0) {
-				p.sendMessage(EssentialsGreen.prefix + "/ban <Player/uuid> [Reason...]");
+				p.sendMessage(EssentialsGreen.PREFIX + "/ban <Player/uuid> [Reason...]");
 			}else{
 				//Reason
 				String Reason;
@@ -33,11 +33,11 @@ public class ban implements CommandExecutor {
 						}catch(Exception e) {
 							e.printStackTrace();
 						}
-						p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnowbanned").toString().replace("{banplayer}", args[0]));
-					}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Thisplayerhasbeenbanned").toString().replace("{banplayer}", args[0]));
-				}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisneverontheserver").toString().replace("{banplayer}", args[0]));
+						p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisnowbanned").toString().replace("{banplayer}", args[0]));
+					}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("Thisplayerhasbeenbanned").toString().replace("{banplayer}", args[0]));
+				}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("Playerisneverontheserver").toString().replace("{banplayer}", args[0]));
 			}
-		}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

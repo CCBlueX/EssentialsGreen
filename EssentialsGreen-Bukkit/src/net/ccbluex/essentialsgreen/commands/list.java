@@ -13,11 +13,11 @@ public class list implements CommandExecutor {
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String Label,String[] args) {
 		if(sender.hasPermission("EssentialsGreen.list")) {
-			sender.sendMessage(EssentialsGreen.prefix + "[List]\n" + "There are " + Bukkit.getOnlinePlayers().size() + "/" + Bukkit.getMaxPlayers());
+			sender.sendMessage(EssentialsGreen.PREFIX + "[List]\n" + "There are " + Bukkit.getOnlinePlayers().size() + "/" + Bukkit.getMaxPlayers());
 			for(Player p : Bukkit.getOnlinePlayers()) {
 				sender.sendMessage("§e" + p.getName());
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

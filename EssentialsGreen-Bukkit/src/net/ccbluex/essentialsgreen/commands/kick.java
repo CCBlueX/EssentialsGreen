@@ -16,7 +16,7 @@ public class kick implements CommandExecutor {
 	public boolean onCommand(CommandSender p, Command cmd, String Label, String[] args) {
 			if(p.hasPermission("EssentialsGreen.kick")) {
 				if(args.length == 0) {
-					p.sendMessage(EssentialsGreen.prefix + "/kick <Player> <Reason...>");
+					p.sendMessage(EssentialsGreen.PREFIX + "/kick <Player> <Reason...>");
 				}else{
 					//Reason
 					String Reason;
@@ -29,10 +29,10 @@ public class kick implements CommandExecutor {
 					Player kickPlayer = Bukkit.getPlayer(args[0]);
 					if(!(kickPlayer == null)) {
 						kickPlayer.kickPlayer(ChatColor.translateAlternateColorCodes('&', EssentialsGreen.getAPI().getMessageManager().getMessage("Kick-Prefix").toString() + " " + Reason));
-						Bukkit.broadcastMessage(EssentialsGreen.prefix + args[0] + " was kicked, Reason : " + Reason);
-					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
+						Bukkit.broadcastMessage(EssentialsGreen.PREFIX + args[0] + " was kicked, Reason : " + Reason);
+					}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The player is not online");
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+			}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -15,16 +15,16 @@ public class msg implements CommandExecutor {
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
 		if(sender.hasPermission("EssentialsGreen.msg")) {
 			if(args.length == 0) {
-				sender.sendMessage(EssentialsGreen.prefix + "/msg <Player> <Message...>");
+				sender.sendMessage(EssentialsGreen.PREFIX + "/msg <Player> <Message...>");
 			}else if(args.length > 1) {
 				Player target = Bukkit.getPlayer(args[0]);
 				if(!(target == null)) {
 					String Text = StringAPI.toCompleteString(args, 1).replace('&', '§');
-					sender.sendMessage(EssentialsGreen.prefix + "§3[MSG]§f Message sent!");
-					target.sendMessage(EssentialsGreen.prefix + "§3[MSG]§f " + sender.getName() + " §2-->§f " + Text);
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The player is not online");
+					sender.sendMessage(EssentialsGreen.PREFIX + "§3[MSG]§f Message sent!");
+					target.sendMessage(EssentialsGreen.PREFIX + "§3[MSG]§f " + sender.getName() + " §2-->§f " + Text);
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The player is not online");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

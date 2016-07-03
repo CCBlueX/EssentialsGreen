@@ -19,20 +19,20 @@ public class seed implements CommandExecutor {
 				if(args.length > 0) {
 					World W = Bukkit.getWorld(args[0]);
 					if(!(W == null)) {
-						p.sendMessage(EssentialsGreen.prefix + "Seed: " + W.getSeed());
-					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not!");
+						p.sendMessage(EssentialsGreen.PREFIX + "Seed: " + W.getSeed());
+					}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World exist not!");
 				}else{
 					World W = p.getWorld();
-					p.sendMessage(EssentialsGreen.prefix + "Seed: " + W.getSeed());
+					p.sendMessage(EssentialsGreen.PREFIX + "Seed: " + W.getSeed());
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+			}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		}else{
 			if(args.length > 0) {
 				World W = Bukkit.getWorld(args[0]);
 				if(!(W == null)) {
-					sender.sendMessage(EssentialsGreen.prefix + "Seed: " + W.getSeed());
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The World exist not!");
-			}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] provide a World");
+					sender.sendMessage(EssentialsGreen.PREFIX + "Seed: " + W.getSeed());
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The World exist not!");
+			}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] provide a World");
 		}
 		return true;
 	}

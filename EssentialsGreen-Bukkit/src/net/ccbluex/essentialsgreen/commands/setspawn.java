@@ -28,14 +28,14 @@ public class setspawn implements CommandExecutor {
 				spawnyml.set("Spawn.Location.Yaw", loc.getYaw());
 				spawnyml.set("Spawn.Location.Pitch", loc.getPitch());
 				spawnyml.set("Spawn.Location.World", loc.getWorld().getName());
-				p.sendMessage(EssentialsGreen.prefix + "Spawn Location set!");
+				p.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set!");
 				try{
 					spawnyml.save(spawnfile);
 				}catch (IOException e) {
 					e.printStackTrace();
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
-		}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else System.out.println(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

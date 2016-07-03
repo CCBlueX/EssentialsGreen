@@ -23,7 +23,7 @@ public class tempban implements CommandExecutor {
 	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
 		if(sender.hasPermission("EssentialsGreen.ban")) {
 			if(args.length < 3) {
-				sender.sendMessage(EssentialsGreen.prefix + "/tempban <Player> <Time in Seconds> <Reason...>");
+				sender.sendMessage(EssentialsGreen.PREFIX + "/tempban <Player> <Time in Seconds> <Reason...>");
 			}else{
 				String Reason = "";
 				OfflinePlayer Player = Bukkit.getOfflinePlayer(args[0]);
@@ -44,19 +44,19 @@ public class tempban implements CommandExecutor {
 							UserFileYaml.set("Ban.dateSeconds", System.currentTimeMillis()/1000L);
 							Player target = Bukkit.getPlayer(args[0]);
 							if(target != null) {
-								target.kickPlayer((EssentialsGreen.instance.getConfig().getString("Ban-Message") + "\n§fAuthor: §e" + UserFileYaml.getString("Ban.Author") + " §fDate: §e" + UserFileYaml.getString("Ban.date") + "\n§fExpires in §e" + UserFileYaml.getString("Ban.Ex") + " §fSeconds" + "\n§fReason: §7" + UserFileYaml.getString("Ban.Reason")).replace('&', '§'));
+								target.kickPlayer((EssentialsGreen.INSTANCE.getConfig().getString("Ban-Message") + "\n§fAuthor: §e" + UserFileYaml.getString("Ban.Author") + " §fDate: §e" + UserFileYaml.getString("Ban.date") + "\n§fExpires in §e" + UserFileYaml.getString("Ban.Ex") + " §fSeconds" + "\n§fReason: §7" + UserFileYaml.getString("Ban.Reason")).replace('&', '§'));
 							}
 							try{
 								UserFileYaml.save(File);
 							}catch (IOException e) {
-								sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The User file can not save!");
+								sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The User file can not save!");
 							}
-							sender.sendMessage(EssentialsGreen.prefix + args[0] + " banned!");
-						}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The Seconds is not a number!");
-					}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] You can not ban the player!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] This player has never been on the server");
+							sender.sendMessage(EssentialsGreen.PREFIX + args[0] + " banned!");
+						}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The Seconds is not a number!");
+					}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] You can not ban the player!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] This player has never been on the server");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

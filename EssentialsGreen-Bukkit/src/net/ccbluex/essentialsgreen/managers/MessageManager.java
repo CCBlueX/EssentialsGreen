@@ -33,10 +33,10 @@ public class MessageManager {
 	}
 	
 	public void create() {
-		EssentialsGreen.instance.saveResource("message.yml", true);
+		EssentialsGreen.INSTANCE.saveResource("message.yml", true);
 	}
 	
 	public void createifnotexist() {
-		EssentialsGreen.instance.saveResource("message.yml", false);
+		EssentialsGreen.INSTANCE.saveResource("message.yml", false);
 	}
 }

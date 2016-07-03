@@ -16,15 +16,15 @@ public class invsee implements CommandExecutor {
 			Player p = (Player)sender;
 			if(p.hasPermission("EssentialsGreen.invsee")) {
 				if(args.length == 0) {
-					p.sendMessage(EssentialsGreen.prefix + "/invsee <Player>");
+					p.sendMessage(EssentialsGreen.PREFIX + "/invsee <Player>");
 				}else if(args.length > 0) {
 					Player target = Bukkit.getPlayer(args[0]);
 					if(!(target == null)) {
 						p.openInventory(target.getInventory());
-					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
+					}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The target player is not online");
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

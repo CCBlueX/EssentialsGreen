@@ -17,7 +17,7 @@ public class time implements CommandExecutor {
 			Player p = (Player)sender;
 			if(p.hasPermission("EssentialsGreen.Time")) {
 				if(args.length == 0) {
-					p.sendMessage(EssentialsGreen.prefix + "/time <set|add> <Time Ticks>");
+					p.sendMessage(EssentialsGreen.PREFIX + "/time <set|add> <Time Ticks>");
 				}else if(args.length > 0) {
 					if(args[0].equalsIgnoreCase("set")) {
 						if(args.length == 2) {
@@ -29,25 +29,25 @@ public class time implements CommandExecutor {
 								if(StringAPI.isLong(args[1])) {
 									long time = Long.parseLong(args[1]);
 									p.getWorld().setTime(time);
-									p.sendMessage(EssentialsGreen.prefix + "The time was " + time);
-								}else System.out.println(EssentialsGreen.prefix + "§4[§lError§r§4] Unknown number!");
+									p.sendMessage(EssentialsGreen.PREFIX + "The time was " + time);
+								}else System.out.println(EssentialsGreen.PREFIX + "§4[§lError§r§4] Unknown number!");
 							}
-						}else p.sendMessage(EssentialsGreen.prefix + "/time set <Time Ticks>");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "/time set <Time Ticks>");
 					}else if(args[0].equalsIgnoreCase("add")) {
 						if(args.length == 2) {
 							World W = p.getWorld();
 							if(StringAPI.isLong(args[1])) {
 								long time = Long.parseLong(args[1]) + W.getTime();
 								p.getWorld().setTime(time);
-								p.sendMessage(EssentialsGreen.prefix + "The time was " + time);
-							}else System.out.println(EssentialsGreen.prefix + "§4[§lError§r§4] Unknown number!");
-						}else p.sendMessage(EssentialsGreen.prefix + "/time add <Time Ticks>");
+								p.sendMessage(EssentialsGreen.PREFIX + "The time was " + time);
+							}else System.out.println(EssentialsGreen.PREFIX + "§4[§lError§r§4] Unknown number!");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "/time add <Time Ticks>");
 					}else if(args[0].equalsIgnoreCase("query")) {
-						p.sendMessage(EssentialsGreen.prefix + "The Time is: " + p.getWorld().getTime());
-					}else p.sendMessage(EssentialsGreen.prefix + "/time <set|add> <Time Ticks>");
+						p.sendMessage(EssentialsGreen.PREFIX + "The Time is: " + p.getWorld().getTime());
+					}else p.sendMessage(EssentialsGreen.PREFIX + "/time <set|add> <Time Ticks>");
 				}
-			}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
-		}else System.out.println(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+			}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else System.out.println(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }

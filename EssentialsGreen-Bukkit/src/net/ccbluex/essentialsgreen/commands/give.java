@@ -18,7 +18,7 @@ public class give implements CommandExecutor {
 	public boolean onCommand(CommandSender p, Command cmd, String Label, String[] args) {
 		if(p.hasPermission("EssentialsGreen.give")) {
 			if(args.length == 0) {
-				p.sendMessage(EssentialsGreen.prefix + "/give <Player> <Materiel|ID> [Ammount] [SubID]");
+				p.sendMessage(EssentialsGreen.PREFIX + "/give <Player> <Materiel|ID> [Ammount] [SubID]");
 			}else if(args.length > 1) {
 				Player target = Bukkit.getPlayer(args[0]);
 				if(!(target == null)) {
@@ -27,35 +27,35 @@ public class give implements CommandExecutor {
 							if(args.length == 2) {
 								Material Materiel = ItemAPI.getMaterial(new Integer(args[1]));
 								target.getInventory().addItem(new ItemStack(Materiel, 1));
-								p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : 1");
+								p.sendMessage(EssentialsGreen.PREFIX + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : 1");
 							}else if(args.length == 3) {
 								Material Materiel = ItemAPI.getMaterial(new Integer(args[1]));
 								target.getInventory().addItem(new ItemStack(Materiel, new Integer(args[2])));
-								p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
+								p.sendMessage(EssentialsGreen.PREFIX + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
 							}else{
 								Material Materiel = ItemAPI.getMaterial(new Integer(args[1]));
 								target.getInventory().addItem(new ItemStack(Materiel, new Integer(args[2]), (short)0, new Byte(args[3])));
-								p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
+								p.sendMessage(EssentialsGreen.PREFIX + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
 							}
-						}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] ID not Found");
+						}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] ID not Found");
 					}else if(ItemAPI.checkMaterial(args[1])) {
 						if(args.length == 2) {
 							Material Materiel = Material.matchMaterial(args[1]);
 							target.getInventory().addItem(new ItemStack(Materiel, 1));
-							p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : 1");
+							p.sendMessage(EssentialsGreen.PREFIX + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : 1");
 						}else if(args.length == 3) {
 							Material Materiel = Material.matchMaterial(args[1]);
 							target.getInventory().addItem(new ItemStack(Materiel, new Integer(args[2])));
-							p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
+							p.sendMessage(EssentialsGreen.PREFIX + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
 						}else{
 							Material Materiel = Material.matchMaterial(args[1]);
 							target.getInventory().addItem(new ItemStack(Materiel, new Integer(args[2]), (short)0, new Byte(args[3])));
-							p.sendMessage(EssentialsGreen.prefix + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
+							p.sendMessage(EssentialsGreen.PREFIX + "Give " + target.getName() + " " + args[1] + " (" + Materiel + ") Ammount : " + args[2]);
 						}
-					}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] Materiel not Found");
-				}else p.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The target player is not online");
+					}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] Materiel not Found");
+				}else p.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The target player is not online");
 			}
-		}else p.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }

@@ -18,21 +18,21 @@ public class tpall implements CommandExecutor {
 					Player p = (Player)sender;
 					for(Player all : Bukkit.getOnlinePlayers()) {
 						all.teleport(p);
-						all.sendMessage(EssentialsGreen.prefix + "Teleport...");
+						all.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
 					}
-					sender.sendMessage(EssentialsGreen.prefix + "All players to " + p.getName() + " teleported!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "/tpall <target>");
+					sender.sendMessage(EssentialsGreen.PREFIX + "All players to " + p.getName() + " teleported!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "/tpall <target>");
 			}else if(args.length > 0) {
 				Player t = Bukkit.getPlayer(args[0]);
 				if(t != null) {
 					for(Player all : Bukkit.getOnlinePlayers()) {
 						all.teleport(t);
-						all.sendMessage(EssentialsGreen.prefix + "Teleport...");
+						all.sendMessage(EssentialsGreen.PREFIX + "Teleport...");
 					}
-					sender.sendMessage(EssentialsGreen.prefix + "All players to " + t.getName() + " teleported!");
-				}else sender.sendMessage(EssentialsGreen.prefix + "§4[§lError§r§4] The Player is not online!");
+					sender.sendMessage(EssentialsGreen.PREFIX + "All players to " + t.getName() + " teleported!");
+				}else sender.sendMessage(EssentialsGreen.PREFIX + "§4[§lError§r§4] The Player is not online!");
 			}
-		}else sender.sendMessage(EssentialsGreen.prefix + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
 		return true;
 	}
 }
