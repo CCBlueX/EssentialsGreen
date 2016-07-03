@@ -3,8 +3,11 @@
  */
 package net.ccbluex.essentialsgreen.signs;
 
+import org.bukkit.Bukkit;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import net.ccbluex.APIs.ItemAPI;
@@ -62,9 +65,11 @@ public class ItemSign extends EventSign {
 		if(sign.getLine(0).equalsIgnoreCase("§1[Item]")) {
 			if(!sign.getLine(1).equalsIgnoreCase("§4Error Item")) {
 				String[] split = sign.getLine(1).split(":");
-				ItemStack Item = new ItemStack(new Integer(split[0]), 1, (short) 0, new Byte(split[1]));
-				p.getInventory().addItem(Item);
-				p.updateInventory();
+				ItemStack item = new ItemStack(new Integer(split[0]), 1, (short) 0, new Byte(split[1]));
+				Inventory inventory = Bukkit.createInventory(null, InventoryType.CHEST, "§1§l[ITEM]");
+				for(int i = 1; i < inventory.getSize(); i++)
+					inventory.setItem(i, item);
+				p.openInventory(inventory);
 			}
 		}
 	}
