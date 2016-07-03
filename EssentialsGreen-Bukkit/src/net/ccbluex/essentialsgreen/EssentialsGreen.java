@@ -2,7 +2,6 @@ package net.ccbluex.essentialsgreen;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Logger;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -24,8 +23,6 @@ public class EssentialsGreen extends JavaPlugin {
 
 	/* The maintance as static to load easy the maintance */
 	public static EssentialsGreen instance;
-	/* Logger */
-	Logger log;
 	/* The prefix of the plugin */
 	public static String prefix;
 	/* Save here the loaded metrics of the EssentialsGreen plugin*/
@@ -37,9 +34,6 @@ public class EssentialsGreen extends JavaPlugin {
 	public void onLoad() {
 		/* Load the maintance! */
 		instance = this;
-		
-		/* Load the Logger */
-		log = getLogger();
 		
 		/* Say to the logger the server is starting! */
 		logger.startserver();
@@ -66,7 +60,7 @@ public class EssentialsGreen extends JavaPlugin {
 	@Override
 	public void onEnable() {
 		/* Send enable message */
-		log.info(prefix + getAPI().getMessageManager().getMessage("isenable"));
+		System.out.println(prefix + getAPI().getMessageManager().getMessage("isenable"));
 		/* if is files to old. */
 		isfilestoold();
 		//Load signmanager
@@ -80,17 +74,17 @@ public class EssentialsGreen extends JavaPlugin {
 		groupprefixscheud();
 		//Start Metrics
 		startMetrics();
-		log.info(prefix + getAPI().getMessageManager().getMessage("enable"));
+		System.out.println(prefix + getAPI().getMessageManager().getMessage("enable"));
 	}
 	
 	@Override
 	public void onDisable() {
-		log.info(prefix + getAPI().getMessageManager().getMessage("isdisable"));
+		System.out.println(prefix + getAPI().getMessageManager().getMessage("isdisable"));
 		/* Say to the logger the server is stopping! */
 		logger.stopserver();
 		/* Stop Metrics */
 		stopMetrics();
-		log.info(prefix + getAPI().getMessageManager().getMessage("disable"));
+		System.out.println(prefix + getAPI().getMessageManager().getMessage("disable"));
 	}
 
 	private void registerCommands() {
