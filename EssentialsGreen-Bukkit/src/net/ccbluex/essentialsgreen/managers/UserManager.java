@@ -13,7 +13,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import net.ccbluex.APIs.FileAPI;
-import net.ccbluex.essentialsgreen.util.User;
+import net.ccbluex.essentialsgreen.utils.User;
 
 /**
  * @author Izuna

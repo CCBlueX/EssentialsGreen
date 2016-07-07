@@ -14,8 +14,8 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-import net.ccbluex.essentialsgreen.util.Results;
-import net.ccbluex.essentialsgreen.util.Warp;
+import net.ccbluex.essentialsgreen.utils.Results;
+import net.ccbluex.essentialsgreen.utils.Warp;
 
 /**
  * @author Izuna

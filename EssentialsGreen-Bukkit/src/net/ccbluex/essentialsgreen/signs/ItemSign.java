@@ -12,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 
 import net.ccbluex.APIs.ItemAPI;
 import net.ccbluex.APIs.StringAPI;
-import net.ccbluex.essentialsgreen.util.EventSign;
+import net.ccbluex.essentialsgreen.utils.EventSign;
 
 /**
  * @author Izuna

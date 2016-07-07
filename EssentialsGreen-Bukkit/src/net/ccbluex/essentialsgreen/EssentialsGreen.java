@@ -17,7 +17,7 @@ import net.ccbluex.APIs.FileAPI;
 import net.ccbluex.essentialsgreen.commands.*;
 import net.ccbluex.essentialsgreen.listeners.*;
 import net.ccbluex.essentialsgreen.managers.SignManager;
-import net.ccbluex.essentialsgreen.util.User;
+import net.ccbluex.essentialsgreen.utils.User;
 
 public class EssentialsGreen extends JavaPlugin {
 

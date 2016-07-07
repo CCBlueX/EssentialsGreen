@@ -17,7 +17,7 @@ import net.ccbluex.essentialsgreen.signs.ColorSign;
 import net.ccbluex.essentialsgreen.signs.CommandSign;
 import net.ccbluex.essentialsgreen.signs.ItemSign;
 import net.ccbluex.essentialsgreen.signs.WarpSign;
-import net.ccbluex.essentialsgreen.util.EventSign;
+import net.ccbluex.essentialsgreen.utils.EventSign;
 
 /**
  * @author Izuna

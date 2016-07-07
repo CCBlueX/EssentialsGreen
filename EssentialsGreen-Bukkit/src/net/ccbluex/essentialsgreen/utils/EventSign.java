@@ -1,7 +1,7 @@
 /**
  * 
  */
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.utils;
 
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;

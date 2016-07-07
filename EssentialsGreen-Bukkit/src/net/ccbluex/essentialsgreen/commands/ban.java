@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
 
 import net.ccbluex.APIs.StringAPI;
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.User;
+import net.ccbluex.essentialsgreen.utils.User;
 
 public class ban implements CommandExecutor {
 

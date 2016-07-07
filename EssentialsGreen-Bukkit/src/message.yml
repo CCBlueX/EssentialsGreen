@@ -1,6 +1,6 @@
 MessageVersion: 4.1
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
-# ~~ Welcome in the Message File! ~~ #
+# ~~~~~~~ Welcome in the Message File! ~~~~~~~ #
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 prefix: '&2[&2E&eG&2]&7'
 #Enable/Disable
@@ -18,22 +18,19 @@ nopermissions: '&4[&lError&r&4] You do not have the required permissions'
 youmustplayer: '§4[§lError§r§4] You must be a Player'
 theplayercannotfound: '§4[§lError§r§4] The player can not found on the server!'
 UnError: '&4[&lError&r&4] Unknow error!'
-NoInternetConnection: '&4[&lError&r&4] NO INTERNET CONNECTION!'
 #Metrics
 MetricsStart: 'Metrics start!'
 MetricsStartFailed: 'Metrics start failed!'
 MetricsStop: 'Metrics stop!'
 MetricsStopFailed: 'Metrics stop failed!'
-#Command: "eg"
 #Command: "asConsole"
 asconsolesend: 'The Command is send!'
-#Command: "backup"
 #Commands: {"Ban", "unban", "kick"}
-Playerisneverontheserver: 'This {banplayer} has never been on the server'
-Thisplayerhasbeenbanned: 'This {banplayer} has been banned!'
-Playerisnowbanned: 'The {banplayer} is now banned!'
-Playerisnotmorebanned: 'The {banplayer} is not more banned!'
-Playerisnotbanned: 'The {banplayer} is not banned!'
+playerisneverontheserver: 'This {banplayer} has never been on the server'
+thisplayerhasbeenbanned: 'This {banplayer} has been banned!'
+playerisnowbanned: 'The {banplayer} is now banned!'
+playerisnotmorebanned: 'The {banplayer} is not more banned!'
+playerisnotbanned: 'The {banplayer} is not banned!'
 Kick-Prefix: '&7[Kick]&3 '
 #Command: "chat"
 chatmanagerprefix:  '~ ChatManager ~'
@@ -48,14 +45,12 @@ BanFormat: |-
    &4You have bannend from this Server!
    &7Reason&f: &e{Reason}
    &4Date&f: &e{Date} &r&l| &4Author&f: &e{Author}
-#Command: {"Servermanage", "Stop", "Reload"}
-StopMessage: '&2Server stopping by {Player}'
-ReloadStartMessage: '&2Server reload by {Player}'
-ReloadFinishMessage: '&2Server reload finish!'
 #Command: {"ping"}
-Yourping: 'Your ping is {Ping}.'
-Thepingfromplayer: 'The Ping from {Player} is {Ping}.'
+yourping: 'Your ping is {Ping}.'
+thepingfromplayer: 'The Ping from {Player} is {Ping}.'
 #Command: {"nick"}
 thenamemustunder: '§4[§lError§r§4] The name must be under 16'
 yournameisnow: 'Your name is now §7{Nick}'
 yournameisnowagain: 'Your name is now again §7{Player}'
+#Command: {"tpa"}
+sendrequest: 'The player scored the request.'

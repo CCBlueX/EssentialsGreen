@@ -9,7 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import net.ccbluex.essentialsgreen.managers.*;
-import net.ccbluex.essentialsgreen.util.User;
+import net.ccbluex.essentialsgreen.utils.User;
 
 /**
  * @author Izuna

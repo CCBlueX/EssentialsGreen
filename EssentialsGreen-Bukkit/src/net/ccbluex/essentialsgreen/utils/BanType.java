@@ -1,7 +1,7 @@
 /**
  * 
  */
-package net.ccbluex.essentialsgreen.util;
+package net.ccbluex.essentialsgreen.utils;
 
 /**
  * @author Izuna

@@ -6,7 +6,7 @@ package net.ccbluex.essentialsgreen.signs;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
 
-import net.ccbluex.essentialsgreen.util.EventSign;
+import net.ccbluex.essentialsgreen.utils.EventSign;
 
 /**
  * @author Izuna

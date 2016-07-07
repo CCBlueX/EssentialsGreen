@@ -9,8 +9,8 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.Results;
-import net.ccbluex.essentialsgreen.util.Warp;
+import net.ccbluex.essentialsgreen.utils.Results;
+import net.ccbluex.essentialsgreen.utils.Warp;
 
 public class warp implements CommandExecutor {
 

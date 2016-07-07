@@ -9,8 +9,8 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
 import net.ccbluex.essentialsgreen.EssentialsGreen;
-import net.ccbluex.essentialsgreen.util.Ban;
-import net.ccbluex.essentialsgreen.util.User;
+import net.ccbluex.essentialsgreen.utils.Ban;
+import net.ccbluex.essentialsgreen.utils.User;
 
 public class banlist implements CommandExecutor {
 
