@@ -1,7 +1,7 @@
-Spawn.Enable: false
-Spawn.Location.World: 'null'
-Spawn.Location.X: 0
-Spawn.Location.Y: 0
-Spawn.Location.Z: 0
-Spawn.Location.Yaw: 0.0
-Spawn.Location.Pitch: 0.0
+enable: false
+X: 0
+Y: 0
+Z: 0
+Yaw: 0.0
+Pitch: 0.0
+World: 'null'

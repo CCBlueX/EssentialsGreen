@@ -14,28 +14,30 @@ import net.ccbluex.essentialsgreen.EssentialsGreen;
 public class setspawn implements CommandExecutor {
 
 	@Override
-	public boolean onCommand(CommandSender sender, Command cmd, String Label, String[] args) {
+	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
 		if(sender instanceof Player) {
-			Player p = (Player)sender;
-			if(p.hasPermission("EssntialsGreen.setspawn")) {
-				Location loc = p.getLocation();
+			Player player = (Player) sender;
+			if(player.hasPermission("EssntialsGreen.setspawn")) {
+				Location loc = player.getLocation();
 				File spawnfile = new File("plugins/EssentialsGreen/spawn.yml");
 				YamlConfiguration spawnyml = YamlConfiguration.loadConfiguration(spawnfile);
-				spawnyml.set("Spawn.Enable", true);
-				spawnyml.set("Spawn.Location.X", loc.getX());
-				spawnyml.set("Spawn.Location.Y", loc.getY());
-				spawnyml.set("Spawn.Location.Z", loc.getZ());
-				spawnyml.set("Spawn.Location.Yaw", loc.getYaw());
-				spawnyml.set("Spawn.Location.Pitch", loc.getPitch());
-				spawnyml.set("Spawn.Location.World", loc.getWorld().getName());
-				p.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set!");
+				spawnyml.set("enable", true);
+				spawnyml.set("X", loc.getX());
+				spawnyml.set("Y", loc.getY());
+				spawnyml.set("Z", loc.getZ());
+				spawnyml.set("Yaw", loc.getYaw());
+				spawnyml.set("Pitch", loc.getPitch());
+				spawnyml.set("World", loc.getWorld().getName());
+				player.sendMessage(EssentialsGreen.PREFIX + "Spawn Location set!");
 				try{
 					spawnyml.save(spawnfile);
 				}catch (IOException e) {
 					e.printStackTrace();
 				}
-			}else p.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
-		}else System.out.println(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
+			}else
+				player.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("nopermissions"));
+		}else
+			sender.sendMessage(EssentialsGreen.PREFIX + EssentialsGreen.getAPI().getMessageManager().getMessage("youmustplayer"));
 		return true;
 	}
 }
