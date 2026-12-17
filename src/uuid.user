@@ -1,0 +1,13 @@
+Username: username
+IsNewPlayer: isnewplayer
+IP: ip
+Port: port
+prefix: ''
+Ban:
+  type: 'null'
+  reason: 'null'
+  author: 'null'
+  date: 0
+  enddate: 0
+Mute:
+  enable: 'false'
